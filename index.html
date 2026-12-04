@@ -153,6 +153,23 @@
   .ms.next b{color:var(--c,var(--acc))}
   .more{display:block;margin:12px auto 0;color:var(--sub);font-size:14px;font-weight:600;padding:8px 14px}
 
+  .prev{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:calc(15px*var(--fs));color:var(--sub);line-height:1.5}
+  .prev b{display:block;font-size:calc(24px*var(--fs));font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .prev .types{margin-top:10px}
+  .prev .types b{font-size:calc(20px*var(--fs))}
+  .gchips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+  .gchips::-webkit-scrollbar{display:none}
+  .gchips button{flex:none;background:var(--card);border-radius:12px;padding:9px 14px;font-size:calc(15px*var(--fs));font-weight:650;color:var(--sub);box-shadow:var(--shadow);transition:background .2s,color .2s}
+  .gchips button.on{background:var(--ink);color:var(--bg)}
+  .wprev{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);max-width:340px}
+  .wprev .wr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px}
+  .wprev .wr span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wprev .wr b{font-variant-numeric:tabular-nums}
+  .trow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+  .trow .m{flex:1}
+  .trow .t{font-size:calc(17px*var(--fs));font-weight:650}
+  .trow .d{font-size:13.5px;color:var(--sub);margin-top:3px}
+  .trow button{background:var(--chip);border-radius:12px;padding:9px 13px;font-size:14px;font-weight:700}
   .toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom),8px) + 84px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:40;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -180,6 +197,14 @@
     <div class="group">
       <button class="row press" id="btnExport"><div>백업 파일 만들기<small>디데이를 파일 하나로 저장해요</small></div><span class="v">›</span></button>
       <button class="row press" id="btnImport"><div>백업 파일 불러오기<small>저장해 둔 파일로 되살려요</small></div><span class="v">›</span></button>
+      <button class="row press" id="btnTrash"><div>휴지통<small>지운 디데이는 30일 동안 보관해요</small></div><span class="v" id="trashN">›</span></button>
+    </div>
+    <div class="sec">위젯</div>
+    <div class="group" style="padding:16px 18px">
+      <div style="font-size:calc(17px*var(--fs))">위젯에 보여줄 그룹</div>
+      <div class="chips" id="wGroups" style="margin:12px 0 16px"></div>
+      <div class="wprev" id="wPrev"></div>
+      <p class="note">위젯은 가까운 날짜순으로 자동 정렬돼요. 홈 화면 위젯은 앱으로 설치하면 쓸 수 있어요.</p>
     </div>
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
     <div class="sec">정보</div>
@@ -206,8 +231,10 @@
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.1.0";
-const KEY = "dday.items.v1", PREF = "dday.prefs.v1";
+const VERSION = "0.2.0";
+const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
+const SHARE_BASE = "https://dodododode.github.io/dday-app/";
+const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
 const COLORS = ["#2f6fed","#e0556b","#f08a24","#2bb673","#8b5cf6","#6b7280"];
 const TYPES = {
   until:   {name:"남은 날",      hint:"시험, 여행, 전역"},
@@ -220,9 +247,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* ---------- 저장 ---------- */
 let items = load(KEY, []);
-let prefs = Object.assign({theme:"auto", fs:"1", sort:"near"}, load(PREF, {}));
+let trash = load(TRASH, []).filter(t => Date.now() - t.deletedAt < 30 * 864e5); // 30일 지나면 완전히 삭제
+let prefs = Object.assign({theme:"auto", fs:"1", sort:"near", homeGroup:"all", widgetGroup:"all"}, load(PREF, {}));
 function load(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }
-function save(){ localStorage.setItem(KEY, JSON.stringify(items)); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(TRASH, JSON.stringify(trash)); writeWidget(); }
+const groups = () => [...new Set(items.map(i => i.group).filter(Boolean))];
 function savePrefs(){ localStorage.setItem(PREF, JSON.stringify(prefs)); }
 
 /* ---------- 날짜 계산 (모두 현지 자정 기준) ---------- */
@@ -310,8 +339,8 @@ function milestones(it, count = 60){
 }
 
 /* ---------- 그리기 ---------- */
-function sorted(){
-  const arr = items.map(it => ({it, i: info(it)}));
+function sorted(group = "all"){
+  const arr = items.filter(it => group === "all" || it.group === group).map(it => ({it, i: info(it)}));
   arr.sort((a,b) => (b.it.pinned|0) - (a.it.pinned|0) || (prefs.sort === "near" ? a.i.soon - b.i.soon : a.it.created - b.it.created));
   return arr;
 }
@@ -323,14 +352,18 @@ function renderHome(){
       <div class="quick">${Object.entries(TYPES).map(([k,v]) => `<button class="press" data-quick="${k}">${v.name}<small>${v.hint}</small></button>`).join("")}</div>`;
     return;
   }
-  const arr = sorted(), h = arr[0];
+  const gs = groups();
+  if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
+  const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
+  const arr = sorted(prefs.homeGroup), h = arr[0];
+  if (!h) { el.innerHTML = chips; return; }
   let bar = "";
   if (h.it.type === "until" && h.i.soon > 0) {
     const total = Math.max(1, diffDays(parse(h.it.date), new Date(h.it.created)));
     const pct = Math.min(100, Math.max(2, 100 - h.i.soon / total * 100));
     bar = `<div class="bar"><i style="width:${pct}%"></i></div>`;
   }
-  el.innerHTML = `
+  el.innerHTML = chips + `
     <button class="hero press" data-open="${h.it.id}" style="--c:${h.it.color};width:100%;text-align:left">
       <div class="t"><span class="dot"></span>${esc(h.it.title)}${h.it.pinned ? ' <span class="pin">고정</span>' : ""}</div>
       <div class="n">${h.i.num}</div>
@@ -363,7 +396,22 @@ function renderMiles(){
   el.innerHTML = html + "</div>";
 }
 
-function render(){ renderHome(); renderMiles(); }
+function widgetData(){
+  return sorted(prefs.widgetGroup).sort((a,b) => a.i.soon - b.i.soon).slice(0, 6)
+    .map(({it, i}) => ({id: it.id, title: it.title, num: i.num, sub: i.sub, color: it.color}));
+}
+function writeWidget(){ // 앱 단계에서 홈 화면 위젯이 이 값을 읽어요
+  localStorage.setItem(WKEY, JSON.stringify({group: prefs.widgetGroup, updated: ymd(today()), items: widgetData()}));
+}
+function renderSettings(){
+  $("#trashN").textContent = trash.length ? `${trash.length}개 ›` : "›";
+  const gs = groups();
+  if (prefs.widgetGroup !== "all" && !gs.includes(prefs.widgetGroup)) prefs.widgetGroup = "all";
+  $("#wGroups").innerHTML = ["all", ...gs].map(g => `<button class="press${prefs.widgetGroup === g ? " on" : ""}" data-wgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("");
+  const w = widgetData().slice(0, 3);
+  $("#wPrev").innerHTML = w.length ? w.map(x => `<div class="wr"><span class="dot" style="--c:${x.color}"></span><span>${esc(x.title)}</span><b>${x.num}</b></div>`).join("") : `<div class="wr" style="color:var(--sub)">이 그룹에 디데이가 없어요</div>`;
+}
+function render(){ renderHome(); renderMiles(); renderSettings(); writeWidget(); }
 
 /* ---------- 올라오는 창 ---------- */
 const sheet = $("#sheet"), scrim = $("#scrim");
@@ -383,9 +431,26 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 let draft = null;
 function editSheet(it, presetType){
   const t = today();
-  draft = it ? JSON.parse(JSON.stringify(it)) : {id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title: "", type: presetType || "until", date: ymd(addDays(t, presetType === "since" ? 0 : 30)), first: true, lunar: false, lm: 1, ld: 1, leap: false, color: COLORS[items.length % COLORS.length], pinned: false, notify: {on: true, before: [0, 1], time: "09:00"}, created: Date.now()};
+  draft = it ? JSON.parse(JSON.stringify(it)) : {id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title: "", type: presetType || "until", date: ymd(addDays(t, presetType === "since" ? 0 : 30)), first: true, lunar: false, lm: 1, ld: 1, leap: false, color: COLORS[items.length % COLORS.length], group: prefs.homeGroup !== "all" ? prefs.homeGroup : "", pinned: false, notify: {on: true, before: [0, 1], time: "09:00"}, created: Date.now()};
   if (presetType === "since") draft.date = ymd(t);
   drawEdit(!!it);
+}
+/* 만들 때 바로 보이는 계산 미리보기 */
+function previewHtml(){
+  const d = draft, t = today();
+  if (d.type === "since") {
+    const s = parse(d.date), k = diffDays(t, s);
+    if (k < 0) return `<b>D-${-k}</b>시작까지 ${-k}일 남았어요`;
+    return `오늘이 며칠째인지, 세는 방식을 골라 주세요.
+      <div class="types">
+        <button class="press${d.first ? " on" : ""}" data-first="1"><b>${(k + 1).toLocaleString()}일째</b><small>시작한 날 = 1일 (연애·기념일)</small></button>
+        <button class="press${!d.first ? " on" : ""}" data-first="0"><b>D+${k.toLocaleString()}</b><small>시작한 날 = 0일 (금연·입사)</small></button>
+      </div>`;
+  }
+  const i = info(d);
+  if (i.num === "-") return i.sub;
+  if (d.type === "until") return i.today ? `<b>D-Day</b>바로 오늘이에요` : i.soon < 5e5 ? `<b>${i.num}</b>${fmt(parse(d.date))}까지 ${i.soon.toLocaleString()}일 남았어요` : `<b>${i.num}</b>이미 지난 날이에요`;
+  return `<b>${i.num}</b>다음은 ${fmt(i.next)}${i.today ? ", 바로 오늘이에요" : ""}`;
 }
 function drawEdit(isEdit){
   const d = draft;
@@ -401,8 +466,10 @@ function drawEdit(isEdit){
         ? `<div class="lunar"><select class="inp" id="fLm">${opts(12, d.lm, x => x + "월")}</select><select class="inp" id="fLd">${opts(30, d.ld, x => x + "일")}</select></div>
            <div class="tog" style="margin-top:8px"><span>윤달</span><button class="sw${d.leap ? " on" : ""}" id="fLeap" aria-label="윤달"></button></div>`
         : `<input class="inp" type="date" id="fDate" value="${d.date}">`}
-      ${d.type === "since" ? `<div class="tog" style="margin-top:8px"><span>시작한 날을 1일로 세기</span><button class="sw${d.first ? " on" : ""}" id="fFirst" aria-label="1일부터"></button></div><p class="note">사귄 날처럼 첫날을 1일로 세면 켜 두세요.</p>` : ""}
+      <div class="prev" id="fPrev">${previewHtml()}</div>
     </div>
+    <div class="field"><span class="lb">그룹</span><div class="chips">${["", ...new Set([...GROUP_SUGGEST, ...groups()])].map(g => `<button class="press${(d.group || "") === g ? " on" : ""}" data-group="${esc(g)}">${g ? esc(g) : "없음"}</button>`).join("")}</div>
+      <input class="inp" id="fGroupNew" maxlength="12" placeholder="새 그룹 이름 직접 쓰기" style="margin-top:10px" value="${d.group && !GROUP_SUGGEST.includes(d.group) && !groups().includes(d.group) ? esc(d.group) : ""}"></div>
     <div class="field"><span class="lb">색</span><div class="colors">${COLORS.map(c => `<button class="press${d.color === c ? " on" : ""}" data-color="${c}" style="--c:${c}" aria-label="색 ${c}"></button>`).join("")}</div></div>
     <div class="field"><div class="tog"><span>맨 위에 고정</span><button class="sw${d.pinned ? " on" : ""}" id="fPin" aria-label="고정"></button></div></div>
     <div class="field"><div class="tog"><span>알림</span><button class="sw${d.notify.on ? " on" : ""}" id="fNoti" aria-label="알림"></button></div>
@@ -418,16 +485,20 @@ function drawEdit(isEdit){
     const lm = $("#fLm"); if (lm) d.lm = +lm.value;
     const ld = $("#fLd"); if (ld) d.ld = +ld.value;
     const tm = $("#fTime"); if (tm) d.notify.time = tm.value || "09:00";
+    const gn = $("#fGroupNew"); if (gn && gn.value.trim()) d.group = gn.value.trim();
   };
+  body.oninput = e => { if (["fDate","fLm","fLd"].includes(e.target.id)) { keep(); $("#fPrev").innerHTML = previewHtml(); } };
   body.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.group !== undefined) { const gn = $("#fGroupNew"); if (gn) gn.value = ""; }
     keep();
     if (b.dataset.type) { d.type = b.dataset.type; if (d.type !== "yearly") d.lunar = false; return drawEdit(isEdit); }
     if (b.dataset.color) { d.color = b.dataset.color; return drawEdit(isEdit); }
     if (b.dataset.before) { const v = +b.dataset.before, a = d.notify.before; d.notify.before = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; return drawEdit(isEdit); }
     if (b.id === "fLunar") { d.lunar = !d.lunar; if (d.lunar) { const c = new KoreanLunarCalendar(), s = parse(d.date); if (c.setSolarDate(s.getFullYear(), s.getMonth()+1, s.getDate())) { const l = c.getLunarCalendar(); d.lm = l.month; d.ld = l.day; d.leap = l.intercalation; } } return drawEdit(isEdit); }
     if (b.id === "fLeap") { d.leap = !d.leap; return drawEdit(isEdit); }
-    if (b.id === "fFirst") { d.first = !d.first; return drawEdit(isEdit); }
+    if (b.dataset.first) { d.first = b.dataset.first === "1"; return drawEdit(isEdit); }
+    if (b.dataset.group !== undefined) { d.group = b.dataset.group; const gn = $("#fGroupNew"); if (gn) gn.value = ""; return drawEdit(isEdit); }
     if (b.id === "fPin") { d.pinned = !d.pinned; return drawEdit(isEdit); }
     if (b.id === "fNoti") { d.notify.on = !d.notify.on; return drawEdit(isEdit); }
     if (b.id === "fCancel") return closeSheet();
@@ -453,7 +524,7 @@ function detailSheet(id, showAll = false){
     <div class="acts">
       <button class="press" data-act="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>수정</button>
       <button class="press" data-act="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v7"/></svg>${it.pinned ? "고정 해제" : "고정"}</button>
-      <button class="press" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>보내기</button>
+      <button class="press" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>함께 보기</button>
       <button class="press del" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>삭제</button>
     </div>
     ${ms.length ? `<div class="sec">기념일</div>${shown.map(m => { const k = diffDays(m.date, t); return `<div class="ms${k < 0 ? " past" : ""}${m === ms[nextIdx] ? " next" : ""}" style="--c:${it.color}"><b>${m.label}</b><span class="when">${fmt(m.date)}<br>${k === 0 ? "오늘" : k > 0 ? "D-" + k.toLocaleString() : (-k).toLocaleString() + "일 전"}</span></div>`; }).join("")}
@@ -465,15 +536,62 @@ function detailSheet(id, showAll = false){
     if (a === "pin") { it.pinned = !it.pinned; save(); render(); return detailSheet(id); }
     if (a === "all") return detailSheet(id, true);
     if (a === "share") {
-      const text = `${it.title} ${i.num}\n${i.sub}`;
+      const link = shareLink(it);
+      const text = `${it.title} ${i.num}\n같은 디데이를 함께 세어요 👉 ${link}`;
       if (navigator.share) navigator.share({text}).catch(() => {});
-      else navigator.clipboard?.writeText(text).then(() => toast("복사했어요"));
+      else navigator.clipboard?.writeText(text).then(() => toast("링크를 복사했어요"));
       return;
     }
     if (a === "del") {
-      if (b.dataset.sure) { items = items.filter(x => x.id !== id); save(); render(); closeSheet(); toast("삭제했어요"); }
-      else { b.dataset.sure = 1; b.lastChild.textContent = "한 번 더"; }
+      trash.unshift({...it, deletedAt: Date.now()});
+      items = items.filter(x => x.id !== id); save(); render(); closeSheet(); toast("휴지통으로 옮겼어요");
     }
+  };
+}
+
+/* 휴지통 */
+function trashSheet(){
+  const left = t => Math.max(1, 30 - Math.floor((Date.now() - t.deletedAt) / DAY));
+  openSheet(`<h2>휴지통</h2>
+    ${trash.length ? trash.map(t => `<div class="trow" style="--c:${t.color}"><span class="dot"></span><div class="m"><div class="t">${esc(t.title)}</div><div class="d">${left(t)}일 뒤 완전히 지워져요</div></div><button class="press" data-restore="${t.id}">되살리기</button></div>`).join("")
+      : `<div class="empty" style="padding:30px 0"><p>휴지통이 비어 있어요</p></div>`}
+    <button class="btn ghost press" id="tClose" style="margin-top:18px">닫기</button>`);
+  $("#sheetBody").onclick = e => {
+    const r = e.target.closest("[data-restore]");
+    if (r) { const t = trash.find(x => x.id === r.dataset.restore); trash = trash.filter(x => x !== t); delete t.deletedAt; if (!items.some(x => x.id === t.id)) items.push(t); save(); render(); trashSheet(); toast("되살렸어요"); }
+    if (e.target.id === "tClose") closeSheet();
+  };
+}
+
+/* 함께 보기 링크: 서버 없이 링크 안에 디데이 정보를 담아요 */
+const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+function shareLink(it){
+  const o = {t: it.title, y: it.type, d: it.date, f: it.first ? 1 : 0, c: it.color};
+  if (it.lunar) o.l = [it.lm, it.ld, it.leap ? 1 : 0];
+  const base = location.hostname.endsWith("github.io") ? location.origin + location.pathname : SHARE_BASE;
+  return base + "#add=" + b64u(JSON.stringify(o));
+}
+function readShared(){
+  const m = location.hash.match(/^#add=([\w-]+)/); if (!m) return null;
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const o = JSON.parse(unb64u(m[1]));
+    if (!o.t || !TYPES[o.y] || !/^\d{4}-\d{2}-\d{2}$/.test(o.d)) return null;
+    const it = {id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title: String(o.t).slice(0, 30), type: o.y, date: o.d, first: !!o.f, lunar: !!o.l, lm: o.l ? +o.l[0] : 1, ld: o.l ? +o.l[1] : 1, leap: o.l ? !!o.l[2] : false, color: COLORS.includes(o.c) ? o.c : COLORS[0], group: "", pinned: false, notify: {on: true, before: [0, 1], time: "09:00"}, created: Date.now()};
+    return it;
+  } catch(e) { return null; }
+}
+function receiveSheet(it){
+  const i = info(it), dup = items.some(x => x.title === it.title && x.date === it.date && x.type === it.type);
+  openSheet(`<p class="note" style="text-align:center;margin:0 0 4px">함께 세자고 보낸 디데이예요</p>
+    <div class="big" style="--c:${it.color}"><div class="t"><span class="dot"></span>${esc(it.title)}</div><div class="n">${i.num}</div><div class="d">${i.sub}</div></div>
+    ${dup ? `<p class="note" style="text-align:center">이미 같은 디데이가 있어요</p>` : ""}
+    <button class="btn press" id="rAdd" style="margin-top:18px">내 디데이에 추가</button>
+    <button class="btn ghost press" id="rClose">닫기</button>`);
+  $("#sheetBody").onclick = e => {
+    if (e.target.id === "rAdd") { items.push(it); save(); render(); closeSheet(); toast("추가했어요"); }
+    if (e.target.id === "rClose") closeSheet();
   };
 }
 
@@ -488,6 +606,8 @@ $("#navAdd").onclick = () => editSheet(null);
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o && !sheet.contains(o)) return detailSheet(o.dataset.open);
   const q = e.target.closest("[data-quick]"); if (q) return editSheet(null, q.dataset.quick);
+  const hg = e.target.closest("[data-hgroup]"); if (hg) { prefs.homeGroup = hg.dataset.hgroup; savePrefs(); return renderHome(); }
+  const wg = e.target.closest("[data-wgroup]"); if (wg) { prefs.widgetGroup = wg.dataset.wgroup; savePrefs(); return render(); }
 });
 
 function applyPrefs(){
@@ -509,6 +629,7 @@ $("#btnExport").onclick = async () => {
   toast("백업 파일을 만들었어요");
 };
 $("#btnImport").onclick = () => $("#fileImport").click();
+$("#btnTrash").onclick = trashSheet;
 $("#fileImport").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
@@ -525,7 +646,8 @@ $("#ver").textContent = VERSION;
 applyPrefs();
 // 처음 열 때 잠깐 스켈레톤
 $("#home").innerHTML = `<div class="sk big"></div><div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
-setTimeout(render, 280);
+setTimeout(() => { render(); const shared = readShared(); if (shared) receiveSheet(shared); }, 280);
+addEventListener("hashchange", () => { const shared = readShared(); if (shared) receiveSheet(shared); });
 // 자정이 지나면 숫자 새로 고침
 document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 setInterval(render, 60000);
