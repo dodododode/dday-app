@@ -34,7 +34,7 @@
   .press:active{transform:scale(.97);opacity:.85}
 
   /* 화면 틀 */
-  #app{min-height:100dvh;padding:calc(max(env(safe-area-inset-top),16px) + 8px) 20px calc(max(env(safe-area-inset-bottom),8px) + 96px)}
+  #app{min-height:100dvh;padding:calc(max(env(safe-area-inset-top),16px) + 8px) 16px calc(max(env(safe-area-inset-bottom),10px) + 110px)}
   .view{display:none;animation:fade .25s ease}
   .view.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -93,18 +93,37 @@
   .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
   /* 광고 자리: 웹에서는 숨김, 앱에서만 AdMob 배너가 채움 */
-  #adSlot{position:fixed;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom),8px) + 64px);height:56px;display:none;background:var(--bg)}
+  #adSlot{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));display:none;background:var(--bg)}
   body.native-ads #adSlot{display:block}
-  body.native-ads #app{padding-bottom:calc(max(env(safe-area-inset-bottom),8px) + 160px)}
+  body.native-ads #app{padding-bottom:calc(env(safe-area-inset-bottom) + 176px)}
+  body.native-ads nav,body.native-ads .fab{transform:translateY(-56px)}
 
-  /* 아래 탭: 아이콘 아래 이름 */
-  nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 8px max(env(safe-area-inset-bottom),8px)}
-  nav button{display:flex;flex-direction:column;align-items:center;gap:3px;width:72px;padding:4px 0;color:var(--faint);font-size:12px;font-weight:600}
-  nav button svg{width:26px;height:26px}
-  nav button.on{color:var(--ink)}
-  nav .add .c{width:40px;height:40px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-top:-14px}
-  nav .add .c svg{width:22px;height:22px}
-  nav .add{color:var(--ink)}
+  /* 떠 있는 아래 탭: 아이콘 아래 이름 + 오른쪽 둥근 추가 버튼 */
+  nav{position:fixed;left:16px;bottom:calc(max(env(safe-area-inset-bottom),10px) + 6px);display:flex;gap:2px;padding:6px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:28px;box-shadow:0 6px 24px rgba(0,0,0,.10);z-index:10}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:7px 0 6px;border-radius:22px;color:var(--faint);font-size:12px;font-weight:650;transition:background .2s,color .2s}
+  nav button svg{width:24px;height:24px}
+  nav button.on{color:var(--ink);background:var(--chip)}
+  .fab{position:fixed;right:18px;bottom:calc(max(env(safe-area-inset-bottom),10px) + 10px);width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:10}
+  .fab svg{width:26px;height:26px}
+
+  /* 사진 카드 */
+  .cards{display:flex;flex-direction:column;gap:12px}
+  .pcard{position:relative;display:block;width:100%;height:188px;border-radius:30px;overflow:hidden;text-align:left;color:#fff;background:var(--c) center/cover no-repeat;isolation:isolate}
+  .pcard.nophoto{background-image:linear-gradient(150deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000))}
+  .pcard .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .pcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.08) 55%,rgba(0,0,0,.18))}
+  .pcard .when{position:absolute;top:16px;left:16px;font-size:13px;font-weight:650;padding:6px 11px;border-radius:14px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .pcard .pinb{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+  .pcard .pinb svg{width:16px;height:16px}
+  .pcard .meta{position:absolute;left:20px;right:20px;bottom:16px}
+  .pcard .tt{display:block;font-size:calc(17px*var(--fs));font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pcard .nn{display:block;font-size:calc(46px*var(--fs));font-weight:800;letter-spacing:-.03em;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+  .sk.card{height:188px;border-radius:30px}
+  .pick{position:relative;height:150px;border-radius:22px;overflow:hidden;background:var(--bg);border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--sub);font-weight:650;font-size:calc(16px*var(--fs));width:100%}
+  .pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pick span{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .pick.has span{background:rgba(0,0,0,.45);color:#fff;padding:7px 12px;border-radius:12px;align-self:end;margin-bottom:12px;flex-direction:row;font-size:14px}
+  .dphoto{height:220px;margin:-10px -20px 6px;border-radius:26px 26px 0 0;background:center/cover no-repeat}
 
   /* 올라오는 창 */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -221,9 +240,9 @@
 <nav>
   <button class="on press" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>디데이</button>
   <button class="press" data-tab="miles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>기념일</button>
-  <button class="add press" id="navAdd"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>추가</button>
   <button class="press" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
 </nav>
+<button class="fab press" id="navAdd" aria-label="추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
@@ -231,7 +250,7 @@
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -247,10 +266,32 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* ---------- 저장 ---------- */
 let items = load(KEY, []);
-let trash = load(TRASH, []).filter(t => Date.now() - t.deletedAt < 30 * 864e5); // 30일 지나면 완전히 삭제
+let trash = load(TRASH, []);
+const expired = trash.filter(t => Date.now() - t.deletedAt >= 30 * 864e5);
+trash = trash.filter(t => !expired.includes(t)); // 30일 지나면 완전히 삭제 (사진도)
+setTimeout(() => expired.forEach(t => photoDel(t.id).catch(() => {})), 0);
 let prefs = Object.assign({theme:"auto", fs:"1", sort:"near", homeGroup:"all", widgetGroup:"all"}, load(PREF, {}));
 function load(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(TRASH, JSON.stringify(trash)); writeWidget(); }
+/* 사진: 폰 안(IndexedDB)에 저장, 디데이 id로 찾기 */
+const photoURL = new Map();
+const idb = new Promise((res, rej) => { const r = indexedDB.open("dday", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function photoTx(mode, fn){ const db = await idb; return new Promise((res, rej) => { const tx = db.transaction("photos", mode); const out = fn(tx.objectStore("photos")); tx.oncomplete = () => res(out && out.result); tx.onerror = () => rej(tx.error); }); }
+const photoPut = (id, blob) => photoTx("readwrite", st => st.put(blob, id));
+const photoDel = id => photoTx("readwrite", st => st.delete(id));
+async function photoLoadAll(){
+  try {
+    const db = await idb;
+    await new Promise(res => { const tx = db.transaction("photos"); tx.objectStore("photos").openCursor().onsuccess = e => { const c = e.target.result; if (!c) return; photoURL.set(c.key, URL.createObjectURL(c.value)); c.continue(); }; tx.oncomplete = res; tx.onerror = res; });
+  } catch(e) {}
+}
+async function shrink(file){ // 긴 변 1400px JPEG로 줄여서 저장
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", .82));
+}
 const groups = () => [...new Set(items.map(i => i.group).filter(Boolean))];
 function savePrefs(){ localStorage.setItem(PREF, JSON.stringify(prefs)); }
 
@@ -345,36 +386,33 @@ function sorted(group = "all"){
   return arr;
 }
 
+const PIN_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 6 4 4v2h-5v6l-1 1-1-1v-6H6v-2l4-4z"/></svg>`;
+function cardDate(it, i){
+  if (it.type === "since") return fmt(parse(it.date));
+  if (it.type === "monthly") return `매달 ${parse(it.date).getDate()}일`;
+  return i.next ? fmt(i.next) + (it.lunar ? " · 음력" : "") : "";
+}
+function cardHtml(it, i){
+  const ph = photoURL.get(it.id);
+  return `<button class="pcard press${ph ? "" : " nophoto"}" data-open="${it.id}" style="--c:${it.color}">
+    ${ph ? `<img class="ph" src="${ph}" alt="">` : ""}
+    <span class="when">${cardDate(it, i)}</span>
+    ${it.pinned ? `<span class="pinb">${PIN_SVG}</span>` : ""}
+    <span class="meta"><span class="tt">${esc(it.title)}</span><span class="nn">${i.num}</span></span>
+  </button>`;
+}
 function renderHome(){
   const el = $("#home");
   if (!items.length) {
-    el.innerHTML = `<div class="empty"><b>첫 디데이를 만들어 보세요</b><p>기다리는 날도, 함께한 날도<br>숫자 하나로 깔끔하게 세어 드려요.</p></div>
+    el.innerHTML = `<div class="empty"><b>첫 디데이를 만들어 보세요</b><p>사진 한 장과 날짜 하나면 돼요.<br>기다리는 날도, 함께한 날도 세어 드려요.</p></div>
       <div class="quick">${Object.entries(TYPES).map(([k,v]) => `<button class="press" data-quick="${k}">${v.name}<small>${v.hint}</small></button>`).join("")}</div>`;
     return;
   }
   const gs = groups();
   if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
   const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
-  const arr = sorted(prefs.homeGroup), h = arr[0];
-  if (!h) { el.innerHTML = chips; return; }
-  let bar = "";
-  if (h.it.type === "until" && h.i.soon > 0) {
-    const total = Math.max(1, diffDays(parse(h.it.date), new Date(h.it.created)));
-    const pct = Math.min(100, Math.max(2, 100 - h.i.soon / total * 100));
-    bar = `<div class="bar"><i style="width:${pct}%"></i></div>`;
-  }
-  el.innerHTML = chips + `
-    <button class="hero press" data-open="${h.it.id}" style="--c:${h.it.color};width:100%;text-align:left">
-      <div class="t"><span class="dot"></span>${esc(h.it.title)}${h.it.pinned ? ' <span class="pin">고정</span>' : ""}</div>
-      <div class="n">${h.i.num}</div>
-      <div class="d">${h.i.sub}</div>${bar}
-    </button>
-    ${arr.length > 1 ? `<div class="list">${arr.slice(1).map(({it, i}) => `
-      <button class="item press" data-open="${it.id}" style="--c:${it.color}">
-        <span class="dot"></span>
-        <div class="m"><div class="t"><span>${esc(it.title)}</span>${it.pinned ? '<span class="pin">고정</span>' : ""}</div><div class="d">${i.sub}</div></div>
-        <div class="n${i.today ? " today" : ""}">${i.num}</div>
-      </button>`).join("")}</div>` : ""}`;
+  const arr = sorted(prefs.homeGroup);
+  el.innerHTML = chips + `<div class="cards">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`;
 }
 
 function renderMiles(){
@@ -459,6 +497,14 @@ function drawEdit(isEdit){
   openSheet(`
     <h2>${isEdit ? "디데이 수정" : "새 디데이"}</h2>
     <div class="field"><label for="fTitle">이름</label><input class="inp" id="fTitle" maxlength="30" placeholder="예: 우리 처음 만난 날" value="${esc(d.title)}"></div>
+    <div class="field"><span class="lb">사진</span>
+      <button class="pick press${d._photo || (photoURL.get(d.id) && !d._noPhoto) ? " has" : ""}" id="fPick">
+        ${d._photo ? `<img src="${d._photo}" alt="">` : photoURL.get(d.id) && !d._noPhoto ? `<img src="${photoURL.get(d.id)}" alt="">` : ""}
+        <span>${d._photo || (photoURL.get(d.id) && !d._noPhoto) ? "사진 바꾸기" : `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg>사진 고르기`}</span>
+      </button>
+      ${d._photo || (photoURL.get(d.id) && !d._noPhoto) ? `<button class="more press" id="fNoPhoto" style="margin-top:4px">사진 빼기</button>` : ""}
+      <input type="file" id="fPhoto" accept="image/*" hidden>
+    </div>
     <div class="field"><span class="lb">어떤 날인가요?</span><div class="types">${Object.entries(TYPES).map(([k,v]) => `<button class="press${d.type === k ? " on" : ""}" data-type="${k}">${v.name}<small>${v.hint}</small></button>`).join("")}</div></div>
     <div class="field"><span class="lb">${dateLabel}</span>
       ${d.type === "yearly" ? `<div class="tog" style="margin-bottom:8px"><span>음력으로 세기</span><button class="sw${d.lunar ? " on" : ""}" id="fLunar" aria-label="음력"></button></div>` : ""}
@@ -487,6 +533,12 @@ function drawEdit(isEdit){
     const tm = $("#fTime"); if (tm) d.notify.time = tm.value || "09:00";
     const gn = $("#fGroupNew"); if (gn && gn.value.trim()) d.group = gn.value.trim();
   };
+  $("#fPhoto").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    keep();
+    try { const blob = await shrink(f); d._blob = blob; d._photo = URL.createObjectURL(blob); d._noPhoto = false; drawEdit(isEdit); }
+    catch(err) { toast("사진을 열지 못했어요"); }
+  };
   body.oninput = e => { if (["fDate","fLm","fLd"].includes(e.target.id)) { keep(); $("#fPrev").innerHTML = previewHtml(); } };
   body.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -502,9 +554,14 @@ function drawEdit(isEdit){
     if (b.id === "fPin") { d.pinned = !d.pinned; return drawEdit(isEdit); }
     if (b.id === "fNoti") { d.notify.on = !d.notify.on; return drawEdit(isEdit); }
     if (b.id === "fCancel") return closeSheet();
+    if (b.id === "fPick") return $("#fPhoto").click();
+    if (b.id === "fNoPhoto") { d._blob = null; d._photo = null; d._noPhoto = true; return drawEdit(isEdit); }
     if (b.id === "fSave") {
       if (!d.title.trim()) { $("#fTitle").focus(); return toast("이름을 적어 주세요"); }
       d.title = d.title.trim();
+      if (d._blob) { photoPut(d.id, d._blob).catch(() => toast("사진을 저장하지 못했어요")); const old = photoURL.get(d.id); if (old) URL.revokeObjectURL(old); photoURL.set(d.id, d._photo); }
+      else if (d._noPhoto) { photoDel(d.id).catch(() => {}); photoURL.delete(d.id); }
+      delete d._blob; delete d._photo; delete d._noPhoto;
       const i = items.findIndex(x => x.id === d.id);
       if (i >= 0) items[i] = d; else items.push(d);
       save(); render(); closeSheet(); toast(i >= 0 ? "저장했어요" : "추가했어요");
@@ -519,7 +576,9 @@ function detailSheet(id, showAll = false){
   const ms = milestones(it, 400);
   const nextIdx = ms.findIndex(m => m.date >= t);
   const shown = showAll ? ms : ms.slice(Math.max(0, nextIdx - 2), Math.max(0, nextIdx - 2) + 8);
+  const ph = photoURL.get(it.id);
   openSheet(`
+    ${ph ? `<div class="dphoto" style="background-image:url('${ph}')"></div>` : ""}
     <div class="big" style="--c:${it.color}"><div class="t"><span class="dot"></span>${esc(it.title)}</div><div class="n">${i.num}</div><div class="d">${i.sub}</div></div>
     <div class="acts">
       <button class="press" data-act="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>수정</button>
@@ -645,8 +704,8 @@ $("#fileImport").onchange = async e => {
 $("#ver").textContent = VERSION;
 applyPrefs();
 // 처음 열 때 잠깐 스켈레톤
-$("#home").innerHTML = `<div class="sk big"></div><div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
-setTimeout(() => { render(); const shared = readShared(); if (shared) receiveSheet(shared); }, 280);
+$("#home").innerHTML = `<div class="cards"><div class="sk card"></div><div class="sk card"></div><div class="sk card"></div></div>`;
+Promise.all([photoLoadAll(), new Promise(r => setTimeout(r, 250))]).then(() => { render(); const shared = readShared(); if (shared) receiveSheet(shared); });
 addEventListener("hashchange", () => { const shared = readShared(); if (shared) receiveSheet(shared); });
 // 자정이 지나면 숫자 새로 고침
 document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
