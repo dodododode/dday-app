@@ -122,6 +122,35 @@
   .pick.has span{background:rgba(20,10,6,.5);color:#fff;padding:7px 12px;border-radius:12px;align-self:end;margin-bottom:12px;flex-direction:row;font-size:14px}
   .dphoto{height:220px;margin:-10px -20px 6px;border-radius:26px 26px 0 0;background:center/cover no-repeat}
 
+  /* 보기 방식 4가지: 크게, 길게, 모아 보기, 목록 */
+  .hhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hhead h1{flex:1}
+  .vbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;margin-top:-10px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;font-weight:600;color:var(--ink)}
+  .vbtn svg{width:20px;height:20px;stroke-width:1.75}
+  .vbtn[hidden]{display:none}
+  .cards.v-big .pcard{height:auto;aspect-ratio:4/5}
+  .cards.v-big .pcard .nn{font-size:calc(60px*var(--fs))}
+  .cards.v-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .cards.v-grid .pcard{height:auto;aspect-ratio:1;border-radius:20px}
+  .cards.v-grid .pcard .when{top:12px;left:12px;font-size:12px;padding:4px 8px;border-radius:8px}
+  .cards.v-grid .pcard .pinb{top:12px;right:12px;width:26px;height:26px}
+  .cards.v-grid .pcard .pinb svg{width:14px;height:14px}
+  .cards.v-grid .pcard .meta{left:14px;right:14px;bottom:12px}
+  .cards.v-grid .pcard .tt{font-size:calc(14px*var(--fs))}
+  .cards.v-grid .pcard .nn{font-size:calc(32px*var(--fs))}
+  .lrows{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .lrow{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;text-align:left}
+  .lrow+.lrow{border-top:1px solid var(--line)}
+  .lrow .th{width:44px;height:44px;border-radius:12px;flex:none;background:var(--c) center/cover no-repeat}
+  .lrow .m{flex:1;min-width:0}
+  .lrow .t{font-size:calc(17px*var(--fs));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lrow .pi svg{width:14px;height:14px;margin-right:4px;vertical-align:-1px;color:var(--sub)}
+  .lrow .t,.lrow .d{display:block}
+  .lrow .d{font-size:calc(14px*var(--fs));color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}
+  .lrow .n{font-family:var(--num);font-size:calc(26px*var(--fs));font-weight:700;color:var(--c);white-space:nowrap;font-variant-numeric:tabular-nums}
+  :root[data-theme=dark] .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}}
+
   /* 올라오는 창 */
   .scrim{position:fixed;inset:0;background:rgba(20,10,6,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
   .scrim.on{opacity:1;pointer-events:auto}
@@ -194,7 +223,7 @@
 <body>
 <div id="app">
   <section class="view on" id="v-home">
-    <h1>디데이</h1>
+    <div class="hhead"><h1>디데이</h1><button class="vbtn press" id="viewBtn" aria-label="보기 방식 바꾸기"></button></div>
     <div id="home"></div>
   </section>
   <section class="view" id="v-miles">
@@ -247,7 +276,7 @@
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.4.0";
+const VERSION = "0.5.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -269,7 +298,7 @@ let trash = load(TRASH, []).map(x => ({...x, color: tone(x.color)}));
 const expired = trash.filter(t => Date.now() - t.deletedAt >= 30 * 864e5);
 trash = trash.filter(t => !expired.includes(t)); // 30일 지나면 완전히 삭제 (사진도)
 setTimeout(() => expired.forEach(t => photoDel(t.id).catch(() => {})), 0);
-let prefs = Object.assign({theme:"auto", fs:"1", sort:"near", homeGroup:"all", widgetGroup:"all"}, load(PREF, {}));
+let prefs = Object.assign({theme:"auto", fs:"1", sort:"near", homeGroup:"all", widgetGroup:"all", view:"wide"}, load(PREF, {}));
 function load(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(TRASH, JSON.stringify(trash)); writeWidget(); }
 /* 사진: 폰 안(IndexedDB)에 저장, 디데이 id로 찾기 */
@@ -400,7 +429,25 @@ function cardHtml(it, i){
     <span class="meta"><span class="tt">${esc(it.title)}</span><span class="nn">${i.num}</span></span>
   </button>`;
 }
+const VIEWS = {
+  big:  {name: "크게", next: "wide", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/></svg>'},
+  wide: {name: "길게", next: "grid", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2.5"/><rect x="3" y="13" width="18" height="7" rx="2.5"/></svg>'},
+  grid: {name: "모아 보기", next: "list", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>'},
+  list: {name: "목록", next: "big", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>'}
+};
+function rowHtml(it, i){
+  const ph = photoURL.get(it.id);
+  return `<button class="lrow press" data-open="${it.id}" style="--c:${it.color}">
+    <span class="th" ${ph ? `style="background-image:url('${ph}')"` : ""}></span>
+    <span class="m"><span class="t">${it.pinned ? `<span class="pi">${PIN_SVG}</span>` : ""}${esc(it.title)}</span><span class="d">${cardDate(it, i)}</span></span>
+    <span class="n">${i.num}</span>
+  </button>`;
+}
 function renderHome(){
+  if (!VIEWS[prefs.view]) prefs.view = "wide";
+  const vb = $("#viewBtn"), v = VIEWS[prefs.view];
+  vb.hidden = !items.length;
+  vb.innerHTML = `${v.svg}<span>${v.name}</span>`;
   const el = $("#home");
   if (!items.length) {
     el.innerHTML = `<div class="empty"><b>첫 디데이를 만들어 보세요</b><p>사진 한 장과 날짜 하나면 돼요.<br>기다리는 날도, 함께한 날도 세어 드려요.</p></div>
@@ -411,7 +458,9 @@ function renderHome(){
   if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
   const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
   const arr = sorted(prefs.homeGroup);
-  el.innerHTML = chips + `<div class="cards">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`;
+  el.innerHTML = chips + (prefs.view === "list"
+    ? `<div class="lrows">${arr.map(({it, i}) => rowHtml(it, i)).join("")}</div>`
+    : `<div class="cards v-${prefs.view}">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`);
 }
 
 function renderMiles(){
@@ -664,6 +713,7 @@ $("#navAdd").onclick = () => editSheet(null);
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o && !sheet.contains(o)) return detailSheet(o.dataset.open);
   const q = e.target.closest("[data-quick]"); if (q) return editSheet(null, q.dataset.quick);
+  if (e.target.closest("#viewBtn")) { prefs.view = VIEWS[prefs.view].next; savePrefs(); renderHome(); return toast(`${VIEWS[prefs.view].name} 보기`); }
   const hg = e.target.closest("[data-hgroup]"); if (hg) { prefs.homeGroup = hg.dataset.hgroup; savePrefs(); return renderHome(); }
   const wg = e.target.closest("[data-wgroup]"); if (wg) { prefs.widgetGroup = wg.dataset.wgroup; savePrefs(); return render(); }
 });
