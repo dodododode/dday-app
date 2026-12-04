@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디자인 시안 D · 캐릭터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--cream:#fff6ea;--coral:#ff6e5a;--coralD:#e2533f;--blue:#5b8def;--blueD:#3f6fd1;--butter:#ffc94d;--mint:#4cc9a0;--lilac:#a08cf5;--ink:#2a2230;--sub:#8a7f86;--line:#f0e4d4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#efe7dc;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);padding:28px 0 60px}
+  header{max-width:420px;margin:0 auto;padding:0 22px}
+  header h1{font-family:Jua,sans-serif;font-weight:400;font-size:28px}
+  header p{font-size:15px;color:#6f6468;margin-top:6px;line-height:1.55}
+  .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 28px;padding:26px 12px}
+  .cap{width:340px;font-size:14px;color:#6f6468;margin:0 6px 10px;font-weight:600}
+  .phone{width:340px;height:720px;border-radius:44px;overflow:hidden;position:relative;background:var(--cream);box-shadow:0 0 0 9px #1d1a1f,0 18px 44px rgba(60,40,20,.25)}
+  .scr{position:absolute;inset:0;padding:52px 20px 0;overflow:hidden}
+  .j{font-family:Jua,sans-serif;font-weight:400}
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:86px;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding-top:9px}
+  .tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:Jua,sans-serif;font-size:12.5px;color:#c4b5a3;width:62px}
+  .tabs i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px}
+  .tabs svg{width:22px;height:22px}
+  .tabs .on{color:var(--coral)}
+  .tabs .on i{background:var(--coral);color:#fff}
+  .btn{display:block;width:100%;border:0;border-radius:18px;background:var(--coral);color:#fff;font-family:Jua,sans-serif;font-size:19px;padding:15px;box-shadow:0 5px 0 var(--coralD)}
+
+  /* 1 시작 */
+  .splash{background:var(--coral)}
+  .splash .logo{position:absolute;top:150px;left:0;right:0;text-align:center;color:#fff;font-family:Jua,sans-serif;font-size:50px}
+  .splash .sub{position:absolute;top:218px;left:0;right:0;text-align:center;color:#ffe1d9;font-size:16px;font-weight:600}
+  .splash .duo{position:absolute;bottom:-30px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:0}
+
+  /* 2 처음 질문 */
+  .ask .duo{display:flex;justify-content:center;align-items:flex-end;margin-top:40px}
+  .ask .bub{background:#fff;border-radius:22px;padding:14px 18px;font-family:Jua,sans-serif;font-size:21px;text-align:center;margin:18px auto 0;width:max-content;position:relative;box-shadow:0 4px 0 var(--line)}
+  .ask .bub::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+  .ask .hint{text-align:center;color:var(--sub);font-size:14px;margin-top:10px}
+  .ask .field{margin-top:28px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px 18px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+  .ask .field span{color:var(--sub);font-size:14px}
+  .ask .seg{display:flex;gap:8px;margin:12px 0 22px}
+  .ask .seg div{flex:1;text-align:center;border-radius:14px;padding:11px 6px;background:#fff;border:2px solid var(--line);font-size:14px;font-weight:700}
+  .ask .seg .on{border-color:var(--coral);color:var(--coral)}
+  .ask .seg small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}
+
+  /* 3 홈 */
+  .home .hd{display:flex;justify-content:space-between;align-items:center}
+  .home .hd .j{font-size:22px}
+  .home .hd .bell{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+  .home .hero{margin-top:16px;background:var(--coral);border-radius:30px;height:236px;position:relative;overflow:hidden;color:#fff;padding:20px 22px}
+  .home .hero .s{font-size:14px;font-weight:700;color:#ffe1d9}
+  .home .hero .n{font-family:Jua,sans-serif;font-size:66px;line-height:1.05;margin-top:2px}
+  .home .hero .n small{font-size:26px;margin-left:2px}
+  .home .hero .pill{display:inline-block;margin-top:8px;background:rgba(255,255,255,.22);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:700}
+  .home .hero .duo{position:absolute;right:-6px;bottom:-14px;display:flex;align-items:flex-end}
+  .home .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .home .blk{border-radius:24px;padding:14px 14px 12px;position:relative;overflow:hidden;color:var(--ink);min-height:112px}
+  .home .blk .t{font-size:14px;font-weight:700}
+  .home .blk .d{font-family:Jua,sans-serif;font-size:30px;margin-top:4px}
+  .home .blk span{font-size:12px;font-weight:600;opacity:.65}
+  .home .blk .face{position:absolute;right:8px;bottom:8px}
+  .home .photo{grid-column:1/3;min-height:84px;background:#fff;border:2px dashed #e8d6c0;display:flex;align-items:center;gap:12px;color:var(--sub);font-weight:700;font-size:14.5px}
+  .home .photo b{width:44px;height:44px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:24px;color:var(--coral)}
+
+  /* 4 기념일 */
+  .list .ttl{font-family:Jua,sans-serif;font-size:26px}
+  .list .alert{margin-top:14px;background:var(--blue);border-radius:24px;padding:16px 18px;color:#fff;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 var(--blueD)}
+  .list .alert .j{font-size:19px}
+  .list .alert p{font-size:13.5px;color:#dbe6ff;margin-top:2px}
+  .list .row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 3px 0 var(--line)}
+  .list .row .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+  .list .row .m{flex:1}
+  .list .row b{font-size:15.5px}
+  .list .row span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+  .list .row .d{font-family:Jua,sans-serif;font-size:20px}
+  .list .mon{font-size:13px;font-weight:700;color:var(--sub);margin:18px 4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>시안 D · 둘이 함께 세는 캐릭터</h1>
+  <p>보내 주신 참고 이미지처럼 통통한 색 블록과 눈 큰 캐릭터로 그렸어요. 두 캐릭터가 두 사람이에요. 앱 이름은 아직 가제예요.</p>
+</header>
+<div class="wrap" id="wrap">
+
+  <section><div class="cap">1. 시작 화면</div>
+    <div class="phone splash"><div class="scr">
+      <div class="logo">우리 사이</div>
+      <div class="sub">둘이 함께 세는 디데이</div>
+      <div class="duo" data-duo="200"></div>
+    </div></div>
+  </section>
+
+  <section><div class="cap">2. 처음 물어보기</div>
+    <div class="phone ask"><div class="scr">
+      <div class="duo" data-duo="120"></div>
+      <div class="bub">우리 처음 만난 날은 언제야?</div>
+      <div class="hint">이 날부터 둘의 날을 세어 줄게요</div>
+      <div class="field"><b>2026년 2월 9일</b><span>바꾸기</span></div>
+      <div class="seg"><div class="on">오늘 299일째<small>만난 날 = 1일</small></div><div>D+298<small>만난 날 = 0일</small></div></div>
+      <button class="btn">시작하기</button>
+    </div></div>
+  </section>
+
+  <section><div class="cap">3. 홈</div>
+    <div class="phone home"><div class="scr">
+      <div class="hd"><div class="j">민준 ♥ 서연</div><div class="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2230" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></div></div>
+      <div class="hero">
+        <div class="s">우리가 함께한 지</div>
+        <div class="n">299<small>일째</small></div>
+        <div class="pill">300일까지 하루 남았어요</div>
+        <div class="duo" data-duo="104" data-light="1"></div>
+      </div>
+      <div class="grid">
+        <div class="blk" style="background:#c9f0e1"><div class="t">300일</div><div class="d">D-1</div><span>12월 5일</span><div class="face" data-face="mint"></div></div>
+        <div class="blk" style="background:#ffe7a8"><div class="t">서연 생일</div><div class="d">D-24</div><span>12월 28일</span><div class="face" data-face="butter"></div></div>
+        <div class="blk photo"><b>+</b>오늘의 우리 사진 넣기</div>
+      </div>
+      <div class="tabs">
+        <div class="on"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></i>우리</div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>기념일</div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>추가</div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i>설정</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section><div class="cap">4. 기념일</div>
+    <div class="phone list"><div class="scr">
+      <div class="ttl">다가오는 기념일</div>
+      <div class="alert"><div data-face="blue-light"></div><div><div class="j">내일이 300일이에요!</div><p>꽃 한 송이라도 준비해 볼까요?</p></div></div>
+      <div class="mon">12월</div>
+      <div class="row"><div class="ic" style="background:#c9f0e1">🎉</div><div class="m"><b>300일</b><span>12월 5일 토요일</span></div><div class="d" style="color:#2fa57e">D-1</div></div>
+      <div class="row"><div class="ic" style="background:#ffe7a8">🎂</div><div class="m"><b>서연 생일</b><span>12월 28일 월요일</span></div><div class="d" style="color:#d49a10">D-24</div></div>
+      <div class="mon">2027년 2월</div>
+      <div class="row"><div class="ic" style="background:#e4ddff">💍</div><div class="m"><b>1주년</b><span>2월 9일 화요일</span></div><div class="d" style="color:#7a64e0">D-67</div></div>
+      <div class="row"><div class="ic" style="background:#ffd9d2">💌</div><div class="m"><b>400일</b><span>3월 15일 월요일</span></div><div class="d" style="color:var(--coral)">D-101</div></div>
+      <div class="tabs">
+        <div><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></i>우리</div>
+        <div class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>기념일</div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>추가</div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i>설정</div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<script>
+/* 두 캐릭터: 둥근 몽글이(코랄)와 네모난 말랑이(파랑). 눈 큰 얼굴, 볼터치, 손잡기 */
+const eye = (x, y, r, look = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#2a2230" stroke-width="2.4"/><circle cx="${x + look}" cy="${y + 1}" r="${r * .52}" fill="#2a2230"/><circle cx="${x + look + r * .2}" cy="${y - r * .15}" r="${r * .16}" fill="#fff"/>`;
+function round(color, stroke = "#2a2230"){ // 몽글이: 동글동글, 속눈썹
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M60 8c26 0 50 20 50 52 0 30-20 52-50 52S10 90 10 60C10 28 34 8 60 8z" fill="${color}" stroke="${stroke}" stroke-width="3"/>
+    ${eye(44, 54, 13)}${eye(76, 54, 13)}<path d="M34 38l-4-6M40 35l-2-7M80 35l2-7M86 38l4-6" stroke="#2a2230" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="32" cy="74" rx="7" ry="4" fill="#ff9d8f" opacity=".8"/><ellipse cx="88" cy="74" rx="7" ry="4" fill="#ff9d8f" opacity=".8"/>
+    <path d="M52 78q8 8 16 0" fill="none" stroke="#2a2230" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+function square(color, stroke = "#2a2230"){ // 말랑이: 말랑한 네모, 더듬이 하나
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M60 4q6 0 6 8" fill="none" stroke="#2a2230" stroke-width="3" stroke-linecap="round"/><circle cx="66" cy="13" r="4" fill="#ffc94d" stroke="#2a2230" stroke-width="2.4"/>
+    <rect x="12" y="18" width="96" height="94" rx="34" fill="${color}" stroke="${stroke}" stroke-width="3"/>
+    ${eye(45, 56, 13, -1.5)}${eye(75, 56, 13, -1.5)}
+    <ellipse cx="30" cy="76" rx="7" ry="4" fill="#ffffff" opacity=".35"/><ellipse cx="90" cy="76" rx="7" ry="4" fill="#ffffff" opacity=".35"/>
+    <path d="M53 80q7 6 14 0" fill="none" stroke="#2a2230" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+function duo(size, light){
+  const a = light ? "#ffd2c9" : "#ff6e5a", b = light ? "#cfe0ff" : "#5b8def";
+  const s = size;
+  return `<div style="width:${s}px;height:${s}px">${round(a)}</div>
+    <svg width="${s * .18}" height="${s * .3}" viewBox="0 0 20 30" style="margin:0 -${s * .06}px ${s * .22}px"><path d="M0 18q10-10 20 0" fill="none" stroke="#2a2230" stroke-width="3" stroke-linecap="round"/><path d="M10 4c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z" fill="#ff4d6d"/></svg>
+    <div style="width:${s}px;height:${s}px">${square(b)}</div>`;
+}
+document.querySelectorAll("[data-duo]").forEach(el => { el.innerHTML = duo(+el.dataset.duo, el.dataset.light); });
+const faces = {mint: () => round("#4cc9a0"), butter: () => square("#ffc94d"), "blue-light": () => round("#cfe0ff")};
+document.querySelectorAll("[data-face]").forEach(el => { el.style.width = el.style.height = el.dataset.face === "blue-light" ? "52px" : "46px"; el.style.flex = "none"; el.innerHTML = faces[el.dataset.face](); });
+</script>
+</body>
+</html>
