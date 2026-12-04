@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디자인 시안 3가지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ececef;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#222;padding:28px 0 60px}
+  header{max-width:420px;margin:0 auto 8px;padding:0 22px}
+  header h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  header p{font-size:15px;color:#666;margin-top:6px;line-height:1.55}
+  .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px;padding:24px 12px}
+  .opt{width:360px}
+  .opt h2{font-size:20px;font-weight:800;margin:0 6px 4px}
+  .opt p{font-size:14px;color:#666;margin:0 6px 14px;line-height:1.5}
+  .phone{width:360px;height:760px;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 20px 50px rgba(0,0,0,.25)}
+  .scr{position:absolute;inset:0;padding:54px 20px 0;overflow:hidden}
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;justify-content:space-around;padding-top:10px}
+  .tabs div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;width:64px}
+  .tabs svg{width:24px;height:24px}
+
+  /* ---------- A. 다정한 미니멀 ---------- */
+  .a{background:#fff7f8;color:#2d2330}
+  .a .names{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;color:#7a6470;margin-top:6px}
+  .a .av{width:34px;height:34px;border-radius:50%;background:#ffd9e2;display:grid;place-items:center;font-size:14px;font-weight:700;color:#d14a6d}
+  .a .av.b{background:#dfe6ff;color:#4a63c9}
+  .a .ring{width:236px;height:236px;margin:22px auto 0;position:relative}
+  .a .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .a .ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .a .ring .s{font-size:14px;color:#9a8590;font-weight:600}
+  .a .ring .n{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .a .ring .n small{font-size:22px;font-weight:700;margin-left:2px}
+  .a .ring .x{font-size:13px;color:#ff5c85;font-weight:700;margin-top:4px}
+  .a .next{margin-top:24px;background:#fff;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 20px rgba(214,92,128,.10)}
+  .a .next .ic{width:44px;height:44px;border-radius:14px;background:#ffe5ec;display:grid;place-items:center;font-size:22px}
+  .a .next b{display:block;font-size:16px}
+  .a .next span{font-size:13px;color:#9a8590}
+  .a .next .d{margin-left:auto;font-size:18px;font-weight:800;color:#ff5c85}
+  .a .row{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #f3e3e8;font-size:15px}
+  .a .row span:last-child{color:#9a8590;font-weight:600}
+  .a .tabs{background:#fff;color:#c7b4bd}
+  .a .tabs .on{color:#ff5c85}
+
+  /* ---------- B. 감성 사진 ---------- */
+  .b{background:#f1eef4;color:#29242f}
+  .b .photo{height:420px;margin:-54px -20px 0;position:relative;background:
+      radial-gradient(120% 80% at 30% 20%,#f6c9b8 0%,transparent 55%),
+      radial-gradient(90% 70% at 80% 40%,#9fb3d9 0%,transparent 60%),
+      linear-gradient(160deg,#c9a7c7,#6f6a9a 70%,#3d3a5c);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 34px;color:#fff}
+  .b .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(20,16,30,.55))}
+  .b .photo>*{position:relative;z-index:1}
+  .b .ph{position:absolute;top:110px;left:0;right:0;text-align:center;font-size:13px;opacity:.75;z-index:1}
+  .b .since{font-family:"Gowun Batang",serif;font-size:16px;opacity:.9}
+  .b .big{font-family:"Gowun Batang",serif;font-size:76px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+  .b .big small{font-size:26px;margin-left:4px}
+  .b .who{font-family:"Gowun Batang",serif;font-size:15px;opacity:.9;margin-top:6px}
+  .b .card{background:#fff;border-radius:26px;margin-top:-18px;position:relative;z-index:2;padding:20px 20px 6px;box-shadow:0 10px 30px rgba(60,50,90,.10)}
+  .b .card h3{font-family:"Gowun Batang",serif;font-size:17px;margin-bottom:6px}
+  .b .li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:15px;border-top:1px solid #eeeaf2}
+  .b .li:first-of-type{border-top:0}
+  .b .li span{color:#8b84a0}
+  .b .li .hot{color:#7a5cc9;font-weight:700}
+  .b .tabs{background:#f1eef4;color:#b5aec4}
+  .b .tabs .on{color:#29242f}
+
+  /* ---------- C. 말랑 파스텔 ---------- */
+  .c{background:#fff3cf;color:#3b2f3a}
+  .c .top{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:22px}
+  .c .top .pill{font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;background:#fff;border-radius:20px;padding:6px 10px}
+  .c .sticker{margin:22px auto 0;width:280px;background:#ffc6d9;border-radius:36px;padding:26px 20px 24px;text-align:center;transform:rotate(-2.5deg);box-shadow:0 6px 0 #f29bb9}
+  .c .faces{display:flex;justify-content:center;align-items:center;gap:6px;font-size:30px}
+  .c .faces i{font-style:normal;font-size:22px;color:#e8467c}
+  .c .sticker .s{font-family:Jua,sans-serif;font-size:18px;margin-top:8px}
+  .c .sticker .n{font-family:Jua,sans-serif;font-size:82px;line-height:1;margin-top:6px;color:#3b2f3a}
+  .c .sticker .n small{font-size:30px}
+  .c .chips{display:flex;gap:10px;margin-top:30px}
+  .c .chip{flex:1;border-radius:24px;padding:16px 14px;font-family:Jua,sans-serif}
+  .c .chip .t{font-size:15px}
+  .c .chip .d{font-size:28px;margin-top:6px}
+  .c .chip span{display:block;font-family:Pretendard,sans-serif;font-size:12px;font-weight:600;opacity:.7;margin-top:4px}
+  .c .mint{background:#c4eedb;box-shadow:0 5px 0 #98d9bd}
+  .c .lav{background:#ddd5ff;box-shadow:0 5px 0 #bcb0f2}
+  .c .tip{margin-top:22px;background:#fff;border-radius:22px;padding:14px 16px;font-size:14.5px;line-height:1.5;display:flex;gap:10px;align-items:center}
+  .c .tip b{font-family:Jua,sans-serif;font-weight:400;font-size:16px}
+  .c .tabs{background:#fff;color:#c9b9a0;border-radius:28px 28px 0 0}
+  .c .tabs .on{color:#e8467c}
+  .c .tabs div{font-family:Jua,sans-serif;font-size:13px;font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <h1>커플 디데이 디자인 시안</h1>
+  <p>같은 화면(300일 커플)을 세 가지 분위기로 그렸어요. 마음에 드는 걸 하나 골라 주세요. 섞어도 좋아요.</p>
+</header>
+<div class="wrap">
+
+  <!-- A -->
+  <section class="opt">
+    <h2>A. 다정한 미니멀</h2>
+    <p>깔끔한 바탕에 장밋빛 포인트. 다음 기념일까지 차오르는 링이 주인공이에요.</p>
+    <div class="phone a"><div class="scr">
+      <div class="names"><span class="av">민</span>민준 <span style="color:#ff5c85">♥</span> 서연<span class="av b">서</span></div>
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffe3ea" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ff5c85" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="2.8"/></svg>
+        <div class="in"><div class="s">우리가 함께한 지</div><div class="n">299<small>일</small></div><div class="x">300일까지 하루!</div></div>
+      </div>
+      <div class="next"><div class="ic">🎁</div><div><b>300일 · 내일</b><span>선물 준비할 시간이에요</span></div><div class="d">D-1</div></div>
+      <div style="margin-top:14px">
+        <div class="row"><span>서연 생일</span><span>D-24</span></div>
+        <div class="row"><span>1주년</span><span>D-67</span></div>
+      </div>
+      <div class="tabs">
+        <div class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>우리</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>기념일</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>추가</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>설정</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- B -->
+  <section class="opt">
+    <h2>B. 감성 사진</h2>
+    <p>두 사람 사진이 화면 위를 채우고, 숫자는 명조체로. 위젯도 사진으로 만들 수 있어요.</p>
+    <div class="phone b"><div class="scr">
+      <div class="photo">
+        <div class="ph">여기에 우리 사진이 들어가요</div>
+        <div class="since">2026년 2월 9일부터</div>
+        <div class="big">299<small>일째</small></div>
+        <div class="who">민준과 서연</div>
+      </div>
+      <div class="card">
+        <h3>다가오는 날</h3>
+        <div class="li"><b>300일</b><span class="hot">내일</span></div>
+        <div class="li"><b>서연 생일</b><span>12월 28일 · D-24</span></div>
+        <div class="li"><b>1주년</b><span>2월 9일 · D-67</span></div>
+      </div>
+      <div class="tabs">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/></svg>우리</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>기념일</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>추가</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>설정</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- C -->
+  <section class="opt">
+    <h2>C. 말랑 파스텔</h2>
+    <p>버터색 바탕에 스티커 같은 카드, 동글동글한 글씨. 장난스럽고 귀여운 쪽이에요.</p>
+    <div class="phone c"><div class="scr">
+      <div class="top">우리 사이 <span class="pill">민준 ♥ 서연</span></div>
+      <div class="sticker">
+        <div class="faces">🐻<i>♥</i>🐰</div>
+        <div class="s">사랑한 지</div>
+        <div class="n">299<small>일</small></div>
+      </div>
+      <div class="chips">
+        <div class="chip mint"><div class="t">300일</div><div class="d">D-1</div><span>내일이에요!</span></div>
+        <div class="chip lav"><div class="t">서연 생일</div><div class="d">D-24</div><span>12월 28일</span></div>
+      </div>
+      <div class="tip">🎁 <div><b>내일 300일!</b><br>꽃 한 송이라도 준비해 볼까요?</div></div>
+      <div class="tabs">
+        <div class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.6 1.1 5.5 3 1.9-1.9 3.5-3 5.5-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>우리</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>기념일</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>추가</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>설정</div>
+      </div>
+    </div></div>
+  </section>
+
+</div>
+</body>
+</html>
