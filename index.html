@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>디데이</title>
-<meta name="theme-color" content="#f9f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <meta name="description" content="광고는 조용하게, 기록은 안전하게. 깔끔한 디데이">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -19,20 +19,20 @@
   /* Hallmark · theme: Bloom (app screen) · polish: unslop
      PRODUCT 커플이 함께한 날과 다가오는 기념일을 사진과 함께 세는 앱
      CHARACTER 다정하고, 차분하고, 또렷하게
-     WORLD 햇살 드는 오후의 방, 인화한 사진, 편지지 (따뜻한 미색 바탕, 갈색 먹, 테라코타 한 가지)
+     COLOR K 선택(12-07): 순백 바탕 + 코랄 포인트 #e5484d (어둡게: 먹색 + #ff6b6f)
      MOMENT 사진 카드 + 숫자. 숫자만 고운 바탕체(Gowun Batang)로, 나머지는 시스템 고딕
      SIGNATURE 바탕체로 쓴 날짜 숫자 "279일"
      MOTION 눌림, 올라오는 창, 처음 열 때 스켈레톤. 반복하는 움직임 없음 */
   @font-face{font-family:"DdayNum";src:url(fonts/gowun-batang-bold.woff2) format("woff2");font-weight:700;font-display:swap}
   @font-face{font-family:"DdayNum";src:url(fonts/gowun-batang-regular.woff2) format("woff2");font-weight:400;font-display:swap}
   :root{color-scheme:light dark;
-    --bg:#f9f4ee;--card:#fdfaf6;--ink:#221510;--sub:#6a5e56;--faint:#786b62;--line:rgba(34,21,16,.08);--chip:#f1e9e0;
-    --acc:#af4529;--acc-ink:#fdfaf6;--danger:#b3261e;
-    --shadow:0 1px 2px rgba(34,21,16,.05),0 8px 24px -14px rgba(34,21,16,.18);--lift:0 2px 4px rgba(34,21,16,.06),0 14px 30px -12px rgba(34,21,16,.30);
+    --bg:#ffffff;--card:#f6f6f7;--ink:#191919;--sub:#6b6b70;--faint:#8a8a90;--line:rgba(25,25,25,.07);--chip:#efeff1;
+    --acc:#e5484d;--acc-ink:#ffffff;--danger:#c62828;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.15);--lift:0 8px 24px -10px rgba(0,0,0,.25);
     --num:"DdayNum","Gowun Batang",ui-serif,serif;--ease:cubic-bezier(.2,.8,.2,1);
     --fs:1}
-  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161513;--card:#201e1b;--ink:#efe9de;--sub:#aaa398;--faint:#8f887e;--line:rgba(239,233,222,.08);--chip:#2b2825;--acc:#dd8364;--acc-ink:#221510;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}}
-  :root[data-theme=dark]{--bg:#161513;--card:#201e1b;--ink:#efe9de;--sub:#aaa398;--faint:#8f887e;--line:rgba(239,233,222,.08);--chip:#2b2825;--acc:#dd8364;--acc-ink:#221510;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131314;--card:#1d1d20;--ink:#f0f0f2;--sub:#a1a1a8;--faint:#8b8b92;--line:rgba(255,255,255,.08);--chip:#2a2a2e;--acc:#ff6b6f;--acc-ink:#ffffff;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}}
+  :root[data-theme=dark]{--bg:#131314;--card:#1d1d20;--ink:#f0f0f2;--sub:#a1a1a8;--faint:#8b8b92;--line:rgba(255,255,255,.08);--chip:#2a2a2e;--acc:#ff6b6f;--acc-ink:#ffffff;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
   html,body{overflow-x:clip;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
   body{overscroll-behavior-y:none}
@@ -284,7 +284,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.5.0";
+const VERSION = "0.6.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
