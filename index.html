@@ -259,7 +259,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
       <div style="font-size:calc(17px*var(--fs))">위젯에 보여줄 그룹</div>
       <div class="chips" id="wGroups" style="margin:12px 0 16px"></div>
       <div class="wprev" id="wPrev"></div>
-      <p class="note">위젯은 가까운 날짜순으로 자동 정렬돼요. 홈 화면 위젯은 앱으로 설치하면 쓸 수 있어요.</p>
+      <p class="note">위젯은 가까운 날짜순으로 자동 정렬돼요. 홈 화면을 길게 눌러 <b>함께 디데이</b> 위젯을 추가해 보세요.</p>
     </div>
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
     <div class="sec">정보</div>
@@ -286,7 +286,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.6.0";
+const VERSION = "0.7.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -496,9 +496,72 @@ function widgetData(){
   return sorted(prefs.widgetGroup).sort((a,b) => a.i.soon - b.i.soon).slice(0, 6)
     .map(({it, i}) => ({id: it.id, title: it.title, num: i.num, sub: i.sub, color: it.color}));
 }
-function writeWidget(){ // 앱 단계에서 홈 화면 위젯이 이 값을 읽어요
-  localStorage.setItem(WKEY, JSON.stringify({group: prefs.widgetGroup, updated: ymd(today()), items: widgetData()}));
+function widgetRaw(it){ // 위젯이 날짜가 바뀌어도 스스로 계산할 수 있게 원래 날짜도 넘겨요
+  if (it.type === "since") return {kind: "since", start: it.date, first: !!it.first};
+  if (it.type === "until") return {kind: "count", dates: [it.date]};
+  const ds = []; let d = nextDate(it, today());
+  while (d && ds.length < 13) { ds.push(ymd(d)); d = nextDate(it, addDays(d, 1)); }
+  return {kind: "count", dates: ds};
 }
+function writeWidget(){ // 홈 화면 위젯이 이 값을 읽어요
+  const data = {group: prefs.widgetGroup, updated: ymd(today()), items: widgetData()};
+  const byId = new Map(items.map(it => [it.id, it]));
+  data.items = data.items.map(x => Object.assign(x, widgetRaw(byId.get(x.id))));
+  const json = JSON.stringify(data);
+  localStorage.setItem(WKEY, json);
+  native.widget(json);
+  native.notify();
+}
+
+/* ---------- 앱(iOS·Android)에서만: 위젯 보내기, 기념일 알림 ---------- */
+const native = (() => {
+  const cap = window.Capacitor, on = !!(cap && cap.isNativePlatform && cap.isNativePlatform() && cap.nativePromise);
+  const call = (plugin, method, opt = {}) => cap.nativePromise(plugin, method, opt);
+  let lastWidget = "", notiTimer = 0, lastNoti = localStorage.getItem("dday.noti.sig") || "";
+  function plan(){ // 앞으로 90일 안의 알림, 가까운 순 60개 (아이폰은 64개까지만 예약돼요)
+    const now = new Date(), t = today(), end = addDays(t, 97), out = [];
+    for (const it of items) {
+      const n = it.notify;
+      if (!n || !n.on || !n.before || !n.before.length) continue;
+      const [hh, mm] = (n.time || "09:00").split(":").map(Number);
+      const evs = [];
+      if (it.type === "since") milestones(it, 400).forEach(m => { if (m.date >= t && m.date <= end) evs.push(m); });
+      else if (it.type === "until") { const d = parse(it.date); if (d >= t && d <= end) evs.push({label: "", date: d}); }
+      else { let d = nextDate(it, t); while (d && d <= end) { evs.push({label: "", date: d}); d = nextDate(it, addDays(d, 1)); } }
+      for (const ev of evs) for (const b of n.before) {
+        const at = new Date(ev.date.getFullYear(), ev.date.getMonth(), ev.date.getDate() - b, hh || 0, mm || 0);
+        if (at <= now || at > addDays(t, 90)) continue;
+        const name = it.title + (ev.label ? " " + ev.label : "");
+        const when = fmtShort(ev.date);
+        out.push({at, title: b === 0 ? `오늘, ${name}` : `${name} D-${b}`,
+          body: b === 0 ? (it.type === "since" ? "축하해요! 오늘을 함께 기억해요." : "오늘이에요. 잊지 말고 챙겨 주세요.")
+              : b === 1 ? `내일, ${when}이에요.`
+              : `${when}, ${b}일 남았어요. 선물이나 계획을 미리 준비해 보세요.`});
+      }
+    }
+    return out.sort((a, b) => a.at - b.at).slice(0, 60);
+  }
+  async function schedule(){
+    const p = plan(), sig = JSON.stringify(p.map(x => [+x.at, x.title]));
+    if (sig === lastNoti) return;
+    try {
+      if (p.length) {
+        let perm = await call("LocalNotifications", "checkPermissions");
+        if (perm.display !== "granted" && perm.display !== "denied") perm = await call("LocalNotifications", "requestPermissions");
+        if (perm.display !== "granted") return;
+      }
+      const pend = await call("LocalNotifications", "getPending");
+      if (pend.notifications && pend.notifications.length) await call("LocalNotifications", "cancel", {notifications: pend.notifications.map(x => ({id: +x.id}))});
+      if (p.length) await call("LocalNotifications", "schedule", {notifications: p.map((x, i) => ({id: i + 1, title: x.title, body: x.body, schedule: {at: x.at, allowWhileIdle: true}}))});
+      lastNoti = sig; localStorage.setItem("dday.noti.sig", sig);
+    } catch(e) { console.warn("알림 예약 실패", e); }
+  }
+  return {
+    on,
+    widget(json){ if (!on || json === lastWidget) return; lastWidget = json; call("WidgetBridge", "set", {data: json}).catch(e => console.warn("위젯 실패", e)); },
+    notify(){ if (!on) return; clearTimeout(notiTimer); notiTimer = setTimeout(schedule, 1200); }
+  };
+})();
 function renderSettings(){
   $("#trashN").textContent = trash.length ? `${trash.length}개 ›` : "›";
   const gs = groups();
@@ -578,7 +641,7 @@ function drawEdit(isEdit){
     <div class="field"><div class="tog"><span>맨 위에 고정</span><button class="sw${d.pinned ? " on" : ""}" id="fPin" aria-label="고정"></button></div></div>
     <div class="field"><div class="tog"><span>알림</span><button class="sw${d.notify.on ? " on" : ""}" id="fNoti" aria-label="알림"></button></div>
       ${d.notify.on ? `<div class="chips" style="margin-top:10px">${[[0,"당일"],[1,"하루 전"],[3,"3일 전"],[7,"7일 전"]].map(([v,l]) => `<button class="press${d.notify.before.includes(v) ? " on" : ""}" data-before="${v}">${l}</button>`).join("")}</div>
-      <div style="margin-top:10px"><input class="inp" type="time" id="fTime" value="${d.notify.time}"></div><p class="note">알림은 앱으로 설치하면 울려요.</p>` : ""}
+      <div style="margin-top:10px"><input class="inp" type="time" id="fTime" value="${d.notify.time}"></div><p class="note">${native.on ? "정한 시간에 알림을 보내 드려요. 함께한 날은 100일·주년마다 알려 드려요." : "알림은 앱으로 설치하면 울려요."}</p>` : ""}
     </div>
     <button class="btn press" id="fSave">${isEdit ? "저장" : "추가하기"}</button>
     ${isEdit ? "" : `<button class="btn ghost press" id="fCancel">닫기</button>`}`);

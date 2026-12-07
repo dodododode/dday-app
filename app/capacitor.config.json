@@ -2,5 +2,11 @@
   "appId": "io.github.dodododode.dday",
   "appName": "함께 디데이",
   "webDir": "www",
-  "backgroundColor": "#ffffff"
+  "backgroundColor": "#ffffff",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_dday",
+      "iconColor": "#e5484d"
+    }
+  }
 }
