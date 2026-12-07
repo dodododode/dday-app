@@ -20,16 +20,15 @@
      PRODUCT 커플이 함께한 날과 다가오는 기념일을 사진과 함께 세는 앱
      CHARACTER 다정하고, 차분하고, 또렷하게
      COLOR K 선택(12-07): 순백 바탕 + 코랄 포인트 #e5484d (어둡게: 먹색 + #ff6b6f)
-     MOMENT 사진 카드 + 숫자. 숫자만 고운 바탕체(Gowun Batang)로, 나머지는 시스템 고딕
+     MOMENT 사진 카드 + 숫자. 숫자만 동글(Dongle, 둥글고 귀여운 글씨)로, 나머지는 시스템 고딕
      SIGNATURE 바탕체로 쓴 날짜 숫자 "279일"
      MOTION 눌림, 올라오는 창, 처음 열 때 스켈레톤. 반복하는 움직임 없음 */
-  @font-face{font-family:"DdayNum";src:url(fonts/gowun-batang-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:"DdayNum";src:url(fonts/gowun-batang-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"DdayNum";src:url(fonts/dongle-bold.woff2) format("woff2");font-weight:100 900;font-display:swap}
   :root{color-scheme:light dark;
     --bg:#ffffff;--card:#f6f6f7;--ink:#191919;--sub:#6b6b70;--faint:#8a8a90;--line:rgba(25,25,25,.07);--chip:#efeff1;
     --acc:#e5484d;--acc-ink:#ffffff;--danger:#c62828;
     --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.15);--lift:0 8px 24px -10px rgba(0,0,0,.25);
-    --num:"DdayNum","Gowun Batang",ui-serif,serif;--ease:cubic-bezier(.2,.8,.2,1);
+    --num:"DdayNum",-apple-system,"Apple SD Gothic Neo",sans-serif;--numz:1.45;--ease:cubic-bezier(.2,.8,.2,1);
     --fs:1}
   @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131314;--card:#1d1d20;--ink:#f0f0f2;--sub:#a1a1a8;--faint:#8b8b92;--line:rgba(255,255,255,.08);--chip:#2a2a2e;--acc:#ff6b6f;--acc-ink:#ffffff;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}}
   :root[data-theme=dark]{--bg:#131314;--card:#1d1d20;--ink:#f0f0f2;--sub:#a1a1a8;--faint:#8b8b92;--line:rgba(255,255,255,.08);--chip:#2a2a2e;--acc:#ff6b6f;--acc-ink:#ffffff;--shadow:none;--lift:0 10px 28px -10px rgba(0,0,0,.6)}
@@ -74,7 +73,7 @@
   .mile .m{flex:1}
   .mile .t{font-size:calc(17px*var(--fs));font-weight:600}
   .mile .d{font-size:calc(14px*var(--fs));color:var(--sub);margin-top:3px}
-  .mile .n{font-family:var(--num);font-size:calc(19px*var(--fs));font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mile .n{line-height:.9;font-family:var(--num);font-size:calc(19px*var(--fs)*var(--numz));font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 
   /* 설정 */
   .group{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -114,7 +113,7 @@
   .pcard .pinb svg{width:16px;height:16px}
   .pcard .meta{position:absolute;left:20px;right:20px;bottom:16px}
   .pcard .tt{display:block;font-size:calc(17px*var(--fs));font-weight:600;text-shadow:0 1px 6px rgba(20,10,6,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pcard .nn{display:block;font-family:var(--num);font-size:calc(48px*var(--fs));font-weight:700;letter-spacing:-.01em;line-height:1.1;margin-top:2px;text-shadow:0 2px 12px rgba(20,10,6,.3);font-variant-numeric:tabular-nums}
+  .pcard .nn{display:block;font-family:var(--num);font-size:calc(48px*var(--fs)*var(--numz));font-weight:700;line-height:.9;margin-top:2px;text-shadow:0 2px 12px rgba(20,10,6,.3);font-variant-numeric:tabular-nums}
   .sk.card{height:192px;border-radius:24px}
   .pick{position:relative;height:152px;border-radius:20px;overflow:hidden;background:var(--bg);border:1.5px dashed color-mix(in srgb,var(--ink) 18%,transparent);display:grid;place-items:center;color:var(--sub);font-weight:600;font-size:calc(16px*var(--fs));width:100%}
   .pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -129,7 +128,7 @@
   .vbtn svg{width:20px;height:20px;stroke-width:1.75}
   .vbtn[hidden]{display:none}
   .cards.v-big .pcard{height:auto;aspect-ratio:4/5}
-  .cards.v-big .pcard .nn{font-size:calc(60px*var(--fs))}
+  .cards.v-big .pcard .nn{line-height:.9;font-size:calc(60px*var(--fs)*var(--numz))}
   .cards.v-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .cards.v-grid .pcard{height:auto;aspect-ratio:1;border-radius:20px}
   .cards.v-grid .pcard .when{top:12px;left:12px;font-size:12px;padding:4px 8px;border-radius:8px}
@@ -137,7 +136,7 @@
   .cards.v-grid .pcard .pinb svg{width:14px;height:14px}
   .cards.v-grid .pcard .meta{left:14px;right:14px;bottom:12px}
   .cards.v-grid .pcard .tt{font-size:calc(14px*var(--fs))}
-  .cards.v-grid .pcard .nn{font-size:calc(32px*var(--fs))}
+  .cards.v-grid .pcard .nn{line-height:.9;font-size:calc(32px*var(--fs)*var(--numz))}
   .lrows{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
   .lrow{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;text-align:left}
   .lrow+.lrow{border-top:1px solid var(--line)}
@@ -147,7 +146,7 @@
   .lrow .pi svg{width:14px;height:14px;margin-right:4px;vertical-align:-1px;color:var(--sub)}
   .lrow .t,.lrow .d{display:block}
   .lrow .d{font-size:calc(14px*var(--fs));color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}
-  .lrow .n{font-family:var(--num);font-size:calc(26px*var(--fs));font-weight:700;color:var(--c);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .lrow .n{line-height:.9;font-family:var(--num);font-size:calc(26px*var(--fs)*var(--numz));font-weight:700;color:var(--c);white-space:nowrap;font-variant-numeric:tabular-nums}
   :root[data-theme=dark] .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}
   @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}}
 
@@ -189,7 +188,7 @@
   /* 상세 */
   .big{text-align:center;padding:10px 0 6px}
   .big .t{font-size:calc(18px*var(--fs));font-weight:600;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:8px}
-  .big .n{font-family:var(--num);font-size:calc(72px*var(--fs));font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .big .n{font-family:var(--num);font-size:calc(72px*var(--fs)*var(--numz));font-weight:700;line-height:.9;margin:8px 0 4px;font-variant-numeric:tabular-nums}
   .big .d{font-size:calc(15px*var(--fs));color:var(--sub)}
   .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 8px}
   .acts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:600;color:var(--sub)}
@@ -202,7 +201,7 @@
   .more{display:block;margin:12px auto 0;color:var(--sub);font-size:14px;font-weight:600;padding:8px 14px}
 
   .prev{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:calc(15px*var(--fs));color:var(--sub);line-height:1.5}
-  .prev b{display:block;font-family:var(--num);font-size:calc(26px*var(--fs));font-weight:700;color:var(--ink)}
+  .prev b{line-height:.9;display:block;font-family:var(--num);font-size:calc(26px*var(--fs)*var(--numz));font-weight:700;color:var(--ink)}
   .prev .types{margin-top:10px}
   .prev .types b{font-size:calc(20px*var(--fs))}
   .gchips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
@@ -212,7 +211,7 @@
   .wprev{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);max-width:340px}
   .wprev .wr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px}
   .wprev .wr span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .wprev .wr b{font-family:var(--num);font-variant-numeric:tabular-nums}
+  .wprev .wr b{line-height:.9;font-family:var(--num);font-size:1.4em;font-variant-numeric:tabular-nums}
   .trow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
   .trow .m{flex:1}
   .trow .t{font-size:calc(17px*var(--fs));font-weight:600}
