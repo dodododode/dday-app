@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_text">#1A1A1C</color>
+    <color name="widget_sub">#7A7A80</color>
+    <color name="widget_accent">#E5484D</color>
+    <string name="widget_empty">앱에서 디데이를\n추가해 보세요</string>
+    <string name="widget_desc">가장 가까운 디데이를 보여 줘요</string>
+</resources>
