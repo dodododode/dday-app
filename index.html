@@ -223,6 +223,13 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
+/* 숫자 글씨체 미리보기: 주소 끝에 ?f=1~4 (1 주아, 2 고운돋움, 3 둥근 숫자, 4 동글) */
+(function(){const F={"1":["Jua","\"Jua\"",400,"-.01em",1],"2":["Gowun+Dodum","\"Gowun Dodum\"",400,"0",1],"3":["Nunito:wght@800","\"Nunito\",-apple-system,\"Apple SD Gothic Neo\",sans-serif",800,"-.02em",1],"4":["Dongle:wght@700","\"Dongle\"",700,"0",1.5]};
+const f=F[new URLSearchParams(location.search).get("f")]; if(!f) return;
+const l=document.createElement("link"); l.rel="stylesheet"; l.href=`https://fonts.googleapis.com/css2?family=${f[0]}&display=swap`; document.head.appendChild(l);
+const st=document.createElement("style"); st.textContent=`:root{--num:${f[1]}} .mile .n,.pcard .nn,.lrow .n,.big .n,.prev b,.wprev .wr b{font-weight:${f[2]}!important;letter-spacing:${f[3]}!important;${f[4]>1?"zoom:"+f[4]+";line-height:.9!important":""}}`; document.head.appendChild(st);})();
+</script>
+<script>
 /* 색 시안 미리보기: 주소 끝에 ?p=1~4 를 붙이면 그 색으로 보여요 (밝은 모드) */
 (function(){const P={"1":["#ffffff","#f6f6f7","#191919","#6b6b70","#efeff1","#e5484d"],"2":["#f6f7f9","#ffffff","#16181d","#666b75","#eceef2","#3b6ef5"],"3":["#fffafb","#ffffff","#2a1f22","#7a6a6e","#fbeef1","#e0567a"],"4":["#ffffff","#f4f4f4","#111111","#6b6b6b","#ececec","#111111"]};
 const c=P[new URLSearchParams(location.search).get("p")]; if(!c) return;
