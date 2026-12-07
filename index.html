@@ -141,6 +141,7 @@
   .lrow{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;text-align:left}
   .lrow+.lrow{border-top:1px solid var(--line)}
   .lrow .th{width:44px;height:44px;border-radius:12px;flex:none;background:var(--c) center/cover no-repeat}
+  .lrow .th{overflow:hidden}.lrow .th img{width:100%;height:100%;object-fit:cover;display:block}
   .lrow .m{flex:1;min-width:0}
   .lrow .t{font-size:calc(17px*var(--fs));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lrow .pi svg{width:14px;height:14px;margin-right:4px;vertical-align:-1px;color:var(--sub)}
@@ -286,7 +287,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.7.1";
+const VERSION = "0.7.2";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -448,7 +449,7 @@ const VIEWS = {
 function rowHtml(it, i){
   const ph = photoURL.get(it.id);
   return `<button class="lrow press" data-open="${it.id}" style="--c:${it.color}">
-    <span class="th" ${ph ? `style="background-image:url('${ph}')"` : ""}></span>
+    <span class="th">${ph ? `<img src="${ph}" alt="">` : ""}</span>
     <span class="m"><span class="t">${it.pinned ? `<span class="pi">${PIN_SVG}</span>` : ""}${esc(it.title)}</span><span class="d">${cardDate(it, i)}</span></span>
     <span class="n">${i.num}</span>
   </button>`;
@@ -558,11 +559,11 @@ const native = (() => {
   }
   return {
     on,
-    status: "",
+    status: on ? "위젯 연결 확인 중" : "",
     widget(json){
       if (!on || json === lastWidget) return; lastWidget = json;
       call("WidgetBridge", "set", {data: json})
-        .then(r => { native.status = (r && r.group === false) ? "위젯 연결 안 됨 (App Group)" : "위젯 연결됨"; })
+        .then(r => { native.status = (r && r.group === false) ? "위젯 연결 안 됨 (App Group)" : (r && r.file === false) ? "위젯 연결 안 됨 (파일 저장 실패)" : `위젯 연결됨 (${JSON.parse(json).items.length}개)`; })
         .catch(e => { native.status = "위젯 연결 안 됨 (" + ((e && e.message) || e) + ")"; lastWidget = ""; })
         .finally(() => { const el = $("#wStat"); if (el) el.textContent = native.status; });
     },
@@ -570,6 +571,7 @@ const native = (() => {
   };
 })();
 function renderSettings(){
+  $("#wStat").textContent = native.status;
   $("#trashN").textContent = trash.length ? `${trash.length}개 ›` : "›";
   const gs = groups();
   if (prefs.widgetGroup !== "all" && !gs.includes(prefs.widgetGroup)) prefs.widgetGroup = "all";
