@@ -16,7 +16,7 @@ struct DDayRow: Identifiable {
     var photo: Bool = false
 }
 
-private struct Payload: Decodable {
+struct Payload: Decodable {
     struct Item: Decodable {
         let id: String?
         let title: String?
@@ -79,7 +79,7 @@ enum DDayStore {
         return UserDefaults(suiteName: appGroup)?.string(forKey: "widget")?.data(using: .utf8)
     }
 
-    private static func payload() -> Payload? {
+    static func payload() -> Payload? {
         guard let data = loadData() else { return nil }
         return try? JSONDecoder().decode(Payload.self, from: data)
     }
