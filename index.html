@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>디데이</title>
+<title>함께 디데이</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <meta name="description" content="광고는 조용하게, 기록은 안전하게. 깔끔한 디데이">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="디데이">
+<meta name="apple-mobile-web-app-title" content="함께 디데이">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   body{word-break:keep-all;overflow-wrap:anywhere}
@@ -162,6 +162,9 @@
   .field>label,.field>.lb{display:block;font-size:calc(14px*var(--fs));font-weight:600;color:var(--sub);margin:0 4px 8px}
   .inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:calc(18px*var(--fs));outline:none;transition:border-color .2s}
   .inp:focus{border-color:var(--acc)}
+  /* iOS 날짜·시간 상자가 화면 밖으로 넘치지 않게 */
+  .inp[type=date],.inp[type=time]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;min-width:0;max-width:100%;min-height:54px;text-align:left;color:var(--ink)}
+  .inp::-webkit-date-and-time-value{text-align:left;margin:0}
   .types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .types button{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 12px;text-align:left;font-size:min(calc(16px*var(--fs)),4vw);font-weight:600;transition:border-color .2s,background-color .2s}
   .types button small{display:block;font-size:12.5px;font-weight:400;color:var(--sub);margin-top:3px}
@@ -231,7 +234,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <body>
 <div id="app">
   <section class="view on" id="v-home">
-    <div class="hhead"><h1>디데이</h1><button class="vbtn press" id="viewBtn" aria-label="보기 방식 바꾸기"></button></div>
+    <div class="hhead"><h1>함께 디데이</h1><button class="vbtn press" id="viewBtn" aria-label="보기 방식 바꾸기"></button></div>
     <div id="home"></div>
   </section>
   <section class="view" id="v-miles">
