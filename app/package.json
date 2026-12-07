@@ -1,0 +1,14 @@
+{
+  "name": "dday-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "copy-web": "rm -rf www && mkdir www && cp -r ../index.html ../lunar.js ../manifest.webmanifest ../sw.js ../privacy.html ../icons ../fonts www/"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
+  }
+}
