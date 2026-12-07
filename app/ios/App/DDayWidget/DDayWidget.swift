@@ -65,9 +65,17 @@ enum DDayStore {
         return Color(red: Double((v >> 16) & 0xff) / 255, green: Double((v >> 8) & 0xff) / 255, blue: Double(v & 0xff) / 255)
     }
 
+    /// 앱이 저장한 위젯 데이터: App Group 파일을 먼저, 없으면 UserDefaults
+    static func loadData() -> Data? {
+        if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?.appendingPathComponent("widget.json"),
+           let d = try? Data(contentsOf: url), !d.isEmpty {
+            return d
+        }
+        return UserDefaults(suiteName: appGroup)?.string(forKey: "widget")?.data(using: .utf8)
+    }
+
     static func rows(on date: Date) -> [DDayRow] {
-        guard let json = UserDefaults(suiteName: appGroup)?.string(forKey: "widget"),
-              let data = json.data(using: .utf8),
+        guard let data = loadData(),
               let payload = try? JSONDecoder().decode(Payload.self, from: data) else { return [] }
         let today = calendar.startOfDay(for: date)
         var out: [DDayRow] = []
@@ -125,7 +133,9 @@ struct Provider: TimelineProvider {
                 entries.append(DDayEntry(date: d, rows: DDayStore.rows(on: d)))
             }
         }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        // 아직 데이터가 없으면 15분 뒤에 다시 읽어요
+        let policy: TimelineReloadPolicy = entries[0].rows.isEmpty ? .after(Date().addingTimeInterval(15 * 60)) : .atEnd
+        completion(Timeline(entries: entries, policy: policy))
     }
 }
 

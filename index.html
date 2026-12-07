@@ -259,7 +259,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
       <div style="font-size:calc(17px*var(--fs))">위젯에 보여줄 그룹</div>
       <div class="chips" id="wGroups" style="margin:12px 0 16px"></div>
       <div class="wprev" id="wPrev"></div>
-      <p class="note">위젯은 가까운 날짜순으로 자동 정렬돼요. 홈 화면을 길게 눌러 <b>함께 디데이</b> 위젯을 추가해 보세요.</p>
+      <p class="note">위젯은 가까운 날짜순으로 자동 정렬돼요. 홈 화면을 길게 눌러 <b>함께 디데이</b> 위젯을 추가해 보세요.</p><p class="note" id="wStat"></p>
     </div>
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
     <div class="sec">정보</div>
@@ -286,7 +286,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.7.0";
+const VERSION = "0.7.1";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -558,7 +558,14 @@ const native = (() => {
   }
   return {
     on,
-    widget(json){ if (!on || json === lastWidget) return; lastWidget = json; call("WidgetBridge", "set", {data: json}).catch(e => console.warn("위젯 실패", e)); },
+    status: "",
+    widget(json){
+      if (!on || json === lastWidget) return; lastWidget = json;
+      call("WidgetBridge", "set", {data: json})
+        .then(r => { native.status = (r && r.group === false) ? "위젯 연결 안 됨 (App Group)" : "위젯 연결됨"; })
+        .catch(e => { native.status = "위젯 연결 안 됨 (" + ((e && e.message) || e) + ")"; lastWidget = ""; })
+        .finally(() => { const el = $("#wStat"); if (el) el.textContent = native.status; });
+    },
     notify(){ if (!on) return; clearTimeout(notiTimer); notiTimer = setTimeout(schedule, 1200); }
   };
 })();
