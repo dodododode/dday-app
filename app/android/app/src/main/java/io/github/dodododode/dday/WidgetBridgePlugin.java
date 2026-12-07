@@ -20,4 +20,11 @@ public class WidgetBridgePlugin extends Plugin {
         DDayWidgetProvider.updateAll(ctx);
         call.resolve();
     }
+
+    /** 사진 위젯은 아직 iOS만 지원해요. 앱이 멈추지 않게 바로 응답해요. */
+    @PluginMethod
+    public void setPhoto(PluginCall call) { call.resolve(); }
+
+    @PluginMethod
+    public void keepPhotos(PluginCall call) { call.resolve(); }
 }

@@ -20,7 +20,7 @@ jobs:
           npx cap sync ios
       - name: Build Debug for simulator
         working-directory: app/ios/App
-        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build | tail -5
+        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > /tmp/build.txt 2>&1 || { grep -E 'error:' -A3 /tmp/build.txt | head -40; tail -15 /tmp/build.txt; exit 1; }; tail -3 /tmp/build.txt
       - name: Run in simulator and collect logs
         working-directory: app/ios/App
         run: |

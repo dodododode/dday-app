@@ -1,5 +1,7 @@
 import WidgetKit
 import SwiftUI
+import AppIntents
+import UIKit
 
 // 앱(웹앱)이 App Group에 저장한 위젯 데이터를 읽어, 그날 기준으로 숫자를 다시 계산합니다.
 private let appGroup = "group.io.github.dodododode.dday"
@@ -11,9 +13,10 @@ struct DDayRow: Identifiable {
     let sub: String
     let color: Color
     let soon: Double
+    var photo: Bool = false
 }
 
-private struct Payload: Decodable {
+struct Payload: Decodable {
     struct Item: Decodable {
         let id: String?
         let title: String?
@@ -24,8 +27,10 @@ private struct Payload: Decodable {
         let start: String?
         let first: Bool?
         let dates: [String]?
+        let photo: Bool?
     }
     let items: [Item]?
+    let all: [Item]?
 }
 
 enum DDayStore {
@@ -74,33 +79,51 @@ enum DDayStore {
         return UserDefaults(suiteName: appGroup)?.string(forKey: "widget")?.data(using: .utf8)
     }
 
-    static func rows(on date: Date) -> [DDayRow] {
-        guard let data = loadData(),
-              let payload = try? JSONDecoder().decode(Payload.self, from: data) else { return [] }
-        let today = calendar.startOfDay(for: date)
-        var out: [DDayRow] = []
-        for (i, it) in (payload.items ?? []).enumerated() {
-            var num = it.num ?? "", sub = it.sub ?? "", soon = Double(i)
-            if it.kind == "since", let startS = it.start, let start = day(startS) {
-                let first = it.first ?? true
-                let n = diff(today, start) + (first ? 1 : 0)
-                if n < (first ? 1 : 0) {
-                    let k = diff(start, today)
-                    num = "D-" + number(k); soon = Double(k)
-                } else {
-                    num = first ? number(n) + "일" : "D+" + number(n); soon = 1e6 + Double(n)
-                }
-                sub = fmt(start) + "부터"
-            } else if it.kind == "count", let ds = it.dates?.compactMap({ day($0) }), !ds.isEmpty {
-                let pick = ds.first(where: { $0 >= today }) ?? ds.last!
-                let k = diff(pick, today)
-                num = k == 0 ? "D-Day" : k > 0 ? "D-" + number(k) : "D+" + number(-k)
-                soon = k >= 0 ? Double(k) : 5e5 - Double(k)
-                sub = fmt(pick)
+    static func payload() -> Payload? {
+        guard let data = loadData() else { return nil }
+        return try? JSONDecoder().decode(Payload.self, from: data)
+    }
+
+    static func row(_ it: Payload.Item, index i: Int, today: Date) -> DDayRow {
+        var num = it.num ?? "", sub = it.sub ?? "", soon = Double(i)
+        if it.kind == "since", let startS = it.start, let start = day(startS) {
+            let first = it.first ?? true
+            let n = diff(today, start) + (first ? 1 : 0)
+            if n < (first ? 1 : 0) {
+                let k = diff(start, today)
+                num = "D-" + number(k); soon = Double(k)
+            } else {
+                num = first ? number(n) + "일" : "D+" + number(n); soon = 1e6 + Double(n)
             }
-            out.append(DDayRow(id: it.id ?? String(i), title: it.title ?? "", num: num, sub: sub, color: color(it.color), soon: soon))
+            sub = fmt(start) + "부터"
+        } else if it.kind == "count", let ds = it.dates?.compactMap({ day($0) }), !ds.isEmpty {
+            let pick = ds.first(where: { $0 >= today }) ?? ds.last!
+            let k = diff(pick, today)
+            num = k == 0 ? "D-Day" : k > 0 ? "D-" + number(k) : "D+" + number(-k)
+            soon = k >= 0 ? Double(k) : 5e5 - Double(k)
+            sub = fmt(pick)
         }
-        return out.sorted { $0.soon < $1.soon }
+        return DDayRow(id: it.id ?? String(i), title: it.title ?? "", num: num, sub: sub, color: color(it.color), soon: soon, photo: it.photo ?? false)
+    }
+
+    /// '가까운 디데이' 위젯: 설정에서 고른 그룹
+    static func rows(on date: Date) -> [DDayRow] {
+        let today = calendar.startOfDay(for: date)
+        return (payload()?.items ?? []).enumerated().map { row($1, index: $0, today: today) }.sorted { $0.soon < $1.soon }
+    }
+
+    /// '디데이 고르기' 위젯: 모든 디데이
+    static func allRows(on date: Date) -> [DDayRow] {
+        let today = calendar.startOfDay(for: date)
+        let p = payload()
+        return (p?.all ?? p?.items ?? []).enumerated().map { row($1, index: $0, today: today) }.sorted { $0.soon < $1.soon }
+    }
+
+    static func photo(_ id: String) -> UIImage? {
+        let safe = String(id.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == "-" })
+        guard let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?
+            .appendingPathComponent("photos/\(safe).jpg") else { return nil }
+        return UIImage(contentsOfFile: url.path)
     }
 }
 
@@ -231,8 +254,8 @@ struct DDayWidget: Widget {
             DDayWidgetView(entry: entry)
                 .containerBackground(for: .widget) { Color(UIColor.systemBackground) }
         }
-        .configurationDisplayName("함께 디데이")
-        .description("가장 가까운 디데이를 보여 줘요. 설정에서 고른 그룹만 보여요.")
+        .configurationDisplayName("가까운 디데이")
+        .description("가까운 디데이를 순서대로 보여 줘요. 앱 설정에서 고른 그룹만 보여요.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
@@ -240,6 +263,7 @@ struct DDayWidget: Widget {
 @main
 struct DDayWidgetBundle: WidgetBundle {
     var body: some Widget {
+        DDayPickWidget()
         DDayWidget()
     }
 }

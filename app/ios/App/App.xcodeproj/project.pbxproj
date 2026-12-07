@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0695CB81C62765153B63B0A0 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D40ECCC47B0E0FEA94C10DD /* AppIntents.framework */; };
 		12318BCF3EBA4E2605D124F1 /* DDayWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A06B5608A19CEA2272587B09 /* DDayWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		15D796B8CC25664C481DEC9C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6229EF44B59ABCF2B17A4DF2 /* Foundation.framework */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
@@ -18,6 +19,7 @@
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		682CFB1395A9A6CA308BF25C /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A908D69CCE26F7C085FE0F2 /* MainViewController.swift */; };
+		80D88514852AC991F47FCBED /* PickWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E25EB8E220103EF0EFAE7C10 /* PickWidget.swift */; };
 		84435E74253DBEAC4140BEA8 /* DDayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7622F81268E3F9527ADA940B /* DDayWidget.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		C275906178E3E86F3C82A49E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C48A067228C7FFBA9DBC4C8 /* WidgetKit.framework */; };
@@ -51,6 +53,7 @@
 
 /* Begin PBXFileReference section */
 		10343A7D5FDE07B661CFD82C /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
+		2D40ECCC47B0E0FEA94C10DD /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/AppIntents.framework; sourceTree = DEVELOPER_DIR; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		33F57F72D98517F668D42276 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
@@ -71,6 +74,7 @@
 		A06B5608A19CEA2272587B09 /* DDayWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DDayWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D7BE100AA15B23915AC3C604 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		DA5C5C64E75A0213A8134A27 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		E25EB8E220103EF0EFAE7C10 /* PickWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PickWidget.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,6 +85,7 @@
 				15D796B8CC25664C481DEC9C /* Foundation.framework in Frameworks */,
 				C275906178E3E86F3C82A49E /* WidgetKit.framework in Frameworks */,
 				FD8D67208F031F4DDC5B255A /* SwiftUI.framework in Frameworks */,
+				0695CB81C62765153B63B0A0 /* AppIntents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,6 +145,7 @@
 				6229EF44B59ABCF2B17A4DF2 /* Foundation.framework */,
 				6C48A067228C7FFBA9DBC4C8 /* WidgetKit.framework */,
 				DA5C5C64E75A0213A8134A27 /* SwiftUI.framework */,
+				2D40ECCC47B0E0FEA94C10DD /* AppIntents.framework */,
 			);
 			name = iOS;
 			sourceTree = "<group>";
@@ -150,6 +156,7 @@
 				7622F81268E3F9527ADA940B /* DDayWidget.swift */,
 				33F57F72D98517F668D42276 /* Info.plist */,
 				5A471C67DECCA1AD2AAC5361 /* DDayWidget.entitlements */,
+				E25EB8E220103EF0EFAE7C10 /* PickWidget.swift */,
 			);
 			name = DDayWidget;
 			path = DDayWidget;
@@ -273,6 +280,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				84435E74253DBEAC4140BEA8 /* DDayWidget.swift in Sources */,
+				80D88514852AC991F47FCBED /* PickWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
