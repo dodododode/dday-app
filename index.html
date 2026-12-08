@@ -1095,7 +1095,7 @@ addEventListener("hashchange", () => { const shared = readShared(); if (shared) 
 // 자정이 지나면 숫자 새로 고침
 document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 setInterval(render, 60000);
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js", {updateViaCache: "none"});
 </script>
 </body>
 </html>
