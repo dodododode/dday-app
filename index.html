@@ -158,6 +158,25 @@
   :root[data-theme=dark] .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}
   @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lrow .n{color:color-mix(in srgb,var(--c) 60%,#fff)}}
 
+  /* 기념일 준비 카드 */
+  .prep{position:relative;background:var(--card);border-radius:24px;padding:16px 16px 14px;margin-bottom:16px}
+  .prep-x{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--faint)}
+  .prep-x svg{width:16px;height:16px}
+  .prep-top{display:flex;align-items:center;gap:12px;width:100%;padding-right:32px;text-align:left}
+  .prep-th{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;background:var(--bg) center/cover no-repeat}
+  .prep-th svg{width:30px;height:30px}
+  .prep-m{flex:1;min-width:0}
+  .prep-l{display:block;font-size:calc(16px*var(--fs));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prep-d{display:block;font-size:calc(13px*var(--fs));color:var(--sub);margin-top:2px}
+  .prep-n{font-family:var(--num);font-size:calc(30px*var(--fs)*var(--numz));font-weight:700;line-height:.9;color:var(--acc);white-space:nowrap}
+  .prep-h{font-size:calc(18px*var(--fs));font-weight:700;margin:14px 2px 10px}
+  .prep-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .prep-c button{display:flex;align-items:center;gap:8px;padding:12px 10px;text-align:left;white-space:nowrap;border-radius:14px;background:var(--bg);font-size:min(calc(15px*var(--fs)),3.9vw);font-weight:600;color:var(--ink);transition:background-color .2s,color .2s}
+  .prep-c svg{width:18px;height:18px;flex:none;padding:2px;border-radius:50%;border:1.5px solid var(--line);color:transparent;box-sizing:content-box;transition:background-color .2s,color .2s,border-color .2s}
+  .prep-c button.on{color:var(--sub)}
+  .prep-c button.on svg{background:var(--acc);border-color:var(--acc);color:#fff}
+  .prep-p{font-size:calc(13px*var(--fs));color:var(--sub);margin:10px 2px 0}
+
   /* 종류 고르기 */
   .sheet.tall{min-height:92dvh}
   .ptitle{font-size:calc(22px*var(--fs));font-weight:700;line-height:1.4;margin:6px 4px 20px}
@@ -340,7 +359,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.9.1";
+const VERSION = "0.10.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -507,6 +526,36 @@ function rowHtml(it, i){
     <span class="n">${i.num}</span>
   </button>`;
 }
+/* 기념일 준비 카드: 커플 기념일이 2주 안이면 첫 화면 맨 위에 */
+const PREP = "dday.prep.v1", PREP_ITEMS = ["선물 고르기", "식당 예약", "편지 쓰기", "꽃 주문"];
+let prep = load(PREP, {});
+const COUPLE_RE = /사귄|만난|연애|결혼|커플|고백|프러포즈|데이트|여친|남친|여자친구|남자친구|연인|신랑|신부/;
+const isCouple = it => it.couple || it.group === "연인" || COUPLE_RE.test(it.title);
+function nextPrep(){
+  const t = today(), end = addDays(t, 14), cands = [];
+  for (const it of items) {
+    if (!isCouple(it)) continue;
+    if (it.type === "since") { const m = milestones(it, 200).find(m => m.date >= t); if (m && m.date <= end) cands.push({it, label: `${it.title} ${m.label}`, date: m.date}); }
+    else if (it.type === "yearly" || it.type === "until") { const d = nextDate(it, t); if (d && d >= t && d <= end) cands.push({it, label: it.title, date: d}); }
+  }
+  return cands.map(c => ({...c, key: `${c.it.id}|${ymd(c.date)}`})).filter(c => !(prep[c.key] || {}).hide).sort((a,b) => a.date - b.date)[0];
+}
+function prepHtml(){
+  const c = nextPrep(); if (!c) return "";
+  const k = diffDays(c.date, today()), done = (prep[c.key] || {}).done || [], ph = photoURL.get(c.it.id);
+  const head = k === 0 ? "오늘이에요, 축하해요" : k <= 3 ? "준비를 마무리할 때예요" : k <= 7 ? "선물 준비할 때예요" : "곧 다가와요, 미리 챙겨 볼까요";
+  return `<section class="prep" style="--c:${c.it.color}">
+    <button class="prep-x press" data-prephide="${c.key}" aria-label="이번 기념일 카드 숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="prep-top press" data-open="${c.it.id}">
+      <span class="prep-th"${ph ? ` style="background-image:url('${ph}')"` : ""}>${ph ? "" : art("heart")}</span>
+      <span class="prep-m"><span class="prep-l">${esc(c.label)}</span><span class="prep-d">${fmtShort(c.date)}</span></span>
+      <span class="prep-n">${k ? "D-" + k : "D-Day"}</span>
+    </button>
+    <p class="prep-h">${head}</p>
+    <div class="prep-c">${PREP_ITEMS.map(x => `<button class="press${done.includes(x) ? " on" : ""}" data-prep="${c.key}" data-pi="${x}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${x}</button>`).join("")}</div>
+    <p class="prep-p">${done.length ? `${PREP_ITEMS.length}개 중 ${done.length}개 준비했어요` : "준비한 것을 눌러 체크해 두세요"}</p>
+  </section>`;
+}
 function renderHome(){
   if (!VIEWS[prefs.view]) prefs.view = "wide";
   const vb = $("#viewBtn"), v = VIEWS[prefs.view];
@@ -521,7 +570,7 @@ function renderHome(){
   if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
   const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
   const arr = sorted(prefs.homeGroup);
-  el.innerHTML = chips + (prefs.view === "list"
+  el.innerHTML = prepHtml() + chips + (prefs.view === "list"
     ? `<div class="lrows">${arr.map(({it, i}) => rowHtml(it, i)).join("")}</div>`
     : `<div class="cards v-${prefs.view}">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`);
 }
@@ -779,7 +828,7 @@ function editSheet(it, tpl){
   draft = it ? JSON.parse(JSON.stringify(it)) : {id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title: "", type: presetType || "until", date: ymd(addDays(t, presetType === "since" ? 0 : 30)), first: true, lunar: false, lm: 1, ld: 1, leap: false, color: COLORS[items.length % COLORS.length], group: prefs.homeGroup !== "all" ? prefs.homeGroup : "", pinned: false, notify: {on: true, before: [0, 1], time: "09:00"}, created: Date.now()};
   if (presetType === "since" || presetType === "yearly") draft.date = ymd(t);
   if (tpl && typeof tpl === "object") {
-    Object.assign(draft, {title: tpl.t || "", first: !!tpl.f, color: COLORS[tpl.c], _label: tpl.l, _ph: tpl.ph, _name: tpl.n});
+    Object.assign(draft, {couple: tpl.k === "커플" || undefined, title: tpl.t || "", first: !!tpl.f, color: COLORS[tpl.c], _label: tpl.l, _ph: tpl.ph, _name: tpl.n});
     if (tpl.lu) { draft.lunar = true; const c = new KoreanLunarCalendar(); if (c.setSolarDate(t.getFullYear(), t.getMonth()+1, t.getDate())) { const l = c.getLunarCalendar(); draft.lm = l.month; draft.ld = l.day; } }
   }
   drawEdit(!!it);
@@ -995,6 +1044,10 @@ $("#gearBtn").onclick = () => tab("set");
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o && !sheet.contains(o)) return detailSheet(o.dataset.open);
   if (e.target.closest("#emptyAdd")) return pickSheet();
+  const pc = e.target.closest("[data-prep]");
+  if (pc) { const r = prep[pc.dataset.prep] ||= {done: []}; r.done ||= []; const x = pc.dataset.pi; r.done = r.done.includes(x) ? r.done.filter(y => y !== x) : [...r.done, x]; localStorage.setItem(PREP, JSON.stringify(prep)); return renderHome(); }
+  const pxh = e.target.closest("[data-prephide]");
+  if (pxh) { (prep[pxh.dataset.prephide] ||= {done: []}).hide = true; localStorage.setItem(PREP, JSON.stringify(prep)); renderHome(); return toast("이번 기념일 카드를 숨겼어요"); }
   const q = e.target.closest("[data-quick]"); if (q) return editSheet(null, q.dataset.quick);
   if (e.target.closest("#viewBtn")) { prefs.view = VIEWS[prefs.view].next; savePrefs(); renderHome(); return toast(`${VIEWS[prefs.view].name} 보기`); }
   const hg = e.target.closest("[data-hgroup]"); if (hg) { prefs.homeGroup = hg.dataset.hgroup; savePrefs(); return renderHome(); }
