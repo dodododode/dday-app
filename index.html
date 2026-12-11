@@ -264,6 +264,7 @@
   .big .t{font-size:calc(18px*var(--fs));font-weight:600;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:8px}
   .big .n{font-family:var(--num);font-size:calc(72px*var(--fs)*var(--numz));font-weight:700;line-height:.9;margin:8px 0 4px;font-variant-numeric:tabular-nums}
   .big .d{font-size:calc(15px*var(--fs));color:var(--sub)}
+  .policy{line-height:1.7;font-size:15px}.policy h1{font-size:22px;margin:0 0 4px}.policy h2{font-size:17px;margin:22px 0 4px}.policy p{margin:6px 0;color:var(--ink)}.policy a{color:var(--acc)}
   .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 8px}
   .acts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:600;color:var(--sub)}
   .acts button svg{width:24px;height:24px;color:var(--ink);stroke-width:1.75}
@@ -338,7 +339,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
     <div class="sec">정보</div>
     <div class="group">
-      <a class="row press" href="privacy.html" style="color:inherit;text-decoration:none"><div>개인정보처리방침</div><span class="v">›</span></a>
+      <button class="row press" id="privacyBtn" style="width:100%;text-align:left;color:inherit;font:inherit"><div>개인정보처리방침</div><span class="v">›</span></button>
       <div class="row"><div>버전</div><span class="v" id="ver"></span></div>
     </div>
     <p class="note" style="margin:16px 4px">모든 디데이는 이 기기 안에만 저장돼요. 폰을 바꾸기 전에는 백업 파일을 만들어 두세요.</p>
@@ -359,7 +360,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.10.0";
+const VERSION = "0.10.1";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -961,9 +962,11 @@ function detailSheet(id, showAll = false){
     <div class="acts">
       <button class="press" data-act="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>수정</button>
       <button class="press" data-act="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v7"/></svg>${it.pinned ? "고정 해제" : "고정"}</button>
-      <button class="press" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>함께 보기</button>
+      <button class="press" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>공유</button>
       <button class="press del" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>삭제</button>
     </div>
+    <button class="btn press" data-act="share" style="margin:0 0 6px">링크 보내서 함께 세기</button>
+    <p class="note" style="text-align:center;margin:0 0 8px">받은 사람이 링크를 누르면 같은 디데이가 추가돼요</p>
     ${ms.length ? `<div class="sec">기념일</div>${shown.map(m => { const k = diffDays(m.date, t); return `<div class="ms${k < 0 ? " past" : ""}${m === ms[nextIdx] ? " next" : ""}" style="--c:${it.color}"><b>${m.label}</b><span class="when">${fmt(m.date)}<br>${k === 0 ? "오늘" : k > 0 ? "D-" + k.toLocaleString() : (-k).toLocaleString() + "일 전"}</span></div>`; }).join("")}
       ${showAll ? "" : `<button class="more press" data-act="all">전체 보기</button>`}` : ""}`);
   $("#sheetBody").onclick = e => {
@@ -972,13 +975,7 @@ function detailSheet(id, showAll = false){
     if (a === "edit") return editSheet(it);
     if (a === "pin") { it.pinned = !it.pinned; save(); render(); return detailSheet(id); }
     if (a === "all") return detailSheet(id, true);
-    if (a === "share") {
-      const link = shareLink(it);
-      const text = `${it.title} ${i.num}\n같은 디데이를 함께 세어요 👉 ${link}`;
-      if (navigator.share) navigator.share({text}).catch(() => {});
-      else navigator.clipboard?.writeText(text).then(() => toast("링크를 복사했어요"));
-      return;
-    }
+    if (a === "share") return shareSheet(it);
     if (a === "del") {
       trash.unshift({...it, deletedAt: Date.now()});
       items = items.filter(x => x.id !== id); save(); render(); closeSheet(); toast("휴지통으로 옮겼어요");
@@ -1009,6 +1006,57 @@ function shareLink(it){
   const base = location.hostname.endsWith("github.io") ? location.origin + location.pathname : SHARE_BASE;
   return base + "#add=" + b64u(JSON.stringify(o));
 }
+/* 공유 창: 링크를 보여 주고, 보내기·복사 */
+function copyText(text){
+  const old = () => { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); let ok = false; try { ok = document.execCommand("copy"); } catch(e) {} ta.remove(); return ok; };
+  const done = ok => toast(ok ? "링크를 복사했어요" : "링크를 길게 눌러 복사해 주세요");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(old()));
+  else done(old());
+}
+async function sendShare(text, link){
+  const cap = window.Capacitor;
+  if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.nativePromise) {
+    try { await cap.nativePromise("Share", "share", {title: "함께 디데이", text, dialogTitle: "디데이 공유"}); return; }
+    catch(e) { if (/cancel/i.test(String(e && (e.message || e)))) return; }
+  }
+  if (navigator.share) { try { await navigator.share({text}); return; } catch(e) { if (e.name === "AbortError") return; } }
+  copyText(text);
+}
+function shareSheet(it){
+  const i = info(it), link = shareLink(it);
+  const text = `${it.title} ${i.num}\n같은 디데이를 함께 세어요 👉 ${link}`;
+  openSheet(`<h2>함께 세기 링크</h2>
+    <p class="note" style="margin:0 0 12px">이 링크를 연인이나 친구에게 보내면, 받은 사람이 눌러서 같은 디데이를 바로 추가할 수 있어요.</p>
+    <div class="big" style="--c:${it.color}"><div class="t"><span class="dot"></span>${esc(it.title)}</div><div class="n">${i.num}</div><div class="d">${i.sub}</div></div>
+    <div id="shLink" style="margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:13px;line-height:1.5;color:var(--sub);word-break:break-all;user-select:text;-webkit-user-select:text">${esc(link)}</div>
+    <button class="btn press" id="shSend" style="margin-top:14px">카톡·문자로 보내기</button>
+    <button class="btn ghost press" id="shCopy">링크 복사</button>
+    <button class="btn ghost press" id="shBack">뒤로</button>`);
+  $("#sheetBody").onclick = e => {
+    if (e.target.id === "shSend") sendShare(text, link);
+    if (e.target.id === "shCopy") copyText(text);
+    if (e.target.id === "shBack") detailSheet(it.id);
+  };
+}
+
+/* 개인정보처리방침: 앱 안 창으로 열어 언제든 닫을 수 있게 */
+async function privacySheet(){
+  let body = "<p>불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>";
+  try {
+    const html = await (await fetch("privacy.html", {cache: "no-cache"})).text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll("script,style,.back").forEach(n => n.remove());
+    body = doc.body.innerHTML;
+  } catch(e) {}
+  openSheet(`<div style="display:flex;justify-content:flex-end;margin:-4px 0 -8px"><button class="press" data-close="1" style="padding:8px 14px;border-radius:12px;background:var(--chip);color:var(--ink);font-weight:600;font-size:15px">닫기</button></div><div class="policy">${body}</div><button class="btn press" id="pvClose" style="margin-top:22px">닫기</button>`);
+  sheet.classList.add("tall");
+  $("#sheetBody").onclick = e => {
+    const a = e.target.closest("a[href^='http']");
+    if (a) { e.preventDefault(); window.open(a.href, "_blank"); return; }
+    if (e.target.id === "pvClose" || e.target.closest("[data-close]")) closeSheet();
+  };
+}
+
 function readShared(){
   const m = location.hash.match(/^#add=([\w-]+)/); if (!m) return null;
   history.replaceState(null, "", location.pathname + location.search);
@@ -1087,6 +1135,7 @@ $("#fileImport").onchange = async e => {
 };
 
 $("#ver").textContent = VERSION;
+$("#privacyBtn").onclick = privacySheet;
 applyPrefs();
 // 처음 열 때 잠깐 스켈레톤
 $("#home").innerHTML = `<div class="cards"><div class="sk card"></div><div class="sk card"></div><div class="sk card"></div></div>`;
