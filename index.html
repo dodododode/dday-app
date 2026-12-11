@@ -360,7 +360,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.10.1";
+const VERSION = "0.11.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -618,6 +618,22 @@ function writeWidget(){ // 홈 화면 위젯이 이 값을 읽어요
   native.widget(json);
   native.photos();
   native.notify();
+}
+
+/* ---------- 앱에서만: 아래 배너 광고 1개 (AdMob) ----------
+   진짜 광고 ID를 받으면 아래 AD_IDS만 바꾸면 돼요. 지금은 구글 테스트 광고 ID. */
+const AD_IDS = {ios: "ca-app-pub-3940256099942544/2934735716", android: "ca-app-pub-3940256099942544/6300978111"};
+const AD_TEST = AD_IDS.ios.startsWith("ca-app-pub-3940256099942544");
+async function startAds(){
+  const cap = window.Capacitor;
+  if (!(cap && cap.isNativePlatform && cap.isNativePlatform() && cap.nativePromise)) return;
+  if (localStorage.getItem("dday.noads") === "1") return; // 광고 제거 평생권(나중에)
+  const plat = cap.getPlatform ? cap.getPlatform() : "ios";
+  try {
+    await cap.nativePromise("AdMob", "initialize", {initializeForTesting: AD_TEST});
+    document.body.classList.add("native-ads");
+    await cap.nativePromise("AdMob", "showBanner", {adId: plat === "android" ? AD_IDS.android : AD_IDS.ios, adSize: "BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: AD_TEST});
+  } catch(e) { console.log("[ads] " + (e && (e.message || e))); }
 }
 
 /* ---------- 앱(iOS·Android)에서만: 위젯 보내기, 기념일 알림 ---------- */
@@ -1135,6 +1151,7 @@ $("#fileImport").onchange = async e => {
 };
 
 $("#ver").textContent = VERSION;
+setTimeout(startAds, 600);
 $("#privacyBtn").onclick = privacySheet;
 applyPrefs();
 // 처음 열 때 잠깐 스켈레톤
