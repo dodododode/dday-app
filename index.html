@@ -365,7 +365,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.11.1";
+const VERSION = "0.11.2";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -626,8 +626,8 @@ function writeWidget(){ // 홈 화면 위젯이 이 값을 읽어요
 }
 
 /* ---------- 앱에서만: 아래 배너 광고 1개 (AdMob) ----------
-   진짜 광고 ID를 받으면 아래 AD_IDS만 바꾸면 돼요. 지금은 구글 테스트 광고 ID. */
-const AD_IDS = {ios: "ca-app-pub-3940256099942544/2934735716", android: "ca-app-pub-3940256099942544/6300978111"};
+   진짜 광고 ID (12-11 K). 앱 ID는 Info.plist·strings.xml에 있어요. */
+const AD_IDS = {ios: "ca-app-pub-2140991225624029/7094782457", android: "ca-app-pub-2140991225624029/9219090755"};
 const AD_TEST = AD_IDS.ios.startsWith("ca-app-pub-3940256099942544");
 async function startAds(){
   const cap = window.Capacitor;
