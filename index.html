@@ -94,6 +94,11 @@
   body.native-ads #adSlot{display:block}
   body.native-ads #app{padding-bottom:calc(env(safe-area-inset-bottom) + 176px)}
   body.native-ads nav{transform:translate(-50%,-56px)}
+  /* 앱에서 배너가 맨 아래를 차지하니, 올라오는 창·알림 글씨는 배너 위에서 끝나게 */
+  body.native-ads .sheet{bottom:calc(56px + env(safe-area-inset-bottom));max-height:calc(92dvh - 56px - env(safe-area-inset-bottom));padding-bottom:16px;border-radius:26px}
+  body.native-ads .sheet:not(.on){transform:translateY(calc(105% + 56px + env(safe-area-inset-bottom) + 20px))}
+  body.native-ads .sheet.tall{min-height:calc(92dvh - 56px - env(safe-area-inset-bottom))}
+  body.native-ads .toast{bottom:calc(env(safe-area-inset-bottom) + 140px)}
 
   /* 떠 있는 아래 탭: 아이콘 아래 이름 + 오른쪽 둥근 추가 버튼 */
   nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom),10px) + 6px);display:flex;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--lift);z-index:10}
@@ -360,7 +365,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 
 <script src="lunar.js"></script>
 <script>
-const VERSION = "0.11.0";
+const VERSION = "0.11.1";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
