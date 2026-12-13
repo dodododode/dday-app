@@ -299,6 +299,66 @@
   .trow button{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
   .toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom),8px) + 84px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s var(--ease);z-index:40;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* 사주 궁합 */
+  .ghe{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-bottom:14px;border-radius:20px;background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+  .ghe .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--bg);flex:none}
+  .ghe .ic svg{width:34px;height:34px}
+  .ghe .m{flex:1;min-width:0}
+  .ghe b{display:block;font-size:calc(17px*var(--fs));font-weight:700}
+  .ghe small{display:block;font-size:calc(13px*var(--fs));color:var(--sub);margin-top:2px}
+  .ghe .go{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap}
+  .ghp{background:var(--bg);border-radius:18px;padding:14px 16px 16px;margin-bottom:12px}
+  .ghp .who{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:10px}
+  .ghp .who i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+  .ghp .who.b i{background:#6c8cff}
+  .ghp input.nm{width:100%;border:0;border-bottom:1px solid var(--line);background:none;outline:none;padding:6px 2px 10px;font-size:calc(19px*var(--fs));font-weight:600}
+  .ghp input.nm::placeholder{color:var(--faint);font-weight:500}
+  .ghd{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-top:12px}
+  .ghd select,.ghh{appearance:none;-webkit-appearance:none;width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 10px;font-size:calc(16px*var(--fs));text-align:center;color:var(--ink)}
+  .ghr{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .ghr .seg{margin-left:0}
+  .ghr .ghh{flex:1;text-align:left;padding-left:14px}
+  .ghr label{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);white-space:nowrap}
+  .ghload{text-align:center;padding:60px 0 40px}
+  .ghload .hh{display:block;width:72px;height:72px;margin:0 auto 18px;animation:beat 1s var(--ease) infinite}
+  @keyframes beat{50%{transform:scale(1.12)}}
+  .ghload b{font-size:calc(18px*var(--fs))}
+  .ghload p{color:var(--sub);margin-top:6px;font-size:14px}
+  .ghtop{text-align:center;padding:4px 0 6px}
+  .ghtop .names{font-size:calc(18px*var(--fs));font-weight:700}
+  .ghtop .names span{color:var(--acc)}
+  .ghtop .sc{font-family:var(--num);font-size:calc(84px*var(--fs)*var(--numz));font-weight:700;line-height:.9;color:var(--acc);margin-top:8px;font-variant-numeric:tabular-nums}
+  .ghtop .sc small{font-size:.4em;margin-left:2px}
+  .ghtop .one{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--bg));font-size:calc(15px*var(--fs));font-weight:700}
+  .ghw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 6px}
+  .ghw>div{background:var(--bg);border-radius:16px;padding:12px 10px 10px;text-align:center}
+  .ghw .nm{font-size:14px;font-weight:700}
+  .ghw .sub{font-size:12px;color:var(--sub);margin:2px 0 8px}
+  .pil{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px}
+  .pil div{display:flex;flex-direction:column;gap:3px}
+  .pil em{font-style:normal;font-size:10.5px;color:var(--faint)}
+  .pil span{display:block;border-radius:8px;padding:5px 0 3px;font-size:17px;font-weight:700;line-height:1.05;color:#fff}
+  .pil span small{display:block;font-size:10px;font-weight:600;opacity:.85}
+  .e0{background:#4f9a6a}.e1{background:#e5484d}.e2{background:#c4973b}.e3{background:#9aa0a8}.e4{background:#3d5a80}
+  .ghs{margin-top:22px}
+  .ghs h3{display:flex;align-items:center;gap:8px;font-size:calc(17px*var(--fs));font-weight:700;margin:0 2px 8px}
+  .ghs h3 .tag{font-size:12px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg));padding:3px 8px;border-radius:8px}
+  .ghs p,.ghs li{font-size:calc(15.5px*var(--fs));line-height:1.7;color:var(--ink)}
+  .ghs .box{background:var(--bg);border-radius:16px;padding:14px 16px}
+  .ghs .box+.box{margin-top:8px}
+  .ghs .box b{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+  .ghs ul{padding-left:18px}
+  .elb{display:grid;grid-template-columns:22px 1fr 1fr;align-items:center;gap:6px 8px;font-size:13px;margin-bottom:10px}
+  .elb .h{font-weight:700;color:var(--sub);text-align:center}
+  .elb .bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+  .elb .bar i{display:block;height:100%;border-radius:5px}
+  .ghlock{position:relative;margin-top:22px;border-radius:20px;overflow:hidden}
+  .ghlock .blur{max-height:420px;overflow:hidden;filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+  .ghlock .cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:linear-gradient(to bottom,transparent,var(--card) 45%)}
+  .ghlock .cta b{font-size:calc(18px*var(--fs))}
+  .ghlock .cta p{font-size:14px;color:var(--sub);line-height:1.5}
+  .ghlock .cta .btn{max-width:320px}
+  .ghimg{width:100%;border-radius:18px;display:block;box-shadow:var(--shadow)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -364,8 +424,9 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <div class="toast" id="toast"></div>
 
 <script src="lunar.js"></script>
+<script src="saju.js"></script>
 <script>
-const VERSION = "0.11.2";
+const VERSION = "0.12.0";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -569,14 +630,14 @@ function renderHome(){
   vb.innerHTML = `${v.svg}<span>${v.name}</span>`;
   const el = $("#home");
   if (!items.length) {
-    el.innerHTML = `<div class="empty"><button class="bigadd press" id="emptyAdd" aria-label="디데이 추가">${svg("plus")}</button><b>첫 디데이를 만들어 보세요</b><p>사귄 날, 생일, 시험까지<br>골라서 바로 세어 드려요.</p></div>`;
+    el.innerHTML = `<div class="empty"><button class="bigadd press" id="emptyAdd" aria-label="디데이 추가">${svg("plus")}</button><b>첫 디데이를 만들어 보세요</b><p>사귄 날, 생일, 시험까지<br>골라서 바로 세어 드려요.</p></div>` + `<div style="margin-top:24px">${ghEntry()}</div>`;
     return;
   }
   const gs = groups();
   if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
   const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
   const arr = sorted(prefs.homeGroup);
-  el.innerHTML = prepHtml() + chips + (prefs.view === "list"
+  el.innerHTML = prepHtml() + ghEntry() + chips + (prefs.view === "list"
     ? `<div class="lrows">${arr.map(({it, i}) => rowHtml(it, i)).join("")}</div>`
     : `<div class="cards v-${prefs.view}">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`);
 }
@@ -1101,6 +1162,138 @@ function receiveSheet(it){
   };
 }
 
+/* ---------- 사주 궁합 (990원) ----------
+   생일 두 개 → 기기 안에서 만세력 계산 → 미리 써 둔 풀이. 서버·AI 없음.
+   점수·한 줄·사주 원국은 무료, 자세한 풀이는 990원(한 커플마다 한 번 결제하면 계속 열림). */
+const GH = "dday.gh.v1", GH_PRICE = "990원", GH_PRODUCT = "io.github.dodododode.dday.gunghap";
+let gh = Object.assign({a: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, b: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, paid: []}, load(GH, {}));
+const ghSave = () => localStorage.setItem(GH, JSON.stringify(gh));
+ART.gh = '<path fill="#ff6b6b" d="M19 38s-13-7.4-13-17.2a7.3 7.3 0 0 1 13-4.7 7.3 7.3 0 0 1 13 4.7C32 30.6 19 38 19 38z"/><path fill="#8ec5ff" d="M31 41s-10-5.7-10-13.2a5.6 5.6 0 0 1 10-3.6 5.6 5.6 0 0 1 10 3.6C41 35.3 31 41 31 41z"/><ellipse fill="#fff" opacity=".55" cx="12.5" cy="19" rx="2.2" ry="3.6" transform="rotate(-30 12.5 19)"/>';
+const ghEntry = () => `<button class="ghe press" id="ghOpen"><span class="ic">${art("gh")}</span><span class="m"><b>우리 둘 사주 궁합</b><small>생일만 넣으면 바로 풀어 드려요</small></span><span class="go">보기 ›</span></button>`;
+const ghKey = (A, B) => [A, B].map(p => `${p.y}-${p.m}-${p.d}-${p.lunar ? "L" + (p.leap ? 1 : 0) : "S"}-${p.hour ?? "x"}`).sort().join("|");
+function ghSolar(p){ // 음력이면 양력으로
+  if (!p.lunar) return {y: p.y, m: p.m, d: p.d};
+  const s = lunarToSolar(p.y, p.m, p.d, p.leap); return s && {y: s.getFullYear(), m: s.getMonth() + 1, d: s.getDate()};
+}
+function ghPerson(k){
+  const p = gh[k], thisY = new Date().getFullYear(), maxD = p.lunar ? 30 : dim(p.y, p.m - 1);
+  const opt = (a, b, v, suf) => Array.from({length: b - a + 1}, (_, i) => a + i).map(n => `<option value="${n}"${n === v ? " selected" : ""}>${n}${suf}</option>`).join("");
+  return `<div class="ghp" data-p="${k}">
+    <div class="who${k === "b" ? " b" : ""}"><i></i>${k === "a" ? "나" : "상대"}</div>
+    <input class="nm" data-f="name" maxlength="8" placeholder="${k === "a" ? "내 이름" : "상대 이름"}" value="${esc(p.name)}">
+    <div class="ghd"><select data-f="y" aria-label="태어난 해">${opt(1940, thisY, p.y, "년")}</select><select data-f="m" aria-label="월">${opt(1, 12, p.m, "월")}</select><select data-f="d" aria-label="일">${opt(1, maxD, Math.min(p.d, maxD), "일")}</select></div>
+    <div class="ghr"><div class="seg" data-f="cal"><button class="${p.lunar ? "" : "on"}" data-v="0">양력</button><button class="${p.lunar ? "on" : ""}" data-v="1">음력</button></div>
+      ${p.lunar ? `<label><input type="checkbox" data-f="leap"${p.leap ? " checked" : ""}>윤달</label>` : ""}
+      <select class="ghh" data-f="hour" aria-label="태어난 시"><option value="">태어난 시 모름</option>${Saju.HOURS.map(h => `<option value="${h.i}"${p.hour === h.i ? " selected" : ""}>${h.name} ${h.range}</option>`).join("")}</select></div>
+  </div>`;
+}
+function ghInput(){
+  openSheet(`<h2 style="margin-bottom:6px">우리 둘 사주 궁합</h2>
+    <p class="note" style="margin:0 4px 16px">생년월일로 사주 여덟 글자를 뽑아, 일간·일지·띠·오행으로 두 사람의 궁합을 풀어 드려요. 태어난 시를 알면 더 정확해요.</p>
+    <div id="ghForm">${ghPerson("a")}${ghPerson("b")}</div>
+    <button class="btn press" id="ghGo">궁합 보기</button>
+    <p class="note" style="text-align:center;margin-top:12px">입력한 생일은 이 폰에만 저장돼요.</p>`);
+  sheet.classList.add("tall");
+  const body = $("#sheetBody");
+  const set = (k, f, v) => { gh[k][f] = v; ghSave(); };
+  body.oninput = body.onchange = e => {
+    const box = e.target.closest("[data-p]"); if (!box) return;
+    const k = box.dataset.p, f = e.target.dataset.f;
+    if (f === "name") set(k, "name", e.target.value.trim());
+    else if (f === "leap") set(k, "leap", e.target.checked);
+    else if (f === "hour") set(k, "hour", e.target.value === "" ? null : +e.target.value);
+    else if (f === "y" || f === "m" || f === "d") { set(k, f, +e.target.value); if (f !== "d") box.outerHTML = ghPerson(k); }
+  };
+  body.onclick = e => {
+    const sb = e.target.closest("[data-f=cal] button");
+    if (sb) { const box = sb.closest("[data-p]"), k = box.dataset.p; set(k, "lunar", sb.dataset.v === "1"); if (!gh[k].lunar) set(k, "leap", false); box.outerHTML = ghPerson(k); return; }
+    if (e.target.id === "ghGo") ghRun();
+  };
+}
+function ghRun(){
+  const A = gh.a, B = gh.b;
+  if (!A.name || !B.name) return toast("두 사람 이름을 넣어 주세요");
+  const sa = ghSolar(A), sb = ghSolar(B);
+  if (!sa || !sb) return toast("음력 날짜를 다시 확인해 주세요");
+  openSheet(`<div class="ghload"><svg class="hh" viewBox="0 0 48 48">${ART.gh}</svg><b>두 사람의 사주를 펼치는 중</b><p>만세력으로 여덟 글자를 뽑고 있어요</p></div>`);
+  sheet.classList.add("tall");
+  setTimeout(() => ghResult(), 1400);
+}
+const EL_COL = ["#4f9a6a","#e5484d","#c4973b","#9aa0a8","#3d5a80"];
+function ghPil(p){
+  const labels = ["년", "월", "일", "시"], cols = p.pillars.map((x, i) => ({...x, l: labels[i]})).reverse(); // 전통 순서: 시 일 월 년
+  return `<div class="pil" style="--n:${cols.length}">${cols.map(c => `<div><em>${c.l}</em><span class="e${c.se}">${c.sh}<small>${c.s}</small></span><span class="e${c.be}">${c.bh}<small>${c.b}</small></span></div>`).join("")}</div>`;
+}
+function ghElBars(r){
+  const [a, b] = r.people, mx = Math.max(...a.el, ...b.el, 1);
+  return `<div class="elb"><span></span><span class="h">${esc(a.name)}</span><span class="h">${esc(b.name)}</span>
+    ${Saju.EL.map((n, i) => `<span class="h">${n}</span><span class="bar"><i style="width:${a.el[i] / mx * 100}%;background:${EL_COL[i]}"></i></span><span class="bar"><i style="width:${b.el[i] / mx * 100}%;background:${EL_COL[i]}"></i></span>`).join("")}</div>`;
+}
+function ghDetail(r){
+  const [a, b] = r.people;
+  const good = r.good.length ? r.good.map(g => `${g.y === new Date().getFullYear() ? "" : g.y + "년 "}${g.m}월${g.strong ? " (특히 좋아요)" : ""}`).join(", ") : "올해는 특별히 튀는 달 없이 고르게 흘러가요";
+  return `
+  <div class="ghs"><h3>성격 궁합 <span class="tag">일간</span></h3>
+    <div class="box"><b>${esc(a.name)} · ${a.ilgan} · ${a.image}</b><p>${a.text}</p></div>
+    <div class="box"><b>${esc(b.name)} · ${b.ilgan} · ${b.image}</b><p>${b.text}</p></div>
+    <div class="box"><b>두 사람은</b><p>${r.stemText}</p></div></div>
+  <div class="ghs"><h3>배우자 궁합 <span class="tag">일지</span></h3><div class="box"><p>${r.dayText}</p></div></div>
+  <div class="ghs"><h3>띠 궁합 <span class="tag">연지</span></h3><div class="box"><p>${r.ttiText}</p></div></div>
+  <div class="ghs"><h3>오행 궁합 <span class="tag">목화토금수</span></h3><div class="box">${ghElBars(r)}<p>${r.elText}</p></div></div>
+  <div class="ghs"><h3>조심할 점</h3><div class="box"><p>${r.careTxt}</p></div></div>
+  <div class="ghs"><h3>싸웠을 때 이렇게 풀어 주세요</h3>
+    <div class="box"><b>${esc(a.name)}님과 화해할 때</b><p>${a.makeup}</p></div>
+    <div class="box"><b>${esc(b.name)}님과 화해할 때</b><p>${b.makeup}</p></div></div>
+  <div class="ghs"><h3>잘 맞는 데이트</h3><div class="box"><ul>${r.dates.map(d => `<li>${d}</li>`).join("")}</ul></div></div>
+  <div class="ghs"><h3>함께 좋은 달</h3><div class="box"><p>${good}</p><p class="note" style="margin-top:6px">여행, 고백, 기념일 이벤트를 이 달에 잡아 보세요.</p></div></div>`;
+}
+function ghResult(){
+  const A = {...gh.a, ...ghSolar(gh.a)}, B = {...gh.b, ...ghSolar(gh.b)};
+  const r = Saju.analyze(A, B), key = ghKey(gh.a, gh.b), paid = gh.paid.includes(key);
+  const [a, b] = r.people;
+  const sub = p => `${p.tti} · ${p.ilgan}${p.hasHour ? "" : " · 시 모름"}`;
+  openSheet(`<div class="ghtop"><div class="names">${esc(a.name)} <span>♥</span> ${esc(b.name)}</div><div class="sc">${r.score}<small>점</small></div><div class="one">${r.one}</div></div>
+    <div class="ghw"><div><div class="nm">${esc(a.name)}</div><div class="sub">${sub(a)}</div>${ghPil(a)}</div><div><div class="nm">${esc(b.name)}</div><div class="sub">${sub(b)}</div>${ghPil(b)}</div></div>
+    ${paid ? ghDetail(r) : `<div class="ghlock"><div class="blur">${ghDetail(r)}</div>
+      <div class="cta"><b>두 사람의 자세한 궁합 풀이</b><p>성격·배우자·띠·오행 궁합, 싸웠을 때 푸는 법,<br>잘 맞는 데이트, 함께 좋은 달까지</p><button class="btn press" id="ghBuy">${GH_PRICE}으로 전체 풀이 보기</button></div></div>`}
+    <button class="btn ${paid ? "" : "ghost "}press" id="ghCard" style="margin-top:22px">궁합 카드 공유하기</button>
+    <button class="btn ghost press" id="ghEdit">생일 다시 넣기</button>`);
+  sheet.classList.add("tall");
+  $("#sheetBody").onclick = e => {
+    if (e.target.id === "ghBuy") ghBuy(key);
+    if (e.target.id === "ghCard") ghCard(r);
+    if (e.target.id === "ghEdit") ghInput();
+  };
+}
+/* 결제: 앱에서는 애플·구글 인앱결제(다음 단계에서 연결), 웹 미리보기는 결제 없이 열어 봐요 */
+async function ghBuy(key){
+  const unlock = () => { if (!gh.paid.includes(key)) gh.paid.push(key); ghSave(); ghResult(); toast("전체 풀이가 열렸어요"); };
+  if (window.ghStore && window.ghStore.buy) { try { if (await window.ghStore.buy(GH_PRODUCT)) unlock(); } catch(e) { toast("결제를 마치지 못했어요"); } return; }
+  if (native.on) return toast("결제 준비 중이에요. 다음 업데이트에서 열려요");
+  openSheet(`<h2>미리보기 화면이에요</h2><p class="note" style="margin:0 4px 16px;font-size:15px">앱에서는 여기서 애플·구글 결제 창이 떠요. 웹 미리보기에서는 결제 없이 전체 풀이를 열어 볼 수 있어요.</p><button class="btn press" id="ghFree">결제 없이 열어 보기</button><button class="btn ghost press" id="ghBack">뒤로</button>`);
+  $("#sheetBody").onclick = e => { if (e.target.id === "ghFree") unlock(); if (e.target.id === "ghBack") ghResult(); };
+}
+/* 공유 카드: 1080×1350 그림 */
+async function ghCard(r){
+  const [a, b] = r.people, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), sans = '-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  try { await document.fonts.load('700 100px "DdayNum"'); } catch(e) {}
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fdeeee"; x.beginPath(); x.roundRect(60, 60, W - 120, H - 120, 56); x.fill();
+  x.textAlign = "center"; x.fillStyle = "#e5484d"; x.font = `700 40px ${sans}`; x.fillText("우리 둘 사주 궁합", W / 2, 190);
+  x.fillStyle = "#191919"; x.font = `700 64px ${sans}`; x.fillText(`${a.name}  ♥  ${b.name}`, W / 2, 300);
+  x.fillStyle = "#e5484d"; x.font = `700 400px "DdayNum",${sans}`; x.fillText(String(r.score), W / 2 - 40, 690);
+  x.font = `700 110px ${sans}`; x.fillText("점", W / 2 + (r.score >= 100 ? 230 : 190), 690);
+  x.fillStyle = "#191919"; x.font = `700 50px ${sans}`; x.fillText(r.one, W / 2, 820);
+  x.fillStyle = "#6b6b70"; x.font = `500 38px ${sans}`;
+  x.fillText(`${a.name} ${a.ilgan} ${a.image}`, W / 2, 930); x.fillText(`${b.name} ${b.ilgan} ${b.image}`, W / 2, 990);
+  x.fillStyle = "#e5484d"; x.font = `700 36px ${sans}`; x.fillText("함께 디데이", W / 2, 1210);
+  const url = c.toDataURL("image/png"), blob = await (await fetch(url)).blob(), file = new File([blob], "우리-궁합.png", {type: "image/png"});
+  if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch(e) { if (e.name === "AbortError") return; } }
+  openSheet(`<h2>궁합 카드</h2><img class="ghimg" src="${url}" alt="궁합 카드"><p class="note" style="text-align:center;margin:12px 0">그림을 길게 눌러 저장하거나 공유하세요.</p><button class="btn ghost press" id="ghBack">뒤로</button>`);
+  $("#sheetBody").onclick = e => { if (e.target.id === "ghBack") ghResult(); };
+}
+
 /* ---------- 탭·이벤트 ---------- */
 function tab(name){
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
@@ -1113,6 +1306,7 @@ $("#gearBtn").onclick = () => tab("set");
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o && !sheet.contains(o)) return detailSheet(o.dataset.open);
   if (e.target.closest("#emptyAdd")) return pickSheet();
+  if (e.target.closest("#ghOpen")) return ghInput();
   const pc = e.target.closest("[data-prep]");
   if (pc) { const r = prep[pc.dataset.prep] ||= {done: []}; r.done ||= []; const x = pc.dataset.pi; r.done = r.done.includes(x) ? r.done.filter(y => y !== x) : [...r.done, x]; localStorage.setItem(PREP, JSON.stringify(prep)); return renderHome(); }
   const pxh = e.target.closest("[data-prephide]");

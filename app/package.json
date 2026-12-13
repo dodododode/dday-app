@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "copy-web": "rm -rf www && mkdir www && cp -r ../index.html ../lunar.js ../manifest.webmanifest ../sw.js ../privacy.html ../icons ../fonts www/"
+    "copy-web": "rm -rf www && mkdir www && cp -r ../index.html ../lunar.js ../saju.js ../manifest.webmanifest ../sw.js ../privacy.html ../icons ../fonts www/"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",
