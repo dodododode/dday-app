@@ -411,6 +411,22 @@
   .psum em{display:block;height:100%;background:var(--acc);border-radius:4px}
   .psum b{font-family:"Doodle",sans-serif;font-size:20px;text-align:right;margin:0;color:var(--ink)}
   .ghs .box p+p{margin-top:10px}
+  .ghb{gap:4px;padding:0 12px 0 10px;margin-right:-4px}
+  .ghb svg{width:20px;height:18px}
+  .ghb span{font-family:"Doodle",sans-serif;font-size:19px;font-weight:700;letter-spacing:-.04em}
+  .ghprice div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+  .ghprice div+div{border-top:1.5px dashed var(--line)}
+  .ghprice span{font-size:calc(15px*var(--fs));font-weight:600}
+  .ghprice small{display:block;font-size:12.5px;font-weight:400;color:var(--sub);margin-top:3px;line-height:1.4}
+  .ghprice b{font-family:"Doodle",sans-serif;font-size:22px;color:var(--sub);white-space:nowrap;margin:0}
+  .ghprice b.p{color:var(--acc);font-size:26px}
+  .hhead{gap:6px}
+  .hhead h1{font-size:min(calc(28px*var(--fs)),6.6vw)}
+  .hhead .vbtn{padding:0 10px 0 9px;gap:4px}
+  .hhead .ibtn{margin-left:2px}
+  .ghprice span{flex:1}
+  .ghs .ghprice b{display:inline;font-size:24px;color:var(--ink);padding-right:2px;margin:0}
+  .ghs .ghprice b.p{color:var(--acc);font-size:26px}
   .ghimg{width:100%;border-radius:18px;display:block;box-shadow:var(--shadow)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -426,7 +442,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <body>
 <div id="app">
   <section class="view on" id="v-home">
-    <div class="hhead"><h1>함께 디데이</h1><button class="vbtn press" id="viewBtn" aria-label="보기 방식 바꾸기"></button><button class="ibtn press" id="gearBtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="hhead"><h1>함께 디데이</h1><button class="vbtn press" id="viewBtn" aria-label="보기 방식 바꾸기"></button><button class="vbtn ghb press" id="ghOpen" aria-label="커플 궁합 보기"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20s-9-5.4-9-12a4.6 4.6 0 0 1 9-1.6A4.6 4.6 0 0 1 21 8c0 6.6-9 12-9 12z" fill="#e5484d" stroke="#191919" stroke-width="1.8" stroke-linejoin="round"/></svg><span>궁합</span></button><button class="ibtn press" id="gearBtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div id="home"></div>
   </section>
   <section class="view" id="v-miles">
@@ -479,7 +495,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <script src="lunar.js"></script>
 <script src="saju.js"></script>
 <script>
-const VERSION = "0.12.0";
+const VERSION = "0.12.1";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -683,14 +699,14 @@ function renderHome(){
   vb.innerHTML = `${v.svg}<span>${v.name}</span>`;
   const el = $("#home");
   if (!items.length) {
-    el.innerHTML = `<div class="empty"><button class="bigadd press" id="emptyAdd" aria-label="디데이 추가">${svg("plus")}</button><b>첫 디데이를 만들어 보세요</b><p>사귄 날, 생일, 시험까지<br>골라서 바로 세어 드려요.</p></div>` + `<div style="margin-top:24px">${ghEntry()}</div>`;
+    el.innerHTML = `<div class="empty"><button class="bigadd press" id="emptyAdd" aria-label="디데이 추가">${svg("plus")}</button><b>첫 디데이를 만들어 보세요</b><p>사귄 날, 생일, 시험까지<br>골라서 바로 세어 드려요.</p></div>`;
     return;
   }
   const gs = groups();
   if (prefs.homeGroup !== "all" && !gs.includes(prefs.homeGroup)) prefs.homeGroup = "all";
   const chips = gs.length ? `<div class="gchips">${["all", ...gs].map(g => `<button class="press${prefs.homeGroup === g ? " on" : ""}" data-hgroup="${esc(g)}">${g === "all" ? "전체" : esc(g)}</button>`).join("")}</div>` : "";
   const arr = sorted(prefs.homeGroup);
-  el.innerHTML = prepHtml() + ghEntry() + chips + (prefs.view === "list"
+  el.innerHTML = prepHtml() + chips + (prefs.view === "list"
     ? `<div class="lrows">${arr.map(({it, i}) => rowHtml(it, i)).join("")}</div>`
     : `<div class="cards v-${prefs.view}">${arr.map(({it, i}) => cardHtml(it, i)).join("")}</div>`);
 }
@@ -1242,6 +1258,21 @@ function ghPerson(k){
       <select class="ghh" data-f="hour" aria-label="태어난 시"><option value="">태어난 시 모름</option>${Saju.HOURS.map(h => `<option value="${h.i}"${p.hour === h.i ? " selected" : ""}>${h.name} ${h.range}</option>`).join("")}</select></div>
   </div>`;
 }
+function ghIntro(){
+  openSheet(`<div class="ghcats">${GH_CATS}</div>
+    <div class="ghtop"><div class="names" style="font-size:calc(34px*var(--fs))">우리 궁합 몇 점일까?</div></div>
+    <p class="note" style="text-align:center;margin:6px 4px 18px;font-size:15px">두 사람 생일로 사주 여덟 글자를 뽑아<br>진짜 사주 궁합을 봐 드려요.</p>
+    <div class="ghs" style="margin-top:0"><div class="box ghprice">
+      <div><span>궁합 점수 + 한 줄 요약 + 사주 원국</span><b>무료</b></div>
+      <div><span>12가지 파트별 점수와 풀이<small>성격·연애·대화·속궁합·결혼·재물·띠·오행, 화해법, 데이트, 좋은 달</small></span><b class="p">990원</b></div>
+      <div><span>궁합 카드 공유</span><b>무료</b></div>
+    </div></div>
+    <p class="note" style="text-align:center;margin:10px 4px 14px">990원은 한 커플당 한 번만 내면 계속 다시 볼 수 있어요.</p>
+    <button class="btn press" id="ghStart">무료로 궁합 점수 보기</button>
+    <button class="btn ghost press" data-close="1">닫기</button>`);
+  sheet.classList.add("tall");
+  $("#sheetBody").onclick = e => { if (e.target.id === "ghStart") ghInput(); if (e.target.closest("[data-close]")) closeSheet(); };
+}
 function ghInput(){
   openSheet(`<div class="ghcats">${GH_CATS}</div><h2 style="margin-bottom:6px;text-align:center">우리 둘 사주 궁합</h2>
     <p class="note" style="margin:0 4px 16px;text-align:center">생년월일로 사주 여덟 글자를 뽑아, 일간·일지·띠·오행으로 두 사람의 궁합을 풀어 드려요. 태어난 시를 알면 더 정확해요.</p>
@@ -1379,7 +1410,7 @@ $("#gearBtn").onclick = () => tab("set");
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o && !sheet.contains(o)) return detailSheet(o.dataset.open);
   if (e.target.closest("#emptyAdd")) return pickSheet();
-  if (e.target.closest("#ghOpen")) return ghInput();
+  if (e.target.closest("#ghOpen")) return ghIntro();
   const pc = e.target.closest("[data-prep]");
   if (pc) { const r = prep[pc.dataset.prep] ||= {done: []}; r.done ||= []; const x = pc.dataset.pi; r.done = r.done.includes(x) ? r.done.filter(y => y !== x) : [...r.done, x]; localStorage.setItem(PREP, JSON.stringify(prep)); return renderHome(); }
   const pxh = e.target.closest("[data-prephide]");
