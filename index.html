@@ -307,6 +307,22 @@
   .ghe b{display:block;font-size:calc(17px*var(--fs));font-weight:700}
   .ghe small{display:block;font-size:calc(13px*var(--fs));color:var(--sub);margin-top:2px}
   .ghe .go{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap}
+  .ghe{position:relative;overflow:hidden;padding:18px 18px 18px 12px;gap:6px;background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+  .ghe .cats{width:150px;flex:none}
+  .ghe .cats svg{display:block;width:100%;height:auto}
+  .ghe b{font-size:calc(20px*var(--fs));line-height:1.3;margin:2px 0 10px}
+  .ghe small{margin:0}
+  .ghe .go{display:inline-block;padding:8px 14px;border-radius:14px;background:var(--acc);color:#fff;font-size:14px}
+  .ghe .c1{animation:sway 2.6s ease-in-out infinite;transform-origin:30px 70px}
+  .ghe .c2{animation:sway 2.6s ease-in-out -1.3s infinite;transform-origin:94px 70px}
+  .ghe .hb,.ghcats .hb{animation:beat 1.4s ease-in-out infinite;transform-origin:62px 8px}
+  @keyframes sway{50%{transform:rotate(-4deg)}}
+  .ghcats{width:180px;margin:4px auto 10px}
+  .ghcats svg{display:block;width:100%;height:auto}
+  .ghcats.sm{width:130px;margin-bottom:6px}
+  .ghcats.bob .c1{animation:hop .7s ease-in-out infinite}
+  .ghcats.bob .c2{animation:hop .7s ease-in-out -.35s infinite}
+  @keyframes hop{50%{transform:translateY(-5px)}}
   .ghp{background:var(--bg);border-radius:18px;padding:14px 16px 16px;margin-bottom:12px}
   .ghp .who{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:10px}
   .ghp .who i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
@@ -1169,7 +1185,13 @@ const GH = "dday.gh.v1", GH_PRICE = "990원", GH_PRODUCT = "io.github.dodododode
 let gh = Object.assign({a: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, b: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, paid: []}, load(GH, {}));
 const ghSave = () => localStorage.setItem(GH, JSON.stringify(gh));
 ART.gh = '<path fill="#ff6b6b" d="M19 38s-13-7.4-13-17.2a7.3 7.3 0 0 1 13-4.7 7.3 7.3 0 0 1 13 4.7C32 30.6 19 38 19 38z"/><path fill="#8ec5ff" d="M31 41s-10-5.7-10-13.2a5.6 5.6 0 0 1 10-3.6 5.6 5.6 0 0 1 10 3.6C41 35.3 31 41 31 41z"/><ellipse fill="#fff" opacity=".55" cx="12.5" cy="19" rx="2.2" ry="3.6" transform="rotate(-30 12.5 19)"/>';
-const ghEntry = () => `<button class="ghe press" id="ghOpen"><span class="ic">${art("gh")}</span><span class="m"><b>우리 둘 사주 궁합</b><small>생일만 넣으면 바로 풀어 드려요</small></span><span class="go">보기 ›</span></button>`;
+/* 궁합 고양이 두 마리 (직접 그린 그림) */
+function ghCat(x, fur, stripe, bow, flip){
+  const t = `translate(${x} 0)${flip ? " translate(56 0) scale(-1 1)" : ""}`;
+  return `<g transform="${t}"><path d="M44 62c8 0 12-6 8-11" fill="none" stroke="${fur}" stroke-width="5" stroke-linecap="round"/><ellipse cx="28" cy="58" rx="17" ry="11" fill="${fur}"/><path d="M9 30 L12 9 L24 21 Z M47 30 L44 9 L32 21 Z" fill="${fur}" stroke="${fur}" stroke-width="4" stroke-linejoin="round"/><path d="M13 24 L14.5 14 L20 20 Z M43 24 L41.5 14 L36 20 Z" fill="#ffb3b8"/><ellipse cx="28" cy="34" rx="21" ry="17.5" fill="${fur}"/><path d="M28 17v6M22 18l1.5 5M34 18l-1.5 5" stroke="${stripe}" stroke-width="2.6" stroke-linecap="round"/><path d="M17 34q3.5-3.5 7 0M32 34q3.5-3.5 7 0" fill="none" stroke="#3a2e2a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="15.5" cy="39.5" rx="4" ry="2.6" fill="#ff9aa2" opacity=".7"/><ellipse cx="40.5" cy="39.5" rx="4" ry="2.6" fill="#ff9aa2" opacity=".7"/><path d="M26 38.5h4l-2 2z" fill="#ff7a85"/><path d="M28 40.5q-1.5 2.5-4 1.5M28 40.5q1.5 2.5 4 1.5" fill="none" stroke="#3a2e2a" stroke-width="1.6" stroke-linecap="round"/><path d="M21 50.5l7 3 7-3-2 5h-10z" fill="${bow}"/><circle cx="28" cy="54.5" r="2.4" fill="#ffd34d"/></g>`;
+}
+const GH_CATS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 74" aria-hidden="true"><g class="c1">${ghCat(2, "#ffd9a8", "#f0a560", "#e5484d", false)}</g><g class="c2">${ghCat(66, "#e4e1ee", "#c3bed3", "#6c8cff", true)}</g><path d="M44 60c6 6 30 6 36 0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/><path class="hb" d="M62 14s-7-4-7-9a3.6 3.6 0 0 1 7-1.2A3.6 3.6 0 0 1 69 5c0 5-7 9-7 9z" fill="#e5484d"/></svg>`;
+const ghEntry = () => `<button class="ghe press" id="ghOpen"><span class="cats">${GH_CATS}</span><span class="m"><small>사주로 보는</small><b>우리 궁합은<br>몇 점일까?</b><span class="go">궁합 보러 가기</span></span></button>`;
 const ghKey = (A, B) => [A, B].map(p => `${p.y}-${p.m}-${p.d}-${p.lunar ? "L" + (p.leap ? 1 : 0) : "S"}-${p.hour ?? "x"}`).sort().join("|");
 function ghSolar(p){ // 음력이면 양력으로
   if (!p.lunar) return {y: p.y, m: p.m, d: p.d};
@@ -1188,8 +1210,8 @@ function ghPerson(k){
   </div>`;
 }
 function ghInput(){
-  openSheet(`<h2 style="margin-bottom:6px">우리 둘 사주 궁합</h2>
-    <p class="note" style="margin:0 4px 16px">생년월일로 사주 여덟 글자를 뽑아, 일간·일지·띠·오행으로 두 사람의 궁합을 풀어 드려요. 태어난 시를 알면 더 정확해요.</p>
+  openSheet(`<div class="ghcats">${GH_CATS}</div><h2 style="margin-bottom:6px;text-align:center">우리 둘 사주 궁합</h2>
+    <p class="note" style="margin:0 4px 16px;text-align:center">생년월일로 사주 여덟 글자를 뽑아, 일간·일지·띠·오행으로 두 사람의 궁합을 풀어 드려요. 태어난 시를 알면 더 정확해요.</p>
     <div id="ghForm">${ghPerson("a")}${ghPerson("b")}</div>
     <button class="btn press" id="ghGo">궁합 보기</button>
     <p class="note" style="text-align:center;margin-top:12px">입력한 생일은 이 폰에만 저장돼요.</p>`);
@@ -1215,7 +1237,7 @@ function ghRun(){
   if (!A.name || !B.name) return toast("두 사람 이름을 넣어 주세요");
   const sa = ghSolar(A), sb = ghSolar(B);
   if (!sa || !sb) return toast("음력 날짜를 다시 확인해 주세요");
-  openSheet(`<div class="ghload"><svg class="hh" viewBox="0 0 48 48">${ART.gh}</svg><b>두 사람의 사주를 펼치는 중</b><p>만세력으로 여덟 글자를 뽑고 있어요</p></div>`);
+  openSheet(`<div class="ghload"><div class="ghcats bob">${GH_CATS}</div><b>고양이들이 사주를 펼치는 중</b><p>만세력으로 두 사람의 여덟 글자를 뽑고 있어요</p></div>`);
   sheet.classList.add("tall");
   setTimeout(() => ghResult(), 1400);
 }
@@ -1252,10 +1274,10 @@ function ghResult(){
   const r = Saju.analyze(A, B), key = ghKey(gh.a, gh.b), paid = gh.paid.includes(key);
   const [a, b] = r.people;
   const sub = p => `${p.tti} · ${p.ilgan}${p.hasHour ? "" : " · 시 모름"}`;
-  openSheet(`<div class="ghtop"><div class="names">${esc(a.name)} <span>♥</span> ${esc(b.name)}</div><div class="sc">${r.score}<small>점</small></div><div class="one">${r.one}</div></div>
+  openSheet(`<div class="ghtop"><div class="ghcats sm">${GH_CATS}</div><div class="names">${esc(a.name)} <span>♥</span> ${esc(b.name)}</div><div class="sc">${r.score}<small>점</small></div><div class="one">${r.one}</div></div>
     <div class="ghw"><div><div class="nm">${esc(a.name)}</div><div class="sub">${sub(a)}</div>${ghPil(a)}</div><div><div class="nm">${esc(b.name)}</div><div class="sub">${sub(b)}</div>${ghPil(b)}</div></div>
     ${paid ? ghDetail(r) : `<div class="ghlock"><div class="blur">${ghDetail(r)}</div>
-      <div class="cta"><b>두 사람의 자세한 궁합 풀이</b><p>성격·배우자·띠·오행 궁합, 싸웠을 때 푸는 법,<br>잘 맞는 데이트, 함께 좋은 달까지</p><button class="btn press" id="ghBuy">${GH_PRICE}으로 전체 풀이 보기</button></div></div>`}
+      <div class="cta"><b>고양이가 다 풀어 놨어요</b><p>성격·배우자·띠·오행 궁합, 싸웠을 때 푸는 법,<br>잘 맞는 데이트, 함께 좋은 달까지</p><button class="btn press" id="ghBuy">${GH_PRICE}으로 전체 풀이 보기</button></div></div>`}
     <button class="btn ${paid ? "" : "ghost "}press" id="ghCard" style="margin-top:22px">궁합 카드 공유하기</button>
     <button class="btn ghost press" id="ghEdit">생일 다시 넣기</button>`);
   sheet.classList.add("tall");
@@ -1280,14 +1302,15 @@ async function ghCard(r){
   try { await document.fonts.load('700 100px "DdayNum"'); } catch(e) {}
   x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#fdeeee"; x.beginPath(); x.roundRect(60, 60, W - 120, H - 120, 56); x.fill();
-  x.textAlign = "center"; x.fillStyle = "#e5484d"; x.font = `700 40px ${sans}`; x.fillText("우리 둘 사주 궁합", W / 2, 190);
-  x.fillStyle = "#191919"; x.font = `700 64px ${sans}`; x.fillText(`${a.name}  ♥  ${b.name}`, W / 2, 300);
-  x.fillStyle = "#e5484d"; x.font = `700 400px "DdayNum",${sans}`; x.fillText(String(r.score), W / 2 - 40, 690);
-  x.font = `700 110px ${sans}`; x.fillText("점", W / 2 + (r.score >= 100 ? 230 : 190), 690);
-  x.fillStyle = "#191919"; x.font = `700 50px ${sans}`; x.fillText(r.one, W / 2, 820);
+  x.textAlign = "center"; x.fillStyle = "#e5484d"; x.font = `700 40px ${sans}`; x.fillText("우리 둘 사주 궁합", W / 2, 170);
+  try { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(GH_CATS); await im.decode(); x.drawImage(im, W / 2 - 190, 210, 380, 227); } catch(e) {}
+  x.fillStyle = "#191919"; x.font = `700 60px ${sans}`; x.fillText(`${a.name}  ♥  ${b.name}`, W / 2, 520);
+  x.fillStyle = "#e5484d"; x.font = `700 400px "DdayNum",${sans}`; x.fillText(String(r.score), W / 2 - 40, 850);
+  x.font = `700 110px ${sans}`; x.fillText("점", W / 2 + 190, 850);
+  x.fillStyle = "#191919"; x.font = `700 50px ${sans}`; x.fillText(r.one, W / 2, 960);
   x.fillStyle = "#6b6b70"; x.font = `500 38px ${sans}`;
-  x.fillText(`${a.name} ${a.ilgan} ${a.image}`, W / 2, 930); x.fillText(`${b.name} ${b.ilgan} ${b.image}`, W / 2, 990);
-  x.fillStyle = "#e5484d"; x.font = `700 36px ${sans}`; x.fillText("함께 디데이", W / 2, 1210);
+  x.fillText(`${a.name} ${a.ilgan} ${a.image}`, W / 2, 1050); x.fillText(`${b.name} ${b.ilgan} ${b.image}`, W / 2, 1105);
+  x.fillStyle = "#e5484d"; x.font = `700 36px ${sans}`; x.fillText("함께 디데이", W / 2, 1220);
   const url = c.toDataURL("image/png"), blob = await (await fetch(url)).blob(), file = new File([blob], "우리-궁합.png", {type: "image/png"});
   if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch(e) { if (e.name === "AbortError") return; } }
   openSheet(`<h2>궁합 카드</h2><img class="ghimg" src="${url}" alt="궁합 카드"><p class="note" style="text-align:center;margin:12px 0">그림을 길게 눌러 저장하거나 공유하세요.</p><button class="btn ghost press" id="ghBack">뒤로</button>`);
