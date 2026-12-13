@@ -1,6 +1,6 @@
 // 디데이 서비스 워커: 한 번 열면 인터넷 없이도 열리게 저장
-const V = "dday-v17";
-const CORE = ["./", "index.html", "lunar.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "fonts/dongle-bold.woff2"];
+const V = "dday-v19";
+const CORE = ["./", "index.html", "lunar.js", "saju.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "fonts/dongle-bold.woff2", "fonts/gaegu-bold.woff2"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
