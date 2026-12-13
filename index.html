@@ -23,6 +23,7 @@
      MOMENT 사진 카드 + 숫자. 숫자만 동글(Dongle, 둥글고 귀여운 글씨)로, 나머지는 시스템 고딕
      SIGNATURE 바탕체로 쓴 날짜 숫자 "279일"
      MOTION 눌림, 올라오는 창, 처음 열 때 스켈레톤. 반복하는 움직임 없음 */
+  @font-face{font-family:"Doodle";src:url(fonts/gaegu-bold.woff2) format("woff2");font-weight:100 900;font-display:swap}
   @font-face{font-family:"DdayNum";src:url(fonts/dongle-bold.woff2) format("woff2");font-weight:100 900;font-display:swap}
   :root{color-scheme:light dark;
     --bg:#ffffff;--card:#f6f6f7;--ink:#191919;--sub:#6b6b70;--faint:#8a8a90;--line:rgba(25,25,25,.07);--chip:#efeff1;
@@ -374,28 +375,32 @@
   .ghlock .cta b{font-size:calc(18px*var(--fs))}
   .ghlock .cta p{font-size:14px;color:var(--sub);line-height:1.5}
   .ghlock .cta .btn{max-width:320px}
-  /* 궁합: 힙한 스티커 스타일 (굵은 선 + 그림자 블록) */
-  .ghe{position:relative;overflow:visible;display:flex;align-items:center;gap:4px;padding:20px 12px 18px 20px;margin:4px 0 18px;border-radius:22px;background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-  .ghe:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-  .ghe .new{position:absolute;top:-11px;left:16px;transform:rotate(-6deg);background:#ffcf3f;color:#191919;border:2px solid #191919;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:900;letter-spacing:.04em}
+  /* 궁합: 낙서 스타일 (손글씨 + 삐뚤빼뚤 선, 12-13 K 선택. 나중에 유행 따라 바꿀 예정) */
+  .ghe,.ghp,.ghw>div,.ghs .box,.ghtop .one,#ghGo,.ghlock .cta .btn,.ghe .go{border:2.5px solid var(--ink);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+  .ghe{position:relative;display:flex;align-items:center;gap:4px;padding:18px 10px 16px 20px;margin:4px 0 18px;background:color-mix(in srgb,#ffe9df 70%,var(--card))}
   .ghe .m{flex:1}
-  .ghe small{font-size:13px;font-weight:600;color:var(--sub)}
-  .ghe b{font-size:calc(24px*var(--fs));font-weight:900;line-height:1.25;letter-spacing:-.02em;margin:4px 0 12px}
-  .ghe mark,.ghtop mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--acc) 45%,transparent) 55%);color:inherit;padding:0 2px}
-  .ghe .go{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800}
-  .ghe .cats{width:142px;flex:none;transform:rotate(3deg)}
-  .ghcats svg,.ghe .cats svg{filter:drop-shadow(3px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent))}
-  .ghtop .names{font-size:calc(19px*var(--fs));font-weight:900}
-  .ghtop .sc{color:var(--ink)}
-  .ghtop .sc small{color:var(--acc)}
-  .ghtop .one{transform:rotate(-2deg);background:#ffcf3f;color:#191919;border:2px solid #191919;box-shadow:3px 3px 0 #191919;border-radius:12px;font-weight:800}
-  .ghw>div,.ghs .box,.ghp{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-  .ghs h3{font-weight:900;font-size:calc(18px*var(--fs))}
-  .ghs h3 .tag{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 9px}
+  .ghe small,.ghe b,.ghe .go,.ghtop,.ghs h3,.ghw .nm,.ghlock .cta b,.ghload b,.ghp .who,#ghGo,.ghlock .cta .btn,.ghcard-t{font-family:"Doodle",var(--num),sans-serif;letter-spacing:-.06em}
+  .ghe small{font-size:calc(19px*var(--fs));color:var(--sub);margin:0}
+  .ghe b{font-size:calc(34px*var(--fs));line-height:1;font-weight:700;margin:2px 0 10px}
+  .ghe .go{display:inline-block;padding:3px 14px 4px;background:var(--acc);color:#fff;font-size:21px;border-color:var(--acc)}
+  .ghe .cats{width:150px;flex:none}
+  .ghe .c1{animation:sway 2.6s ease-in-out infinite;transform-origin:44px 92px}
+  .ghe .c2{animation:sway 2.6s ease-in-out -1.3s infinite;transform-origin:90px 94px}
+  .ghe .hb,.ghcats .hb{animation:beat 1.4s ease-in-out infinite;transform-origin:60px 26px}
+  .ghtop .names{font-size:calc(26px*var(--fs));font-weight:700}
+  .ghtop .sc{font-family:"Doodle",sans-serif;font-size:calc(120px*var(--fs));line-height:.85;margin-top:2px}
+  .ghtop .sc small{font-size:.38em;color:var(--ink)}
+  .ghtop .one{font-size:calc(24px*var(--fs));padding:4px 16px 6px;background:var(--card);border-color:var(--ink)}
+  .ghw>div,.ghs .box{border-width:2px}
+  .ghw .nm{font-size:20px}
+  .ghs h3{font-size:calc(25px*var(--fs));font-weight:700}
+  .ghs h3 .tag{font-family:-apple-system,sans-serif;background:none;border:1.5px solid var(--acc);border-radius:12px 8px 12px 8px}
   .ghs .box+.box{margin-top:10px}
-  .ghlock .cta b{font-weight:900;font-size:calc(20px*var(--fs))}
-  .ghlock .cta .btn,#ghGo{border:2px solid #191919;box-shadow:4px 4px 0 #191919;font-weight:800}
-  .ghload b{font-weight:900}
+  .ghp{border-width:2px}
+  .ghp .who{font-size:20px}
+  #ghGo,.ghlock .cta .btn{font-size:24px;padding:10px 16px 12px;border-color:var(--ink)}
+  .ghlock .cta b{font-size:calc(28px*var(--fs))}
+  .ghload b{font-size:26px}
   .ghimg{width:100%;border-radius:18px;display:block;box-shadow:var(--shadow)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1207,13 +1212,9 @@ const GH = "dday.gh.v1", GH_PRICE = "990원", GH_PRODUCT = "io.github.dodododode
 let gh = Object.assign({a: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, b: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, paid: []}, load(GH, {}));
 const ghSave = () => localStorage.setItem(GH, JSON.stringify(gh));
 ART.gh = '<path fill="#ff6b6b" d="M19 38s-13-7.4-13-17.2a7.3 7.3 0 0 1 13-4.7 7.3 7.3 0 0 1 13 4.7C32 30.6 19 38 19 38z"/><path fill="#8ec5ff" d="M31 41s-10-5.7-10-13.2a5.6 5.6 0 0 1 10-3.6 5.6 5.6 0 0 1 10 3.6C41 35.3 31 41 31 41z"/><ellipse fill="#fff" opacity=".55" cx="12.5" cy="19" rx="2.2" ry="3.6" transform="rotate(-30 12.5 19)"/>';
-/* 궁합 고양이 두 마리 (직접 그린 그림) */
-function ghCat(x, fur, ear, bow, flip){
-  const t = `translate(${x} 0)${flip ? " translate(56 0) scale(-1 1)" : ""}`, k = 'stroke="#191919" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
-  return `<g transform="${t}"><path d="M43 63c9 1 13-7 8-12" fill="none" stroke="#191919" stroke-width="7" stroke-linecap="round"/><path d="M43 63c9 1 13-7 8-12" fill="none" stroke="${fur}" stroke-width="3.2" stroke-linecap="round"/><path d="M12 68c0-10 7-16 16-16s16 6 16 16z" fill="${fur}" ${k}/><path d="M8 33 10 8l14 12h8l14-12 2 25c0 11-9 18-20 18S8 44 8 33z" fill="${fur}" ${k}/><path d="M13 14l.8 8 5-4zM43 14l-.8 8-5-4z" fill="${ear}"/><circle cx="20" cy="33" r="2.6" fill="#191919"/><circle cx="36" cy="33" r="2.6" fill="#191919"/><path d="M25 39q3 3 6 0" fill="none" ${k}/><ellipse cx="14.5" cy="38.5" rx="3.2" ry="2" fill="#ff8a92"/><ellipse cx="41.5" cy="38.5" rx="3.2" ry="2" fill="#ff8a92"/><path d="M20 53l8 4 8-4v6l-8-2-8 2z" fill="${bow}" ${k}/></g>`;
-}
-const GH_CATS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 128 76" aria-hidden="true"><g class="c1">${ghCat(2, "#ffffff", "#ffb3b8", "#e5484d", false)}</g><g class="c2">${ghCat(66, "#ffcf3f", "#ff9f5a", "#191919", true)}</g><path class="hb" d="M62 16s-8-4.6-8-10a4 4 0 0 1 8-1.4A4 4 0 0 1 70 6c0 5.4-8 10-8 10z" fill="#e5484d" stroke="#191919" stroke-width="2.2" stroke-linejoin="round"/><path d="M47 20l-4-3M77 20l4-3M50 13l-5 0M74 13l5 0" stroke="#191919" stroke-width="2" stroke-linecap="round"/></svg>`;
-const ghEntry = () => `<button class="ghe press" id="ghOpen"><span class="new">NEW</span><span class="m"><small>사주로 보는 우리 사이</small><b>우리 궁합<br><mark>몇 점</mark>일까?</b><span class="go">궁합 보기 →</span></span><span class="cats">${GH_CATS}</span></button>`;
+/* 궁합 낙서 고양이 두 마리 (직접 그린 손그림, 12-13 K가 낙서 스타일 선택) */
+const GH_CATS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 12 126 92" aria-hidden="true"><g fill="none" stroke="#191919" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="c1"><path d="M18 92 C12 70 14 52 22 40 L20 20 L34 31 C42 28 52 28 58 31 L70 19 L69 41 C77 54 76 76 70 92 Z" fill="#ffffff"/><path d="M33 58 l1 1M55 58 l1 1" stroke-width="4"/><path d="M40 68 q4 4 8 0"/><path d="M27 65 l-10 -1M27 69 l-9 3M62 65 l10 -2M62 69 l9 3"/></g><g class="c2"><path d="M62 94 C60 80 62 66 70 56 L70 38 L82 48 C90 46 98 46 104 49 L114 38 L114 58 C121 70 120 84 116 94 Z" fill="#ffd9a8"/><path d="M80 70 l1 1M101 70 l1 1" stroke-width="4"/><path d="M86 79 q5 3 9 -1"/><path d="M107 90 c10 2 16 -6 12 -14"/></g><path class="hb" d="M60 22 c-4 -8 -14 -4 -9 4 l9 9 l9 -9 c5 -8 -5 -12 -9 -4z" fill="#e5484d"/><path d="M8 100 q60 8 118 -2"/></g></svg>`;
+const ghEntry = () => `<button class="ghe press" id="ghOpen"><span class="m"><small>사주로 보는</small><b>우리 궁합<br>몇 점일까?</b><span class="go">궁합 보기 ~</span></span><span class="cats">${GH_CATS}</span></button>`;
 const ghKey = (A, B) => [A, B].map(p => `${p.y}-${p.m}-${p.d}-${p.lunar ? "L" + (p.leap ? 1 : 0) : "S"}-${p.hour ?? "x"}`).sort().join("|");
 function ghSolar(p){ // 음력이면 양력으로
   if (!p.lunar) return {y: p.y, m: p.m, d: p.d};
@@ -1259,7 +1260,7 @@ function ghRun(){
   if (!A.name || !B.name) return toast("두 사람 이름을 넣어 주세요");
   const sa = ghSolar(A), sb = ghSolar(B);
   if (!sa || !sb) return toast("음력 날짜를 다시 확인해 주세요");
-  openSheet(`<div class="ghload"><div class="ghcats bob">${GH_CATS}</div><b>두 사람 사주 펼치는 중…</b><p>만세력으로 두 사람의 여덟 글자를 뽑고 있어요</p></div>`);
+  openSheet(`<div class="ghload"><div class="ghcats bob">${GH_CATS}</div><b>두 사람 사주 펼치는 중...</b><p>만세력으로 두 사람의 여덟 글자를 뽑고 있어요</p></div>`);
   sheet.classList.add("tall");
   setTimeout(() => ghResult(), 1400);
 }
@@ -1299,7 +1300,7 @@ function ghResult(){
   openSheet(`<div class="ghtop"><div class="ghcats sm">${GH_CATS}</div><div class="names">${esc(a.name)} <span>♥</span> ${esc(b.name)}</div><div class="sc">${r.score}<small>점</small></div><div class="one">${r.one}</div></div>
     <div class="ghw"><div><div class="nm">${esc(a.name)}</div><div class="sub">${sub(a)}</div>${ghPil(a)}</div><div><div class="nm">${esc(b.name)}</div><div class="sub">${sub(b)}</div>${ghPil(b)}</div></div>
     ${paid ? ghDetail(r) : `<div class="ghlock"><div class="blur">${ghDetail(r)}</div>
-      <div class="cta"><b>여기부터 진짜 궁합</b><p>성격·배우자·띠·오행 궁합, 싸웠을 때 푸는 법,<br>잘 맞는 데이트, 함께 좋은 달까지</p><button class="btn press" id="ghBuy">${GH_PRICE}으로 전체 풀이 보기</button></div></div>`}
+      <div class="cta"><b>여기부터 진짜 궁합!</b><p>성격·배우자·띠·오행 궁합, 싸웠을 때 푸는 법,<br>잘 맞는 데이트, 함께 좋은 달까지</p><button class="btn press" id="ghBuy">${GH_PRICE}으로 전체 풀이 보기</button></div></div>`}
     <button class="btn ${paid ? "" : "ghost "}press" id="ghCard" style="margin-top:22px">궁합 카드 공유하기</button>
     <button class="btn ghost press" id="ghEdit">생일 다시 넣기</button>`);
   sheet.classList.add("tall");
@@ -1329,34 +1330,23 @@ function ghParts(r){
 }
 async function ghCard(r){
   const [a, b] = r.people, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
-  const x = c.getContext("2d"), sans = '-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif', mono = 'ui-monospace,Menlo,"Courier New",monospace';
-  try { await document.fonts.load('700 100px "DdayNum"'); } catch(e) {}
-  x.fillStyle = "#e5484d"; x.fillRect(0, 0, W, H);
-  // 영수증 종이 (아래 톱니)
-  const L = 150, R = 930, T = 250, B = 1250;
-  x.save(); x.translate(10, 10); x.fillStyle = "#191919";
-  const paper = () => { x.beginPath(); x.moveTo(L, T); x.lineTo(R, T); x.lineTo(R, B); for (let i = R; i > L; i -= 30) { x.lineTo(i - 15, B - 18); x.lineTo(i - 30, B); } x.closePath(); };
-  paper(); x.fill(); x.restore();
-  x.fillStyle = "#ffffff"; paper(); x.fill(); x.lineWidth = 4; x.strokeStyle = "#191919"; x.stroke();
-  const dash = y => { x.save(); x.setLineDash([12, 10]); x.lineWidth = 3; x.beginPath(); x.moveTo(L + 40, y); x.lineTo(R - 40, y); x.stroke(); x.restore(); };
-  x.fillStyle = "#191919"; x.textAlign = "center";
-  x.font = `900 76px ${sans}`; x.fillText("LOVE RECEIPT", W / 2, 360);
-  x.font = `700 30px ${sans}`; x.fillText("우리 둘 사주 궁합", W / 2, 410);
-  dash(450);
-  x.font = `900 52px ${sans}`; x.fillText(`${a.name} ♥ ${b.name}`, W / 2, 530);
-  const t = new Date(); x.font = `500 26px ${mono}`; x.fillStyle = "#6b6b70"; x.fillText(`${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, "0")}.${String(t.getDate()).padStart(2, "0")}  NO.${String(r.score * 37 % 1000).padStart(4, "0")}`, W / 2, 578);
-  dash(615);
-  x.fillStyle = "#191919";
-  ghParts(r).forEach(([k, v], i) => { const y = 680 + i * 66; x.textAlign = "left"; x.font = `600 34px ${sans}`; x.fillText(k, L + 50, y); x.textAlign = "right"; x.font = `700 34px ${mono}`; x.fillText(`${v}점`, R - 50, y); });
-  dash(925);
-  x.textAlign = "left"; x.font = `900 44px ${sans}`; x.fillText("TOTAL", L + 50, 1010);
-  x.textAlign = "right"; x.fillStyle = "#e5484d"; x.font = `700 150px "DdayNum",${sans}`; x.fillText(`${r.score}점`, R - 50, 1030);
-  x.fillStyle = "#191919"; x.textAlign = "center"; x.font = `800 34px ${sans}`; x.fillText(r.one, W / 2, 1095);
-  let seed = r.score * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let bx = L + 120; bx < R - 120;) { const w = 3 + Math.floor(rnd() * 9); if (rnd() > .35) x.fillRect(bx, 1125, w, 62); bx += w + 4; }
-  x.font = `700 24px ${sans}`; x.fillText("함께 디데이에서 궁합 보기", W / 2, 1218);
-  // 스티커 고양이
-  try { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(GH_CATS); await im.decode(); x.save(); x.translate(W / 2, 170); x.rotate(-0.05); x.drawImage(im, -190, -110, 380, 226); x.restore(); } catch(e) {}
+  const x = c.getContext("2d"), dd = '"Doodle",-apple-system,"Apple SD Gothic Neo",sans-serif';
+  try { await document.fonts.load('700 100px "Doodle"'); } catch(e) {}
+  x.fillStyle = "#fff5f0"; x.fillRect(0, 0, W, H);
+  // 삐뚤빼뚤 테두리
+  x.strokeStyle = "#191919"; x.lineWidth = 7; x.lineJoin = x.lineCap = "round";
+  x.beginPath(); x.moveTo(70, 80); x.quadraticCurveTo(540, 58, 1012, 76); x.quadraticCurveTo(1026, 680, 1006, 1272); x.quadraticCurveTo(540, 1290, 74, 1266); x.quadraticCurveTo(56, 680, 70, 80); x.stroke();
+  x.textAlign = "center"; x.fillStyle = "#191919"; try { x.letterSpacing = "-4px"; } catch(e) {}
+  x.font = `700 64px ${dd}`; x.fillText("우리 둘 사주 궁합", W / 2, 190);
+  try { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(GH_CATS); await im.decode(); x.drawImage(im, W / 2 - 230, 230, 460, 336); } catch(e) {}
+  x.font = `700 84px ${dd}`; x.fillText(`${a.name} ♥ ${b.name}`, W / 2, 680);
+  x.fillStyle = "#e5484d"; x.font = `700 300px ${dd}`; const sw = x.measureText(String(r.score)).width;
+  x.font = `700 110px ${dd}`; const pw = x.measureText("점").width;
+  x.textAlign = "left"; x.font = `700 300px ${dd}`; x.fillText(String(r.score), W / 2 - (sw + pw) / 2, 940);
+  x.fillStyle = "#191919"; x.font = `700 110px ${dd}`; x.fillText("점", W / 2 - (sw + pw) / 2 + sw + 8, 940);
+  x.textAlign = "center"; x.font = `700 66px ${dd}`; x.fillText(r.one, W / 2, 1060);
+  x.fillStyle = "#6b6b70"; x.font = `700 46px ${dd}`; x.fillText(`${a.ilgan.slice(0, 2)}(${a.image}) × ${b.ilgan.slice(0, 2)}(${b.image})`, W / 2, 1140);
+  x.fillStyle = "#e5484d"; x.font = `700 44px ${dd}`; x.fillText("함께 디데이", W / 2, 1225);
   const url = c.toDataURL("image/png"), blob = await (await fetch(url)).blob(), file = new File([blob], "우리-궁합.png", {type: "image/png"});
   if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch(e) { if (e.name === "AbortError") return; } }
   openSheet(`<h2>궁합 카드</h2><img class="ghimg" src="${url}" alt="궁합 카드"><p class="note" style="text-align:center;margin:12px 0">그림을 길게 눌러 저장하거나 공유하세요.</p><button class="btn ghost press" id="ghBack">뒤로</button>`);
