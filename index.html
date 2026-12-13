@@ -336,7 +336,22 @@
   .ghr .seg{margin-left:0}
   .ghr .ghh{flex:1;text-align:left;padding-left:14px}
   .ghr label{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);white-space:nowrap}
-  .ghload{text-align:center;padding:60px 0 40px}
+  .ghload{text-align:center;padding:28px 0 30px}
+  .ghlrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+  .ghlrow em{font-style:normal;font-family:"Doodle",sans-serif;letter-spacing:-.06em;font-size:20px;width:64px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ghchars{display:grid;grid-template-columns:repeat(8,30px);gap:4px}
+  .ghchars span{height:34px;line-height:32px;border:2px solid var(--ink);border-radius:10px 6px 10px 7px;font-size:18px;font-weight:700;color:#fff;opacity:0;transform:scale(.4) rotate(-12deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .ghchars span:nth-child(2n){border-radius:7px 10px 6px 10px}
+  .ghchars span.on{opacity:1;transform:none}
+  .ghbar{height:20px;border:2.5px solid var(--ink);border-radius:14px 6px 12px 7px;margin:22px 18px 14px;overflow:hidden;background:var(--bg)}
+  .ghbar i{display:block;width:4%;height:100%;background:repeating-linear-gradient(-45deg,var(--acc) 0 10px,color-mix(in srgb,var(--acc) 70%,#fff) 10px 20px)}
+  .ghsteps{list-style:none;padding:0;margin:0 auto;display:inline-block;text-align:left}
+  .ghsteps li{font-family:"Doodle",sans-serif;letter-spacing:-.06em;font-size:19px;color:var(--faint);padding:3px 0 3px 30px;position:relative;transition:color .2s}
+  .ghsteps li::before{content:"";position:absolute;left:4px;top:8px;width:16px;height:16px;border:2px solid currentColor;border-radius:7px 4px 7px 5px}
+  .ghsteps li.now{color:var(--ink)}
+  .ghsteps li.now::before{animation:beat .6s ease-in-out infinite}
+  .ghsteps li.ok{color:var(--ink)}
+  .ghsteps li.ok::before{content:"✓";border-color:var(--acc);background:var(--acc);color:#fff;font-size:13px;line-height:15px;text-align:center;font-family:sans-serif}
   .ghload .hh{display:block;width:72px;height:72px;margin:0 auto 18px;animation:beat 1s var(--ease) infinite}
   @keyframes beat{50%{transform:scale(1.12)}}
   .ghload b{font-size:calc(18px*var(--fs))}
@@ -495,7 +510,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <script src="lunar.js"></script>
 <script src="saju.js"></script>
 <script>
-const VERSION = "0.13.0";
+const VERSION = "0.13.1";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -1331,9 +1346,27 @@ function ghRun(){
   if (!A.name || !B.name) return toast("두 사람 이름을 넣어 주세요");
   const sa = ghSolar(A), sb = ghSolar(B);
   if (!sa || !sb) return toast("음력 날짜를 다시 확인해 주세요");
-  openSheet(`<div class="ghload"><div class="ghcats bob">${GH_CATS}</div><b>두 사람 사주 펼치는 중...</b><p>만세력으로 두 사람의 여덟 글자를 뽑고 있어요</p></div>`);
+  const r = Saju.analyze({...A, ...sa}, {...B, ...sb});
+  const row = p => `<div class="ghchars">${p.pillars.slice().reverse().map(x => `<span class="e${x.se}">${x.sh}</span><span class="e${x.be}">${x.bh}</span>`).join("")}</div>`;
+  ghLoading("두 사람 사주 푸는 중...", `<div class="ghlrow"><em>${esc(A.name)}</em>${row(r.people[0])}</div><div class="ghlrow"><em>${esc(B.name)}</em>${row(r.people[1])}</div>`,
+    ["만세력으로 여덟 글자 뽑는 중", "일간·일지 맞춰 보는 중", "띠·오행 균형 살피는 중", "궁합 점수 매기는 중"], 2800, () => ghResult());
+}
+/* 궁합 로딩: 고양이 + 글자 하나씩 + 단계 체크 + 낙서 진행 막대 */
+let ghTimer = [];
+function ghLoading(title, extra, steps, ms, done){
+  ghTimer.forEach(clearTimeout); ghTimer = [];
+  openSheet(`<div class="ghload"><div class="ghcats bob">${GH_CATS}</div><b>${title}</b>${extra}
+    <div class="ghbar"><i></i></div><ul class="ghsteps">${steps.map(t => `<li>${t}</li>`).join("")}</ul></div>`);
   sheet.classList.add("tall");
-  setTimeout(() => ghResult(), 1400);
+  const box = $("#sheetBody .ghload"), bar = box.querySelector(".ghbar i"), lis = box.querySelectorAll(".ghsteps li"), chs = box.querySelectorAll(".ghchars span");
+  const fast = matchMedia("(prefers-reduced-motion:reduce)").matches, T = fast ? 600 : ms;
+  requestAnimationFrame(() => { bar.style.transition = `width ${T}ms cubic-bezier(.4,.1,.3,1)`; bar.style.width = "100%"; });
+  chs.forEach((c, i) => ghTimer.push(setTimeout(() => c.classList.add("on"), (i % 8) * T * .07 + (i >= 8 ? T * .08 : 0))));
+  lis.forEach((li, i) => {
+    ghTimer.push(setTimeout(() => li.classList.add("now"), i * T / lis.length));
+    ghTimer.push(setTimeout(() => { li.classList.remove("now"); li.classList.add("ok"); }, (i + 1) * T / lis.length - 80));
+  });
+  ghTimer.push(setTimeout(() => { if (document.body.contains(box)) done(); }, T + 250));
 }
 const EL_COL = ["#4f9a6a","#e5484d","#c4973b","#9aa0a8","#3d5a80"];
 function ghPil(p){
@@ -1388,7 +1421,8 @@ function ghResult(){
 }
 /* 결제: 앱에서는 애플·구글 인앱결제(다음 단계에서 연결), 웹 미리보기는 결제 없이 열어 봐요 */
 async function ghBuy(key){
-  const unlock = () => { if (!gh.paid.includes(key)) gh.paid.push(key); ghSave(); ghResult(); toast("전체 풀이가 열렸어요"); };
+  const unlock = () => { if (!gh.paid.includes(key)) gh.paid.push(key); ghSave();
+    ghLoading("정성 풀이 쓰는 중...", `<p>12가지 파트를 하나씩 풀고 있어요</p>`, ["성격·서로에게 어떤 사람", "연애·대화·속궁합", "결혼·재물·띠·오행", "화해법·데이트·좋은 달"], 2400, () => { ghResult(); toast("전체 풀이가 열렸어요"); }); };
   if (window.ghStore) {
     const b = $("#ghBuy"); if (b) { b.disabled = true; b.textContent = "결제 창 여는 중..."; }
     try { if (await window.ghStore.buy(GH_PRODUCT)) return unlock(); } catch(e) { toast("결제를 마치지 못했어요. 잠시 뒤 다시 해 주세요"); }
