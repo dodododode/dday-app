@@ -29,13 +29,23 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_API_HOST: ${{ vars.IG_API_HOST }}
         run: node promo/post.mjs
+      - name: Save stats
+        if: always()
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+        run: node promo/stats.mjs
       - name: Save state
         if: always()
         run: |
-          if ! git diff --quiet promo/state.json; then
+          git add -N promo/insights.json 2>/dev/null || true
+          if ! git diff --quiet promo/state.json promo/insights.json; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add promo/state.json
-            git commit -m "promo: record posted items"
+            git add promo/state.json promo/insights.json
+            git commit -m "promo: record posted items and stats"
+            git pull --rebase -q || true
             git push
           fi
