@@ -1,0 +1,67 @@
+{
+  "account": {
+    "username": "together.dday",
+    "followers": 0,
+    "following": 0,
+    "posts": 3
+  },
+  "daily": {
+    "2026-12-14": {
+      "followers": 0,
+      "errors": {
+        "reach": "(#10) Application does not have permission for this action",
+        "views": "(#10) Application does not have permission for this action",
+        "profile_views": "(#10) Application does not have permission for this action",
+        "profile_links_taps": "(#10) Application does not have permission for this action",
+        "accounts_engaged": "(#10) Application does not have permission for this action",
+        "follows_and_unfollows": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T12:33:10.617Z"
+    }
+  },
+  "media": {
+    "01-post3-gunghap": {
+      "posted_at": "2026-12-14T11:31:42.194Z",
+      "error": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+      "errors": {
+        "views": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "reach": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "saved": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "shares": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "total_interactions": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "profile_visits": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "follows": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+      },
+      "at": "2026-12-14T12:33:10.617Z"
+    },
+    "02-post2-prep-card": {
+      "posted_at": "2026-12-14T11:31:59.019Z",
+      "error": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+      "errors": {
+        "views": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "reach": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "saved": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "shares": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "total_interactions": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "profile_visits": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "follows": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+      },
+      "at": "2026-12-14T12:33:10.617Z"
+    },
+    "03-post1-photo-dday": {
+      "posted_at": "2026-12-14T11:32:15.337Z",
+      "error": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+      "errors": {
+        "views": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "reach": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "saved": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "shares": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "total_interactions": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "profile_visits": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+        "follows": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+      },
+      "at": "2026-12-14T12:33:10.617Z"
+    }
+  },
+  "updated_at": "2026-12-14T12:33:10.617Z"
+}
