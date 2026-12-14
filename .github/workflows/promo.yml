@@ -2,7 +2,9 @@ name: Instagram promo (together.dday)
 
 on:
   schedule:
-    - cron: '5 11 * * *'   # 20:05 KST
+    - cron: '5 0 * * *'    # 09:05 KST (reels)
+    - cron: '35 0 * * *'   # 09:35 KST retry
+    - cron: '5 11 * * *'   # 20:05 KST (posts)
     - cron: '35 11 * * *'  # 20:35 KST retry
   workflow_dispatch:
 
