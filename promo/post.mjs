@@ -11,9 +11,10 @@ const statePath = path.join(dir, 'state.json');
 const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
 state.posted ||= {};
 
-const HOST = process.env.IG_API_HOST || 'graph.instagram.com';
-const API = `https://${HOST}/v23.0`;
 const TOKEN = process.env.IG_ACCESS_TOKEN;
+// Facebook-login tokens (EAA...) use graph.facebook.com; Instagram-login tokens (IG...) use graph.instagram.com.
+const HOST = process.env.IG_API_HOST || (TOKEN && TOKEN.startsWith('IG') ? 'graph.instagram.com' : 'graph.facebook.com');
+const API = `https://${HOST}/v23.0`;
 const USER = process.env.IG_USER_ID;
 const BASE = (process.env.MEDIA_BASE || 'https://dodododode.github.io/dday-app/promo/').replace(/\/?$/, '/');
 const DRY = process.env.DRY_RUN === '1';
