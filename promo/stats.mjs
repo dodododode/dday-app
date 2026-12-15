@@ -56,16 +56,29 @@ const day = await insights(USER, ['reach', 'views', 'profile_views', 'profile_li
 out.daily[kstDate(now)] = { followers: out.account.followers ?? null, ...day, at: now.toISOString() };
 console.log('today', JSON.stringify(out.daily[kstDate(now)]));
 
-for (const [id, p] of Object.entries(state.posted || {})) {
-  const m = { posted_at: p.posted_at };
+// Everything on the account (also posts added by hand in the app), newest first.
+let list = null;
+try {
+  list = (await get(`${USER}/media`, { fields: 'id,timestamp,media_product_type,permalink,like_count,comments_count,caption', limit: '50' })).data;
+} catch (e) { out.media_list_error = e.message; console.log('media list error', e.message); }
+const byMedia = Object.fromEntries(Object.entries(state.posted || {}).map(([id, p]) => [p.media_id, id]));
+const items = list
+  ? list.map(f => [byMedia[f.id] || `app-${f.timestamp.slice(0, 10)}-${f.id}`, f])
+  : Object.entries(state.posted || {}).map(([id, p]) => [id, { id: p.media_id }]);
+if (list) for (const [id, p] of Object.entries(state.posted || {}))
+  if (!list.some(f => f.id === p.media_id)) out.media[id] = { posted_at: p.posted_at, missing: "not in account media list (deleted or not visible to this token)" };
+
+for (const [id, f] of items) {
+  const m = { posted_at: (state.posted[id] && state.posted[id].posted_at) || f.timestamp };
   try {
-    const f = await get(p.media_id, { fields: 'media_product_type,permalink,like_count,comments_count' });
+    if (!list) Object.assign(f, await get(f.id, { fields: 'media_product_type,permalink,like_count,comments_count' }));
     Object.assign(m, { type: f.media_product_type, link: f.permalink, likes: f.like_count, comments: f.comments_count });
+    if (!state.posted[id] && f.caption) m.caption = f.caption.slice(0, 40);
   } catch (e) { m.error = e.message; }
   const metrics = m.type === 'REELS'
     ? ['views', 'reach', 'saved', 'shares', 'total_interactions', 'ig_reels_avg_watch_time']
     : ['views', 'reach', 'saved', 'shares', 'total_interactions', 'profile_visits', 'follows'];
-  Object.assign(m, await insights(p.media_id, metrics));
+  if (!m.error) Object.assign(m, await insights(f.id, metrics));
   m.at = now.toISOString();
   out.media[id] = m;
   console.log(id, JSON.stringify(m));
