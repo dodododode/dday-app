@@ -2,10 +2,16 @@ name: Instagram promo (together.dday)
 
 on:
   schedule:
+    # GitHub's scheduled runs are best-effort and can be skipped or delayed,
+    # so each slot has several retries. post.mjs never posts the same item twice.
     - cron: '5 0 * * *'    # 09:05 KST (reels)
     - cron: '35 0 * * *'   # 09:35 KST retry
+    - cron: '17 1 * * *'   # 10:17 KST retry
+    - cron: '47 2 * * *'   # 11:47 KST retry
     - cron: '5 11 * * *'   # 20:05 KST (posts)
     - cron: '35 11 * * *'  # 20:35 KST retry
+    - cron: '17 12 * * *'  # 21:17 KST retry
+    - cron: '47 13 * * *'  # 22:47 KST retry
   workflow_dispatch:
 
 permissions:
