@@ -25,51 +25,21 @@
       "profile_views": 0,
       "profile_links_taps": 0,
       "accounts_engaged": 0,
-      "at": "2026-12-15T09:12:33.983Z"
+      "at": "2026-12-15T09:15:44.157Z"
     }
   },
   "media": {
     "01-post3-gunghap": {
       "posted_at": "2026-12-14T11:31:42.194Z",
-      "error": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-      "errors": {
-        "views": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "reach": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "saved": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "shares": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "total_interactions": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "profile_visits": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "follows": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-      },
-      "at": "2026-12-15T09:12:33.983Z"
+      "missing": "not in account media list (deleted or not visible to this token)"
     },
     "02-post2-prep-card": {
       "posted_at": "2026-12-14T11:31:59.019Z",
-      "error": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-      "errors": {
-        "views": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "reach": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "saved": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "shares": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "total_interactions": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "profile_visits": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "follows": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-      },
-      "at": "2026-12-15T09:12:33.983Z"
+      "missing": "not in account media list (deleted or not visible to this token)"
     },
     "03-post1-photo-dday": {
       "posted_at": "2026-12-14T11:32:15.337Z",
-      "error": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-      "errors": {
-        "views": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "reach": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "saved": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "shares": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "total_interactions": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "profile_visits": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-        "follows": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-      },
-      "at": "2026-12-15T09:12:33.983Z"
+      "missing": "not in account media list (deleted or not visible to this token)"
     },
     "04-reel1-anniversary": {
       "posted_at": "2026-12-15T01:23:04.459Z",
@@ -83,8 +53,56 @@
       "shares": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1782,
-      "at": "2026-12-15T09:12:33.983Z"
+      "at": "2026-12-15T09:15:44.157Z"
+    },
+    "app-2026-12-14-18188729353425582": {
+      "posted_at": "2026-12-14T11:33:19+0000",
+      "type": "FEED",
+      "link": "https://www.instagram.com/p/Dg7WvlBj6Iq/",
+      "likes": 0,
+      "comments": 0,
+      "caption": "우리의 날을 사진으로 세어요 📸\n\n사귄 날, 서로 생일, 첫 여행까지\n",
+      "views": 0,
+      "reach": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "follows": 0,
+      "at": "2026-12-15T09:15:44.157Z"
+    },
+    "app-2026-12-14-18491761129113462": {
+      "posted_at": "2026-12-14T11:33:04+0000",
+      "type": "FEED",
+      "link": "https://www.instagram.com/p/Dg7Wt9ql-uv/",
+      "likes": 0,
+      "comments": 0,
+      "caption": "기념일 2주 전, 앱이 먼저 챙겨줘요 💝\n\n\"다음 주가 2주년이었어..",
+      "views": 0,
+      "reach": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "follows": 0,
+      "at": "2026-12-15T09:15:44.157Z"
+    },
+    "app-2026-12-14-18512475046100196": {
+      "posted_at": "2026-12-14T11:32:51+0000",
+      "type": "FEED",
+      "link": "https://www.instagram.com/p/Dg7WsOUnSwx/",
+      "likes": 0,
+      "comments": 0,
+      "caption": "우리 둘 사주 궁합, 몇 점일까? 🐱❤️🐱\n\n둘의 생일만 넣으면\n띠·",
+      "views": 0,
+      "reach": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "follows": 0,
+      "at": "2026-12-15T09:15:44.157Z"
     }
   },
-  "updated_at": "2026-12-15T09:12:33.983Z"
+  "updated_at": "2026-12-15T09:15:44.157Z"
 }
