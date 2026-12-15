@@ -20,15 +20,12 @@
     },
     "2026-12-15": {
       "followers": 0,
-      "errors": {
-        "reach": "(#10) Application does not have permission for this action",
-        "views": "(#10) Application does not have permission for this action",
-        "profile_views": "(#10) Application does not have permission for this action",
-        "profile_links_taps": "(#10) Application does not have permission for this action",
-        "accounts_engaged": "(#10) Application does not have permission for this action",
-        "follows_and_unfollows": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-15T08:53:51.504Z"
+      "reach": 0,
+      "views": 0,
+      "profile_views": 0,
+      "profile_links_taps": 0,
+      "accounts_engaged": 0,
+      "at": "2026-12-15T09:12:33.983Z"
     }
   },
   "media": {
@@ -44,7 +41,7 @@
         "profile_visits": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
         "follows": "Unsupported get request. Object with ID '17944706937406873' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
       },
-      "at": "2026-12-15T08:53:51.504Z"
+      "at": "2026-12-15T09:12:33.983Z"
     },
     "02-post2-prep-card": {
       "posted_at": "2026-12-14T11:31:59.019Z",
@@ -58,7 +55,7 @@
         "profile_visits": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
         "follows": "Unsupported get request. Object with ID '18130097449925422' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
       },
-      "at": "2026-12-15T08:53:51.504Z"
+      "at": "2026-12-15T09:12:33.983Z"
     },
     "03-post1-photo-dday": {
       "posted_at": "2026-12-14T11:32:15.337Z",
@@ -72,7 +69,7 @@
         "profile_visits": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
         "follows": "Unsupported get request. Object with ID '18159440443532525' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
       },
-      "at": "2026-12-15T08:53:51.504Z"
+      "at": "2026-12-15T09:12:33.983Z"
     },
     "04-reel1-anniversary": {
       "posted_at": "2026-12-15T01:23:04.459Z",
@@ -80,16 +77,14 @@
       "link": "https://www.instagram.com/reel/Dg81qLHzyV2/",
       "likes": 0,
       "comments": 0,
-      "errors": {
-        "views": "(#10) Application does not have permission for this action",
-        "reach": "(#10) Application does not have permission for this action",
-        "saved": "(#10) Application does not have permission for this action",
-        "shares": "(#10) Application does not have permission for this action",
-        "total_interactions": "(#10) Application does not have permission for this action",
-        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-15T08:53:51.504Z"
+      "views": 119,
+      "reach": 109,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1782,
+      "at": "2026-12-15T09:12:33.983Z"
     }
   },
-  "updated_at": "2026-12-15T08:53:51.504Z"
+  "updated_at": "2026-12-15T09:12:33.983Z"
 }
