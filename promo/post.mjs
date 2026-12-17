@@ -46,7 +46,9 @@ for (const it of due) {
   if (DRY) continue;
   try {
     const params = it.type === 'reel'
-      ? { media_type: 'REELS', video_url: url, caption: it.caption, share_to_feed: 'true' }
+      ? { media_type: 'REELS', video_url: url, caption: it.caption, share_to_feed: 'true',
+          // cover frame: the first frame is a blank fade-in, so default to 1.5s in
+          thumb_offset: String(it.thumb_offset ?? 1500) }
       : { image_url: url, caption: it.caption };
     const { id: container } = await call('POST', `${API}/${USER}/media`, params);
     for (let i = 0; i < 60; i++) {           // wait up to ~5 min for processing
