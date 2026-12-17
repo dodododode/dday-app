@@ -44,6 +44,10 @@
       "profile_links_taps": 0,
       "accounts_engaged": 0,
       "at": "2026-12-17T08:55:26.124Z"
+    },
+    "2026-12-18": {
+      "followers": 0,
+      "at": "2026-12-17T17:10:53.018Z"
     }
   },
   "media": {
@@ -70,8 +74,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1796,
-      "at": "2026-12-17T08:55:26.124Z"
+      "ig_reels_avg_watch_time": 1799,
+      "at": "2026-12-17T17:10:53.018Z"
     },
     "app-2026-12-14-18188729353425582": {
       "posted_at": "2026-12-14T11:33:19+0000",
@@ -87,7 +91,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-17T08:55:26.124Z"
+      "at": "2026-12-17T17:10:53.018Z"
     },
     "app-2026-12-14-18491761129113462": {
       "posted_at": "2026-12-14T11:33:04+0000",
@@ -103,7 +107,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-17T08:55:26.124Z"
+      "at": "2026-12-17T17:10:53.018Z"
     },
     "app-2026-12-14-18512475046100196": {
       "posted_at": "2026-12-14T11:32:51+0000",
@@ -119,7 +123,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-17T08:55:26.124Z"
+      "at": "2026-12-17T17:10:53.018Z"
     },
     "05-post4-100days": {
       "posted_at": "2026-12-16T11:30:41.915Z",
@@ -134,7 +138,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-17T08:55:26.124Z"
+      "at": "2026-12-17T17:10:53.018Z"
     },
     "06-reel2-views": {
       "posted_at": "2026-12-17T05:24:02.807Z",
@@ -147,9 +151,9 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 1846,
-      "at": "2026-12-17T08:55:26.124Z"
+      "ig_reels_avg_watch_time": 1853,
+      "at": "2026-12-17T17:10:53.018Z"
     }
   },
-  "updated_at": "2026-12-17T08:55:26.124Z"
+  "updated_at": "2026-12-17T17:10:53.018Z"
 }
