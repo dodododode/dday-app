@@ -3,7 +3,7 @@
     "username": "together.dday",
     "followers": 0,
     "following": 0,
-    "posts": 7
+    "posts": 8
   },
   "daily": {
     "2026-12-14": {
@@ -56,7 +56,7 @@
     },
     "2026-12-19": {
       "followers": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     }
   },
   "media": {
@@ -84,7 +84,7 @@
       "shares": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1799,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "app-2026-12-14-18188729353425582": {
       "posted_at": "2026-12-14T11:33:19+0000",
@@ -100,7 +100,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "app-2026-12-14-18491761129113462": {
       "posted_at": "2026-12-14T11:33:04+0000",
@@ -116,7 +116,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "app-2026-12-14-18512475046100196": {
       "posted_at": "2026-12-14T11:32:51+0000",
@@ -132,7 +132,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "05-post4-100days": {
       "posted_at": "2026-12-16T11:30:41.915Z",
@@ -147,7 +147,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "06-reel2-views": {
       "posted_at": "2026-12-17T05:24:02.807Z",
@@ -160,8 +160,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 1853,
-      "at": "2026-12-18T18:25:28.526Z"
+      "ig_reels_avg_watch_time": 1843,
+      "at": "2026-12-19T04:40:54.232Z"
     },
     "07-post5-xmas-checklist": {
       "posted_at": "2026-12-18T16:42:10.611Z",
@@ -176,8 +176,22 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-18T18:25:28.526Z"
+      "at": "2026-12-19T04:40:54.232Z"
+    },
+    "08-reel3-gunghap": {
+      "posted_at": "2026-12-19T04:40:49.190Z",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DhHfefpSm-X/",
+      "likes": 0,
+      "comments": 0,
+      "views": 0,
+      "reach": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "at": "2026-12-19T04:40:54.232Z"
     }
   },
-  "updated_at": "2026-12-18T18:25:28.526Z"
+  "updated_at": "2026-12-19T04:40:54.232Z"
 }
