@@ -412,7 +412,8 @@
   .ghw .tyt{font-size:12.5px;line-height:1.4;color:var(--sub);margin:4px 2px 6px;text-align:center;word-break:keep-all}
   .ghct{margin:16px 0 4px;text-align:center;border:2.5px solid var(--ink);border-radius:18px 255px 16px 225px/225px 16px 255px 18px;padding:14px 16px 16px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
   .ghct small{font-family:"Doodle",sans-serif;letter-spacing:-.05em;font-size:18px;color:var(--sub)}
-  .ghct b{display:block;font-family:"Doodle",sans-serif;font-size:calc(34px*var(--fs));letter-spacing:-.06em;color:var(--acc);line-height:1.15;margin:2px 0 6px}
+  .ghct b{display:block;font-family:"Doodle",sans-serif;font-size:calc(34px*var(--fs));letter-spacing:-.06em;color:var(--acc);line-height:1.15;margin:2px 0 6px;white-space:nowrap}
+  .ghct b.wrap{white-space:normal;word-break:keep-all;text-wrap:balance}
   .ghct p{font-size:14.5px;line-height:1.55;word-break:keep-all}
   .ghct .nt{margin-top:10px;padding-top:10px;border-top:2px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
   .ghct .nt em{font-style:normal;font-family:"Doodle",sans-serif;font-size:17px;color:var(--acc);margin-right:6px}
@@ -533,7 +534,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <script src="lunar.js"></script>
 <script src="saju.js"></script>
 <script>
-const VERSION = "0.14.2";
+const VERSION = "0.14.3";
 const KEY = "dday.items.v1", PREF = "dday.prefs.v1", TRASH = "dday.trash.v1", WKEY = "dday.widget.v1";
 const SHARE_BASE = "https://dodododode.github.io/dday-app/";
 const GROUP_SUGGEST = ["나", "가족", "연인", "친구"];
@@ -1461,6 +1462,7 @@ function ghResult(){
     if (e.target.id === "ghEdit") ghInput();
   };
   if (!paid && window.ghStore) window.ghStore.price(GH_PRODUCT).then(p => { if (!p) return; GH_PRICE = p; const b = $("#ghBuy .pp"); if (b) b.textContent = p; });
+  ghFit($("#sheetBody .ghct b"));
   if (!paid && ghPayNext) { ghPayNext = false; setTimeout(() => ghBuy(key), 500); }
 }
 /* 결제: 앱에서는 애플·구글 인앱결제(다음 단계에서 연결), 웹 미리보기는 결제 없이 열어 봐요 */
@@ -1479,6 +1481,13 @@ async function ghBuy(key){
   }
   openSheet(`<h2>미리보기 화면이에요</h2><p class="note" style="margin:0 4px 16px;font-size:15px">앱에서는 여기서 애플·구글 결제 창이 떠요. 웹 미리보기에서는 결제 없이 전체 풀이를 열어 볼 수 있어요.</p><button class="btn press" id="ghFree">결제 없이 열어 보기</button><button class="btn ghost press" id="ghBack">뒤로</button>`);
   $("#sheetBody").onclick = e => { if (e.target.id === "ghFree") unlock(); if (e.target.id === "ghBack") ghResult(); };
+}
+/* 커플 이름은 한 줄로: 넘치면 글씨를 줄이고, 너무 작아지면 두 줄로 고르게 */
+function ghFit(el){
+  if (!el) return;
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 22) { fs -= 1; el.style.fontSize = fs + "px"; }
+  if (el.scrollWidth > el.clientWidth + 1) el.classList.add("wrap");
 }
 function ghBuyMsg(title, text, key){
   openSheet(`<div class="ghcats sm">${GH_CATS}</div><h2 style="text-align:center">${title}</h2><p class="note" style="margin:0 4px 18px;font-size:15px;text-align:center">${text}</p><button class="btn press" id="ghBack">결과로 돌아가기</button>`);
@@ -1511,7 +1520,7 @@ async function ghCard(r){
   x.textAlign = "left"; x.font = `700 300px ${dd}`; x.fillText(String(r.score), W / 2 - (sw + pw) / 2, 940);
   x.fillStyle = "#191919"; x.font = `700 110px ${dd}`; x.fillText("점", W / 2 - (sw + pw) / 2 + sw + 8, 940);
   x.textAlign = "center"; x.font = `700 54px ${dd}`; x.fillText(r.one, W / 2, 1030);
-  x.fillStyle = "#e5484d"; x.font = `700 84px ${dd}`; x.fillText(r.couple.name, W / 2, 1125);
+  x.fillStyle = "#e5484d"; let cf = 84; x.font = `700 ${cf}px ${dd}`; while (x.measureText(r.couple.name).width > 860 && cf > 50) { cf -= 2; x.font = `700 ${cf}px ${dd}`; } x.fillText(r.couple.name, W / 2, 1125);
   x.fillStyle = "#6b6b70"; x.font = `700 36px ${dd}`; x.fillText(`${a.name}: ${ghType(a, "a")}`, W / 2, 1172); x.fillText(`${b.name}: ${ghType(b, "b")}`, W / 2, 1214);
   x.fillStyle = "#191919"; x.font = `700 32px ${dd}`; x.fillStyle = "#e5484d"; x.fillText("함께 디데이", W / 2, 1255);
   const url = c.toDataURL("image/png"), blob = await (await fetch(url)).blob(), file = new File([blob], "우리-궁합.png", {type: "image/png"});

@@ -6,6 +6,13 @@ workflows:
     instance_type: mac_mini_m2
     integrations:
       app_store_connect: codemagic
+    # Claude가 "ios-..." 태그를 올리면 자동으로 빌드 (예: ios-1.2)
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'ios-*'
+          include: true
     environment:
       ios_signing:
         distribution_type: app_store
