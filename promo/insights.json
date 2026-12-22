@@ -2,7 +2,7 @@
   "account": {
     "username": "together.dday",
     "followers": 0,
-    "following": 0,
+    "following": 3,
     "posts": 11
   },
   "daily": {
@@ -83,7 +83,7 @@
     },
     "2026-12-22": {
       "followers": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     }
   },
   "media": {
@@ -105,13 +105,13 @@
       "link": "https://www.instagram.com/reel/Dg81qLHzyV2/",
       "likes": 0,
       "comments": 0,
-      "views": 120,
-      "reach": 110,
+      "views": 122,
+      "reach": 111,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1793,
-      "at": "2026-12-22T00:13:42.185Z"
+      "ig_reels_avg_watch_time": 1784,
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "app-2026-12-14-18188729353425582": {
       "posted_at": "2026-12-14T11:33:19+0000",
@@ -127,7 +127,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "app-2026-12-14-18491761129113462": {
       "posted_at": "2026-12-14T11:33:04+0000",
@@ -143,7 +143,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "app-2026-12-14-18512475046100196": {
       "posted_at": "2026-12-14T11:32:51+0000",
@@ -159,7 +159,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "05-post4-100days": {
       "posted_at": "2026-12-16T11:30:41.915Z",
@@ -167,14 +167,14 @@
       "link": "https://www.instagram.com/p/DhAgBDBGmzi/",
       "likes": 0,
       "comments": 0,
-      "views": 0,
-      "reach": 0,
+      "views": 2,
+      "reach": 1,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "06-reel2-views": {
       "posted_at": "2026-12-17T05:24:02.807Z",
@@ -188,7 +188,7 @@
       "shares": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 1860,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "07-post5-xmas-checklist": {
       "posted_at": "2026-12-18T16:42:10.611Z",
@@ -203,7 +203,7 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "08-reel3-gunghap": {
       "posted_at": "2026-12-19T04:40:49.190Z",
@@ -217,7 +217,7 @@
       "shares": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2159,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "09-reel4-xmas-d5": {
       "posted_at": "2026-12-20T03:22:22.188Z",
@@ -231,7 +231,7 @@
       "shares": 1,
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 4012,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "10-post6-how-many-days": {
       "posted_at": "2026-12-21T11:12:56.709Z",
@@ -246,22 +246,22 @@
       "total_interactions": 0,
       "profile_visits": 0,
       "follows": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "at": "2026-12-22T06:13:16.297Z"
     },
     "11-cat-ep1": {
       "posted_at": "2026-12-22T00:13:37.141Z",
       "type": "REELS",
       "link": "https://www.instagram.com/reel/DhOvQxjyFX-/",
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
-      "views": 0,
-      "reach": 0,
+      "views": 122,
+      "reach": 108,
       "saved": 0,
       "shares": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "at": "2026-12-22T00:13:42.185Z"
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3757,
+      "at": "2026-12-22T06:13:16.297Z"
     }
   },
-  "updated_at": "2026-12-22T00:13:42.185Z"
+  "updated_at": "2026-12-22T06:13:16.297Z"
 }
