@@ -11,11 +11,29 @@ SIZE = (1206, 2622)
 BASE = "https://api.appstoreconnect.apple.com"
 
 
+def private_key():
+    """Codemagic은 키를 그대로, 파일 경로(@file:)로, 또는 줄바꿈을 \\n으로 바꿔 넘길 수 있다."""
+    k = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip("'\"")
+    path = k.removeprefix("@file:")
+    if not k.startswith("-----") and len(path) < 500 and os.path.exists(os.path.expanduser(path)):
+        k = open(os.path.expanduser(path)).read().strip()
+    k = k.replace("\\n", "\n")
+    if k.startswith("-----BEGIN") and "\n" not in k:
+        head, body, tail = k.split("-----")[1], k.split("-----")[2], k.split("-----")[3]
+        k = f"-----{head}-----\n" + "\n".join(body.split()) + f"\n-----{tail}-----"
+    if not k.startswith("-----BEGIN"):
+        sys.exit(f"키 형식을 알 수 없음: 길이 {len(k)}, 줄 {k.count(chr(10)) + 1}, @로 시작 {k.startswith('@')}")
+    return k + "\n"
+
+
+KEY = private_key()
+
+
 def api(method, path, body=None, params=None):
     now = int(time.time())
     token = jwt.encode(
         {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
-        os.environ["APP_STORE_CONNECT_PRIVATE_KEY"], algorithm="ES256",
+        KEY, algorithm="ES256",
         headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"]})
     r = requests.request(method, BASE + path, json=body, params=params, timeout=60,
                          headers={"Authorization": "Bearer " + token})
