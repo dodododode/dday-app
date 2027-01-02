@@ -557,7 +557,7 @@ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=c[0]);}
 <script src="lunar.js"></script>
 <script src="saju.js"></script>
 <script>
-const VERSION = "0.16.1";
+const VERSION = "0.16.2";
 const APP_VER = "1.3"; // 앱스토어 버전. 새 버전을 낼 때 아래 NEWS 맨 위에 한 줄 추가
 /* 업데이트 내역: 맨 위가 최신. 앱을 이 버전으로 처음 켜면 맨 위 내용이 한 번 떠요. */
 const NEWS = [
@@ -869,26 +869,32 @@ window.ghStore = (() => {
   return {
     // 상품을 스토어에서 불러올 수 있는지 먼저 확인 (승인 전·계약 전이면 빈 목록)
     async ready(id){
-      try { const r = await within(call("getProducts", {productIdentifiers: [id], productType: "inapp"}), 10000); const p = r && r.products && r.products[0]; if (p && p.priceString) price = p.priceString; return p ? "ok" : "none"; }
-      catch(e) { console.log("[iap] ready " + (e && (e.message || e))); return /timeout/.test(String(e && e.message)) ? "slow" : "none"; }
+      try { const r = await within(call("getProducts", {productIdentifiers: [id], productType: "inapp"}), 10000); const p = r && r.products && r.products[0]; if (p && p.priceString) price = p.priceString; return p ? "ok" : navigator.onLine === false ? "slow" : "none"; }
+      catch(e) { console.log("[iap] ready " + (e && (e.message || e))); return "slow"; } // 인터넷이 끊겼거나 스토어가 답하지 않음
     },
     async price(id){
       if (price) return price;
       try { const r = await call("getProducts", {productIdentifiers: [id], productType: "inapp"}); const p = r && r.products && r.products[0]; if (p && p.priceString) price = p.priceString; } catch(e) { console.log("[iap] " + (e && (e.message || e))); }
       return price;
     },
+    // 결과: 거래 {transactionId} / null(취소) / "pending"(보호자 승인·결제 대기). 그 밖의 실패는 오류로
     async buy(id){
       try {
-        const t = await call("purchaseProduct", {productIdentifier: id, productType: "inapp", quantity: 1, isConsumable: true});
-        if (!t || !t.transactionId) return false;
-        if (t.purchaseState && t.purchaseState !== "1") { toast("결제가 확인되면 열려요"); return false; } // 구글: 대기 중
-        return true;
+        const t = await call("purchaseProduct", {productIdentifier: id, productType: "inapp", quantity: 1, isConsumable: true, autoAcknowledgePurchases: false});
+        if (!t || !t.transactionId) throw new Error("no transaction");
+        return t.purchaseState && t.purchaseState !== "1" ? "pending" : t;
       } catch(e) {
         const m = String(e && (e.message || e));
-        if (/cancel/i.test(m)) return false;
+        if (/cancel/i.test(m)) return null;
+        if (/pending/i.test(m)) return "pending";
         console.log("[iap] " + m); throw e;
       }
-    }
+    },
+    // 돈은 나갔는데 아직 풀이를 열어 주지 못한 거래 (결제 직후 앱이 꺼짐, 나중에 승인됨)
+    async unfinished(id){ const r = await within(call("getUnfinishedTransactions"), 10000); return ((r && r.transactions) || []).filter(t => t.productIdentifier === id && t.transactionId); },
+    // 풀이를 저장한 뒤에만 거래를 끝내요
+    finish(t){ return within(cap.getPlatform() === "android" ? call("consumePurchase", {purchaseToken: t.purchaseToken || t.transactionId}) : call("finishTransaction", {transactionId: String(t.transactionId)}), 15000); },
+    onUpdate(fn){ try { if (cap.addListener) cap.addListener("NativePurchases", "transactionUpdated", fn); } catch(e) {} }
   };
 })();
 
@@ -1405,7 +1411,8 @@ function receiveSheet(it){
    점수·한 줄·사주 원국은 무료, 자세한 풀이는 990원(한 커플마다 한 번 결제하면 계속 열림). */
 const GH = "dday.gh.v1", GH_PRODUCT = "io.github.dodododode.dday.gunghap";
 let GH_PRICE = "990원"; // 앱에서는 스토어에 등록된 실제 가격으로 바뀌어요
-let gh = Object.assign({a: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, b: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, paid: []}, load(GH, {}));
+let gh = Object.assign({a: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, b: {name: "", y: 1997, m: 1, d: 1, lunar: false, leap: false, hour: null}, paid: [], tx: [], want: null, credit: 0}, load(GH, {}));
+if (!Array.isArray(gh.tx)) gh.tx = []; gh.credit = Math.max(0, gh.credit | 0); // tx 열어 준 거래, want 마지막으로 결제하려던 커플, credit 결제했지만 아직 안 쓴 풀이
 const ghSave = () => localStorage.setItem(GH, JSON.stringify(gh));
 ART.gh = '<path fill="#ff6b6b" d="M19 38s-13-7.4-13-17.2a7.3 7.3 0 0 1 13-4.7 7.3 7.3 0 0 1 13 4.7C32 30.6 19 38 19 38z"/><path fill="#8ec5ff" d="M31 41s-10-5.7-10-13.2a5.6 5.6 0 0 1 10-3.6 5.6 5.6 0 0 1 10 3.6C41 35.3 31 41 31 41z"/><ellipse fill="#fff" opacity=".55" cx="12.5" cy="19" rx="2.2" ry="3.6" transform="rotate(-30 12.5 19)"/>';
 /* 궁합 낙서 고양이 두 마리 (직접 그린 손그림, 12-13 K가 낙서 스타일 선택) */
@@ -1535,10 +1542,10 @@ function ghDetail(r){
   const good = r.good.length ? r.good.map(g => `${g.y === new Date().getFullYear() ? "" : g.y + "년 "}${g.m}월${g.strong ? " (특히 좋아요)" : ""}`).join(", ") : "올해는 특별히 튀는 달 없이 고르게 흘러가요";
   const paras = t => t.split("\n\n").map(x => `<p>${esc(x)}</p>`).join("");
   const body = [
-    `<div class="box"><b>${esc(a.name)} · ${a.ilgan} · ${a.image}</b><p>${a.text}</p></div><div class="box"><b>${esc(b.name)} · ${b.ilgan} · ${b.image}</b><p>${b.text}</p></div><div class="box"><b>두 사람은</b><p>${r.stemText}</p></div>`,
+    `<div class="box"><b>${esc(a.name)} · ${a.ilgan} · ${a.image}</b><p>${a.text}</p></div><div class="box"><b>${esc(b.name)} · ${b.ilgan} · ${b.image}</b><p>${b.text}</p></div><div class="box"><b>두 사람은</b><p>${esc(r.stemText)}</p></div>`,
     null, null, null, null, null, null,
     `<div class="box"><p>${r.ttiText}</p></div>`,
-    `<div class="box">${ghElBars(r)}<p>${r.elText}</p></div>`
+    `<div class="box">${ghElBars(r)}<p>${esc(r.elText)}</p></div>`
   ];
   const sec = (p, i) => `<div class="ghs"><h3><span class="no">${String(i + 1).padStart(2, "0")}</span>${p.k} <span class="tag">${p.tag}</span></h3>
     <div class="pbar"><i style="width:${p.score}%"></i><span>${p.score}점</span></div>
@@ -1575,24 +1582,64 @@ function ghResult(){
   ghFit($("#sheetBody .ghct b"));
   if (!paid && ghPayNext) { ghPayNext = false; setTimeout(() => { const b = $("#ghBuyTop"); if (b && sheetOn()) { b.scrollIntoView({block: "center"}); ghBuy(key, b); } }, 500); }
 }
-/* 결제: 앱에서는 애플·구글 인앱결제(다음 단계에서 연결), 웹 미리보기는 결제 없이 열어 봐요 */
+/* 결제한 거래를 이 폰에 먼저 저장하고, 저장된 다음에만 거래를 끝내요.
+   끝내기 전에 앱이 꺼져도 다음에 켤 때 ghSettle이 찾아서 풀이를 열어요. gh.tx = 이미 열어 준 거래(두 번 열지 않게) */
+const ghSaved = () => new Promise(r => setTimeout(r, 1500)); // 저장이 폰에 완전히 적힐 시간
+function ghGrant(t, key){
+  const id = String(t.transactionId); if (gh.tx.includes(id)) return false;
+  gh.tx = [...gh.tx, id].slice(-50);
+  if (key && !gh.paid.includes(key)) gh.paid.push(key); else gh.credit++; // 어느 커플 것인지 모르면 다음 풀이에 써요
+  ghSave(); return true;
+}
+let ghBuying = false, ghSettling = null;
+function ghSettle(){ // 밀린 결제 찾아서 열어 주기
+  if (!window.ghStore) return Promise.resolve();
+  return ghSettling ||= (async () => {
+    try {
+      for (const t of await window.ghStore.unfinished(GH_PRODUCT)) {
+        if (!t.revocationDate && !gh.tx.includes(String(t.transactionId))) { // 환불된 거래는 열지 않고 끝내기만
+          const key = gh.want && !gh.paid.includes(gh.want) ? gh.want : null;
+          ghGrant(t, key);
+          toast(key ? "결제한 궁합 풀이가 열렸어요" : "결제한 궁합 풀이 1회를 쓸 수 있어요");
+          if (!ghBuying && sheetOn() && $("#ghBuy") && ghPaid()) ghResult();
+          await ghSaved();
+        }
+        await window.ghStore.finish(t);
+      }
+    } catch(e) { console.log("[iap] settle " + (e && (e.message || e))); }
+    ghSettling = null;
+  })();
+}
+/* 결제: 앱에서는 애플·구글 인앱결제, 웹 미리보기는 결제 없이 열어 봐요 */
 async function ghBuy(key, b){
-  const unlock = () => { if (!gh.paid.includes(key)) gh.paid.push(key); ghSave();
-    ghLoading("정성 풀이 쓰는 중...", `<p>12가지 파트를 하나씩 풀고 있어요</p>`, ["성격·서로에게 어떤 사람", "연애·대화·속궁합", "결혼·재물·띠·오행", "화해법·데이트·좋은 달"], 2400, () => { ghResult(); toast("전체 풀이가 열렸어요"); }); };
+  const unlock = () => ghLoading("정성 풀이 쓰는 중...", `<p>12가지 파트를 하나씩 풀고 있어요</p>`, ["성격·서로에게 어떤 사람", "연애·대화·속궁합", "결혼·재물·띠·오행", "화해법·데이트·좋은 달"], 2400, () => { ghResult(); toast("전체 풀이가 열렸어요"); });
   if (window.ghStore) {
+    if (ghBuying) return; // 결제가 진행 중이면 또 시작하지 않아요
+    ghBuying = true;
     const all = on => document.querySelectorAll("#sheetBody .paybtn").forEach(x => { x.disabled = on; });
     const lab = t => { if (b) b.querySelector(".pt b").textContent = t; }, reset = () => { all(false); if (b) { b.classList.remove("busy"); lab(b.dataset.label); } };
+    const here = () => sheetOn() && (!b || b.isConnected);
     all(true); if (b) { b.classList.add("busy"); lab("결제 준비 중..."); }
-    const st = await window.ghStore.ready(GH_PRODUCT);
-    if (!sheetOn() || (b && !b.isConnected)) return reset(); // 기다리는 동안 창을 닫았으면 결제 창을 띄우지 않아요
-    if (st !== "ok") { reset(); return ghBuyMsg(st === "slow" ? "스토어 연결이 느려요" : "결제를 준비하고 있어요", st === "slow" ? "인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요." : "990원 풀이는 스토어 승인이 끝나는 대로 열려요. 조금만 기다려 주세요. 무료 점수·커플 유형·궁합 카드는 지금 바로 볼 수 있어요.", key); }
-    lab("결제 창 여는 중...");
-    try { if (await window.ghStore.buy(GH_PRODUCT)) return unlock(); } catch(e) { reset(); return ghBuyMsg("결제를 마치지 못했어요", "결제는 되지 않았어요. 잠시 뒤 다시 눌러 주세요.", key); }
-    reset();
-    return;
+    try {
+      await ghSettle(); // 이미 낸 돈이 있으면 그것부터 써요
+      if (!gh.paid.includes(key) && gh.credit > 0) { gh.credit--; gh.paid.push(key); ghSave(); }
+      if (gh.paid.includes(key)) return here() ? unlock() : undefined;
+      const st = await window.ghStore.ready(GH_PRODUCT);
+      if (!here()) return reset(); // 기다리는 동안 창을 닫았으면 결제 창을 띄우지 않아요
+      if (st !== "ok") { reset(); return ghBuyMsg(st === "slow" ? "스토어 연결이 느려요" : "결제를 준비하고 있어요", st === "slow" ? "인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요." : "990원 풀이는 스토어 승인이 끝나는 대로 열려요. 조금만 기다려 주세요. 무료 점수·커플 유형·궁합 카드는 지금 바로 볼 수 있어요.", key); }
+      lab("결제 창 여는 중...");
+      gh.want = key; ghSave(); // 결제 도중 앱이 꺼져도 어느 커플 것인지 알 수 있게
+      const t = await window.ghStore.buy(GH_PRODUCT);
+      if (t === "pending") { reset(); return ghBuyMsg("승인을 기다리고 있어요", "결제가 승인되면 풀이가 자동으로 열려요. 다시 결제하지 않아도 돼요.", key); }
+      if (!t) return reset(); // 취소
+      if (!ghGrant(t, key)) throw new Error("already used");
+      ghSaved().then(() => window.ghStore.finish(t)).catch(e => console.log("[iap] finish " + (e && (e.message || e)))); // 못 끝내면 다음에 켤 때 끝내요
+      return unlock();
+    } catch(e) { console.log("[iap] " + (e && (e.message || e))); reset(); return ghBuyMsg("결제를 확인하지 못했어요", "혹시 결제가 됐다면 앱을 다시 열 때 풀이가 자동으로 열려요. 결제되지 않았다면 잠시 뒤 다시 눌러 주세요.", key); }
+    finally { ghBuying = false; }
   }
   openSheet(`<h2>미리보기 화면이에요</h2><p class="note" style="margin:0 4px 16px;font-size:15px">앱에서는 여기서 애플·구글 결제 창이 떠요. 웹 미리보기에서는 결제 없이 전체 풀이를 열어 볼 수 있어요.</p><button class="btn press" id="ghFree">결제 없이 열어 보기</button><button class="btn ghost press" id="ghBack">뒤로</button>`);
-  $("#sheetBody").onclick = e => { if (e.target.id === "ghFree") unlock(); if (e.target.id === "ghBack") ghResult(); };
+  $("#sheetBody").onclick = e => { if (e.target.id === "ghFree") { if (!gh.paid.includes(key)) gh.paid.push(key); ghSave(); unlock(); } if (e.target.id === "ghBack") ghResult(); };
 }
 /* 커플 이름은 한 줄로: 넘치면 글씨를 줄이고, 너무 작아지면 두 줄로 고르게 */
 function ghFit(el){
@@ -1626,14 +1673,15 @@ async function ghCard(r){
   x.textAlign = "center"; x.fillStyle = "#191919"; try { x.letterSpacing = "-4px"; } catch(e) {}
   x.font = `700 64px ${dd}`; x.fillText("우리 둘 사주 궁합", W / 2, 190);
   try { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(GH_CATS); await im.decode(); x.drawImage(im, W / 2 - 230, 230, 460, 336); } catch(e) {}
-  x.font = `700 84px ${dd}`; x.fillText(`${a.name} ♥ ${b.name}`, W / 2, 680);
+  const fit = (t, px, y) => { let f = px; do x.font = `700 ${f}px ${dd}`; while (x.measureText(t).width > 880 && (f -= 2) > 30); x.fillText(t, W / 2, y); }; // 긴 글은 테두리 안에 맞게 줄여요
+  fit(`${a.name} ♥ ${b.name}`, 84, 680);
   x.fillStyle = "#e5484d"; x.font = `700 300px ${dd}`; const sw = x.measureText(String(r.score)).width;
   x.font = `700 110px ${dd}`; const pw = x.measureText("점").width;
   x.textAlign = "left"; x.font = `700 300px ${dd}`; x.fillText(String(r.score), W / 2 - (sw + pw) / 2, 940);
   x.fillStyle = "#191919"; x.font = `700 110px ${dd}`; x.fillText("점", W / 2 - (sw + pw) / 2 + sw + 8, 940);
-  x.textAlign = "center"; x.font = `700 54px ${dd}`; x.fillText(r.one, W / 2, 1030);
+  x.textAlign = "center"; fit(r.one, 54, 1030);
   x.fillStyle = "#e5484d"; let cf = 84; x.font = `700 ${cf}px ${dd}`; while (x.measureText(r.couple.name).width > 860 && cf > 50) { cf -= 2; x.font = `700 ${cf}px ${dd}`; } x.fillText(r.couple.name, W / 2, 1125);
-  x.fillStyle = "#6b6b70"; x.font = `700 36px ${dd}`; x.fillText(`${a.name}: ${ghType(a, "a")}`, W / 2, 1172); x.fillText(`${b.name}: ${ghType(b, "b")}`, W / 2, 1214);
+  x.fillStyle = "#6b6b70"; fit(`${a.name}: ${ghType(a, "a")}`, 36, 1172); fit(`${b.name}: ${ghType(b, "b")}`, 36, 1214);
   x.fillStyle = "#191919"; x.font = `700 32px ${dd}`; x.fillStyle = "#e5484d"; x.fillText("함께 디데이", W / 2, 1255);
   const url = c.toDataURL("image/png"), blob = await (await fetch(url)).blob(), file = new File([blob], "우리-궁합.png", {type: "image/png"});
   if (await sendFile(file)) return;
@@ -1729,7 +1777,8 @@ $("#home").innerHTML = `<div class="cards"><div class="sk card"></div><div class
 Promise.all([photoLoadAll(), new Promise(r => setTimeout(r, 250))]).then(() => { render(); const shared = readShared(); if (shared) receiveSheet(shared); else setTimeout(maybeNews, 500); });
 addEventListener("hashchange", () => { const shared = readShared(); if (shared) receiveSheet(shared); });
 // 자정이 지나면 숫자 새로 고침
-document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); if (!ghBuying) ghSettle(); } });
+if (window.ghStore) { setTimeout(() => { if (!ghBuying) ghSettle(); }, 1500); window.ghStore.onUpdate(() => { if (!ghBuying) ghSettle(); }); }
 let drawnDay = ymd(today());
 setInterval(() => { const d = ymd(today()); if (d !== drawnDay) { drawnDay = d; render(); } }, 60000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js", {updateViaCache: "none"});
