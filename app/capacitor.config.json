@@ -7,6 +7,9 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_dday",
       "iconColor": "#e5484d"
+    },
+    "NativePurchases": {
+      "autoFinishTransactions": false
     }
   }
 }
